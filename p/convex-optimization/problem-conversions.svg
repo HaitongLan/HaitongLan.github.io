@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" role="img" aria-label="LP 到凸 QP、凸 QCQP、SOCP、SDP 的精确改写链">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#51718a" stroke-width="1.4"/></marker></defs>
+<g fill="#eef4f8" stroke="#829bb0" stroke-width="1.3">
+<rect x="10" y="45" width="86" height="46" rx="7"/>
+<rect x="150" y="45" width="86" height="46" rx="7"/>
+<rect x="290" y="45" width="100" height="46" rx="7"/>
+<rect x="455" y="45" width="96" height="46" rx="7"/>
+<rect x="615" y="45" width="94" height="46" rx="7"/>
+</g>
+<g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#263d50">
+<text x="53" y="74">LP</text><text x="193" y="74">QP</text><text x="340" y="74">QCQP</text><text x="503" y="74">SOCP</text><text x="662" y="74">SDP</text>
+</g>
+<g stroke="#51718a" stroke-width="1.6" marker-end="url(#arrow)"><path d="M99 68H143"/><path d="M239 68H283"/><path d="M393 68H448"/><path d="M554 68H608"/></g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#516578">
+<text x="121" y="35">P = 0</text><text x="263" y="35">affine constraints</text><text x="422" y="111">factor + epigraph</text><text x="583" y="35">block LMI</text>
+<text x="360" y="145">Convex QP / QCQP only · Arrows indicate exact reformulations</text>
+</g></svg>
