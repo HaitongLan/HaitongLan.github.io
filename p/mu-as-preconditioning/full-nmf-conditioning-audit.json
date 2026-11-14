@@ -1,0 +1,474 @@
+{
+  "description": "Exact rank-two full alternating MU. Local factors are measured on reconstruction-changing directions, with factorization gauge directions removed. ScaledGD uses simultaneous updates and step 0.5. Actual MU trajectories start along the slow linearized mode with maximum relative factor perturbation 1e-4.",
+  "dense_families": [
+    {
+      "family": "component_amplitude",
+      "parameter": 1,
+      "target_condition": 6.097278044433829,
+      "mu_local_factor": 0.8680573882476046,
+      "scaledgd_local_factor": 0.5000000000000006,
+      "mu_sweeps_to_tenth_error": 17,
+      "final_error_ratio": 0.09022370594747489,
+      "derivative_relative_error": 1.1116572091212085e-06,
+      "W": [
+        [
+          1.0,
+          0.3
+        ],
+        [
+          0.7,
+          0.5
+        ],
+        [
+          0.3,
+          1.0
+        ],
+        [
+          0.5,
+          0.8
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.6,
+          0.3,
+          0.8
+        ],
+        [
+          0.3,
+          0.9,
+          1.0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "family": "component_amplitude",
+      "parameter": 0.1,
+      "target_condition": 21.864543309508242,
+      "mu_local_factor": 0.9667023212100183,
+      "scaledgd_local_factor": 0.5000000000000002,
+      "mu_sweeps_to_tenth_error": 68,
+      "final_error_ratio": 0.09997520720401924,
+      "derivative_relative_error": 5.518287873909998e-07,
+      "W": [
+        [
+          1.0,
+          0.09486832980505137
+        ],
+        [
+          0.7,
+          0.15811388300841897
+        ],
+        [
+          0.3,
+          0.31622776601683794
+        ],
+        [
+          0.5,
+          0.2529822128134704
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.6,
+          0.3,
+          0.8
+        ],
+        [
+          0.09486832980505137,
+          0.28460498941515416,
+          0.31622776601683794,
+          0.15811388300841897
+        ]
+      ]
+    },
+    {
+      "family": "component_amplitude",
+      "parameter": 0.01,
+      "target_condition": 197.79839483702986,
+      "mu_local_factor": 0.996275478531068,
+      "scaledgd_local_factor": 0.5000000000000007,
+      "mu_sweeps_to_tenth_error": 618,
+      "final_error_ratio": 0.0996500777575351,
+      "derivative_relative_error": 8.15357413928255e-08,
+      "W": [
+        [
+          1.0,
+          0.03
+        ],
+        [
+          0.7,
+          0.05
+        ],
+        [
+          0.3,
+          0.1
+        ],
+        [
+          0.5,
+          0.08000000000000002
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.6,
+          0.3,
+          0.8
+        ],
+        [
+          0.03,
+          0.09000000000000001,
+          0.1,
+          0.05
+        ]
+      ]
+    },
+    {
+      "family": "component_amplitude",
+      "parameter": 0.001,
+      "target_condition": 1958.6749735578094,
+      "mu_local_factor": 0.9996231716347488,
+      "scaledgd_local_factor": 0.5000000000000009,
+      "mu_sweeps_to_tenth_error": 6110,
+      "final_error_ratio": 0.09996904683699685,
+      "derivative_relative_error": 8.824259852703565e-09,
+      "W": [
+        [
+          1.0,
+          0.009486832980505138
+        ],
+        [
+          0.7,
+          0.015811388300841896
+        ],
+        [
+          0.3,
+          0.03162277660168379
+        ],
+        [
+          0.5,
+          0.025298221281347035
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.6,
+          0.3,
+          0.8
+        ],
+        [
+          0.009486832980505138,
+          0.02846049894151541,
+          0.03162277660168379,
+          0.015811388300841896
+        ]
+      ]
+    },
+    {
+      "family": "column_similarity",
+      "parameter": 0.5,
+      "target_condition": 8.77608796178285,
+      "mu_local_factor": 0.9316887388958408,
+      "scaledgd_local_factor": 0.5000000000000004,
+      "mu_sweeps_to_tenth_error": 33,
+      "final_error_ratio": 0.09681380478558334,
+      "derivative_relative_error": 2.4547761916311254e-06,
+      "W": [
+        [
+          1.0,
+          1.5
+        ],
+        [
+          1.5,
+          1.0
+        ],
+        [
+          1.0,
+          2.0
+        ],
+        [
+          2.0,
+          1.0
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.6,
+          0.3,
+          0.8
+        ],
+        [
+          0.3,
+          0.9,
+          1.0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "family": "column_similarity",
+      "parameter": 0.2,
+      "target_condition": 18.29182829368726,
+      "mu_local_factor": 0.9842191147036639,
+      "scaledgd_local_factor": 0.5000000000000003,
+      "mu_sweeps_to_tenth_error": 145,
+      "final_error_ratio": 0.09961156168673269,
+      "derivative_relative_error": 9.95747524582453e-07,
+      "W": [
+        [
+          1.0,
+          1.2
+        ],
+        [
+          1.2,
+          1.0
+        ],
+        [
+          1.0,
+          1.4
+        ],
+        [
+          1.4,
+          1.0
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.6,
+          0.3,
+          0.8
+        ],
+        [
+          0.3,
+          0.9,
+          1.0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "family": "column_similarity",
+      "parameter": 0.1,
+      "target_condition": 34.174695295639715,
+      "mu_local_factor": 0.9954749303424957,
+      "scaledgd_local_factor": 0.5000000000000008,
+      "mu_sweeps_to_tenth_error": 508,
+      "final_error_ratio": 0.09986326524862905,
+      "derivative_relative_error": 4.984222114498475e-07,
+      "W": [
+        [
+          1.0,
+          1.1
+        ],
+        [
+          1.1,
+          1.0
+        ],
+        [
+          1.0,
+          1.2
+        ],
+        [
+          1.2,
+          1.0
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.6,
+          0.3,
+          0.8
+        ],
+        [
+          0.3,
+          0.9,
+          1.0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "family": "column_similarity",
+      "parameter": 0.03,
+      "target_condition": 108.32591860740584,
+      "mu_local_factor": 0.999549478448838,
+      "scaledgd_local_factor": 0.5000000000000008,
+      "mu_sweeps_to_tenth_error": 5110,
+      "final_error_ratio": 0.09999025634577169,
+      "derivative_relative_error": 1.4953887829865885e-07,
+      "W": [
+        [
+          1.0,
+          1.03
+        ],
+        [
+          1.03,
+          1.0
+        ],
+        [
+          1.0,
+          1.06
+        ],
+        [
+          1.06,
+          1.0
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.6,
+          0.3,
+          0.8
+        ],
+        [
+          0.3,
+          0.9,
+          1.0,
+          0.5
+        ]
+      ]
+    }
+  ],
+  "random_initializations": [
+    {
+      "amplitude": 1,
+      "seed": 0,
+      "tail_factor": null
+    },
+    {
+      "amplitude": 1,
+      "seed": 1,
+      "tail_factor": null
+    },
+    {
+      "amplitude": 1,
+      "seed": 2,
+      "tail_factor": null
+    },
+    {
+      "amplitude": 1,
+      "seed": 3,
+      "tail_factor": null
+    },
+    {
+      "amplitude": 1,
+      "seed": 4,
+      "tail_factor": null
+    },
+    {
+      "amplitude": 0.01,
+      "seed": 0,
+      "tail_factor": 0.996107750157746
+    },
+    {
+      "amplitude": 0.01,
+      "seed": 1,
+      "tail_factor": 0.9962299640930395
+    },
+    {
+      "amplitude": 0.01,
+      "seed": 2,
+      "tail_factor": 0.9962203927113319
+    },
+    {
+      "amplitude": 0.01,
+      "seed": 3,
+      "tail_factor": 0.9962191832066033
+    },
+    {
+      "amplitude": 0.01,
+      "seed": 4,
+      "tail_factor": 0.9958491521236692
+    },
+    {
+      "amplitude": 0.001,
+      "seed": 0,
+      "tail_factor": 0.9994362808532046
+    },
+    {
+      "amplitude": 0.001,
+      "seed": 1,
+      "tail_factor": 0.9989631021728398
+    },
+    {
+      "amplitude": 0.001,
+      "seed": 2,
+      "tail_factor": 0.9995575829877484
+    },
+    {
+      "amplitude": 0.001,
+      "seed": 3,
+      "tail_factor": 0.9988988940590529
+    },
+    {
+      "amplitude": 0.001,
+      "seed": 4,
+      "tail_factor": 0.9993393948801835
+    }
+  ],
+  "known_support": [
+    {
+      "amplitude": 1,
+      "separation": 0.5,
+      "target_condition": 3.4975845782302812,
+      "one_sweep_relative_error": 1.9295604466394383e-16
+    },
+    {
+      "amplitude": 1,
+      "separation": 0.01,
+      "target_condition": 127.58679506468484,
+      "one_sweep_relative_error": 1.4935240543135118e-16
+    },
+    {
+      "amplitude": 1,
+      "separation": 0.0001,
+      "target_condition": 12664.61074433996,
+      "one_sweep_relative_error": 1.9842915760987107e-16
+    },
+    {
+      "amplitude": 0.01,
+      "separation": 0.5,
+      "target_condition": 180.12319577459803,
+      "one_sweep_relative_error": 7.756230065086697e-17
+    },
+    {
+      "amplitude": 0.01,
+      "separation": 0.01,
+      "target_condition": 6074.66208748123,
+      "one_sweep_relative_error": 1.009349213374203e-16
+    },
+    {
+      "amplitude": 0.01,
+      "separation": 0.0001,
+      "target_condition": 602950.3873105665,
+      "one_sweep_relative_error": 2.273607409966637e-16
+    },
+    {
+      "amplitude": 0.0001,
+      "separation": 0.5,
+      "target_condition": 18010.8924888175,
+      "one_sweep_relative_error": 1.4852564980745936e-16
+    },
+    {
+      "amplitude": 0.0001,
+      "separation": 0.01,
+      "target_condition": 607399.377197953,
+      "one_sweep_relative_error": 4.5136448176164825e-17
+    },
+    {
+      "amplitude": 0.0001,
+      "separation": 0.0001,
+      "target_condition": 60288403.624329865,
+      "one_sweep_relative_error": 1.5081719847822281e-16
+    }
+  ]
+}
