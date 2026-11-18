@@ -21,3 +21,97 @@
 .blog-article .prose p{text-align:justify;text-align-last:start;hyphens:auto}.blog-article .prose blockquote p{text-align:start}.research-figure{max-width:480px}
 .blog-article .prose mjx-container[jax="CHTML"][display="true"]{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
 .optimal-transport-article .prose mjx-container[jax="CHTML"][display="true"]>mjx-math{display:table!important;margin-left:auto!important;margin-right:auto!important}
+.article-contents {
+  margin: 0 0 2rem;
+  font-size: .95em;
+}
+.bayes-example {
+  border-left: 3px solid #b8c5cf;
+  margin: 20px 0;
+  padding: 12px 18px;
+}
+.bayes-algorithm {
+  border: 1px solid #829bb0;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 20px 0;
+}
+.numbered-sections {
+  counter-reset: section;
+}
+.numbered-sections > h2 {
+  counter-increment: section;
+  counter-reset: subsection;
+}
+.numbered-sections > h3 {
+  counter-increment: subsection;
+  counter-reset: subsubsection;
+}
+.numbered-sections > h4 {
+  counter-increment: subsubsection;
+}
+.numbered-sections > h2::before { content: counter(section); }
+.numbered-sections > h3::before { content: counter(section) "." counter(subsection); }
+.numbered-sections > h4::before { content: counter(section) "." counter(subsection) "." counter(subsubsection); }
+.numbered-sections > :is(h2, h3, h4)::before {
+  margin-right: .65em;
+  color: var(--link);
+  font-variant-numeric: tabular-nums;
+}
+.bayes-example summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.bayes-example[open] summary {
+  margin-bottom: 14px;
+}
+
+.portrait-scan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 17px;
+}
+.scan-stack {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+.scan-stack img {
+  display: block;
+}
+.portrait-scan-grid img {
+  display: block;
+  width: 100%;
+}
+.portrait-scan-grid > a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: calc((100% - 12px) / 2);
+  justify-self: center;
+}
+.article-contents h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.article-contents nav {
+  display: block;
+}
+.article-contents ol {
+  counter-reset: toc-section;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.article-contents ol ol {
+  display: none;
+}
+.article-contents li {
+  counter-increment: toc-section;
+  margin: .28em 0;
+}
+.article-contents li > a::before {
+  content: counters(toc-section, ".") "  ";
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
