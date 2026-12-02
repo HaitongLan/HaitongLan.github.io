@@ -1,376 +1,96 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Convex Optimization — Haitong Lan</title>
-<meta name="description" content="An ongoing study notebook on convex optimization.">
-<link rel="canonical" href="https://HaitongLan.github.io/p/convex-optimization/"><link rel="icon" type="image/x-icon" href="/favicon-v2.ico?v=ht-20261014">
-<link rel="stylesheet" href="/academic.css?v=13ef457819e9d9244f0086c821aaf7f9">
-<link rel="stylesheet" href="/academic-syntax.css">
-
-
-<script>MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true,tags:"ams"},output:{displayOverflow:"linebreak",linebreaks:{inline:true,width:"100%"}},startup:{elements:[".blog-article"]}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
-
-</head>
-<body class="blog-page"><a class="skip" href="#main">Skip to content</a><div class="shell">
-<header class="site-header"><a class="name" href="/">Haitong Lan</a>
-<nav aria-label="Main navigation"><a href="/">Home</a><a href="/research/">Research</a><a href="/publications/">Publications</a><a href="/post/" aria-current="page">Blogs</a></nav></header>
-<main id="main">
-
-
-<div class="article-layout">
-<article class="blog-article">
-<header class="page-heading"><h1>Convex Optimization</h1><p class="meta">September 13, 2026 · 47 min read · Mathematics</p><p class="lead">An ongoing study notebook on convex optimization.</p></header>
-
-<section class="article-contents" aria-labelledby="article-contents-title">
-  <h2 id="article-contents-title">Contents</h2>
-  <nav id="ArticleTableOfContents">
-  <ol>
-    <li><a href="#convex-sets-and-cones">Convex Sets and Cones</a></li>
-    <li><a href="#convex-functions">Convex Functions</a></li>
-    <li><a href="#convex-problems">Convex Problems</a></li>
-    <li><a href="#lagrange-duality">Lagrange Duality</a></li>
-    <li><a href="#gradient-descent-for-unconstrained-problems">Gradient Descent for Unconstrained Problems</a></li>
-    <li><a href="#gradient-methods-for-constrained-problems">Gradient Methods for Constrained Problems</a></li>
-    <li><a href="#subgradient-methods">Subgradient Methods</a></li>
-    <li><a href="#mirror-descent">Mirror Descent</a></li>
-    <li><a href="#proximal-gradient-methods">Proximal Gradient Methods</a></li>
-    <li><a href="#dual-and-primaldual-methods">Dual and Primal–Dual Methods</a></li>
-    <li><a href="#alternating-direction-method-of-multipliers">Alternating Direction Method of Multipliers</a></li>
-    <li><a href="#quasi-newton-methods">Quasi-Newton Methods</a></li>
-  </ol>
-</nav>
-</section>
-
-<div class="prose"><h2 id="convex-sets-and-cones">Convex Sets and Cones</h2>
-<p>先认识凸集及其构造方法，再用超平面描述凸集，最后讨论如何由锥定义大小关系，以及对偶锥如何检验这些关系。</p>
-<p><strong>Definition 1 (Affine and Convex Sets, 仿射集与凸集).</strong> A set $C\subseteq\mathbb R^n$ is affine if
-</p>
-$$
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Convex Optimization — Haitong Lan</title>
+<meta name=description content="Course notes on convex optimization"><link rel=canonical href=https://HaitongLan.github.io/p/convex-optimization/><link rel=icon type=image/x-icon href="/favicon-v2.ico?v=ht-20261014"><link rel=stylesheet href="/academic.css?v=13ef457819e9d9244f0086c821aaf7f9"><link rel=stylesheet href=/academic-syntax.css><script>MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:!0,tags:"ams"},output:{displayOverflow:"linebreak",linebreaks:{inline:!0,width:"100%"}},startup:{elements:[".blog-article"]}}</script><script defer src=https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js></script></head><body class=blog-page><a class=skip href=#main>Skip to content</a><div class=shell><header class=site-header><a class=name href=/>Haitong Lan</a><nav aria-label="Main navigation"><a href=/>Home</a><a href=/research/>Research</a><a href=/publications/>Publications</a><a href=/post/ aria-current=page>Blogs</a></nav></header><main id=main><div class=article-layout><article class=blog-article><header class=page-heading><h1>Convex Optimization</h1><p class=meta>Published <time datetime=2026-09-13>September 13, 2026</time> · Updated <time datetime=2026-12-02>December 2, 2026</time> · 47 min read · Mathematics</p><p class=lead>Course notes on convex optimization</p></header><section class=article-contents aria-labelledby=article-contents-title><h2 id=article-contents-title>Contents</h2><nav id=ArticleTableOfContents><ol><li><a href=#convex-sets-and-cones>Convex Sets and Cones</a></li><li><a href=#convex-functions>Convex Functions</a></li><li><a href=#convex-problems>Convex Problems</a></li><li><a href=#lagrange-duality>Lagrange Duality</a></li><li><a href=#gradient-descent-for-unconstrained-problems>Gradient Descent for Unconstrained Problems</a></li><li><a href=#gradient-methods-for-constrained-problems>Gradient Methods for Constrained Problems</a></li><li><a href=#subgradient-methods>Subgradient Methods</a></li><li><a href=#mirror-descent>Mirror Descent</a></li><li><a href=#proximal-gradient-methods>Proximal Gradient Methods</a></li><li><a href=#dual-and-primaldual-methods>Dual and Primal–Dual Methods</a></li><li><a href=#alternating-direction-method-of-multipliers>Alternating Direction Method of Multipliers</a></li><li><a href=#quasi-newton-methods>Quasi-Newton Methods</a></li><li><a href=#references>References</a></li></ol></nav></section><div class=prose><h2 id=convex-sets-and-cones>Convex Sets and Cones</h2><p>先认识凸集及其构造方法，再用超平面描述凸集，最后讨论如何由锥定义大小关系，以及对偶锥如何检验这些关系。</p><p><strong>Definition 1 (Affine and Convex Sets, 仿射集与凸集).</strong> A set $C\subseteq\mathbb R^n$ is affine if</p>$$
 \theta x+(1-\theta)y\in C,\qquad x,y\in C,\quad\theta\in\mathbb R.
-$$
-<p>
-It is convex if the same condition holds for every $\theta\in[0,1]$.</p>
-<p>仿射集包含任意两点之间的整条直线，凸集只要求包含线段。因此仿射集一定凸，反之不成立。</p>
-<p><strong>Definition 2 (Convex Combination and Convex Hull, 凸组合与凸包).</strong> A convex combination of $x_1,\ldots,x_k$ is
-</p>
-$$
+$$<p>It is convex if the same condition holds for every $\theta\in[0,1]$.</p><p>仿射集包含任意两点之间的整条直线，凸集只要求包含线段。因此仿射集一定凸，反之不成立。</p><p><strong>Definition 2 (Convex Combination and Convex Hull, 凸组合与凸包).</strong> A convex combination of $x_1,\ldots,x_k$ is</p>$$
 x=\sum_{i=1}^k\theta_i x_i,\qquad
 \theta_i\geq0,\quad\sum_{i=1}^k\theta_i=1.
-$$
-<p>
-The convex hull of $C$ is the set of all finite convex combinations of points in $C$:
-</p>
-$$
+$$<p>The convex hull of $C$ is the set of all finite convex combinations of points in $C$:</p>$$
 \operatorname{conv}C=
 \left\lbrace\sum_{i=1}^k\theta_i x_i:
 k\geq1,\ x_i\in C,\ \theta_i\geq0,\ \sum_i\theta_i=1\right\rbrace.
-$$
-<p>
-It is the smallest convex set containing $C$.</p>
-<p>凸集的两点定义反复应用后，便得到对任意有限凸组合的封闭性。下面先列出常见的凸集，再讨论如何构造新的凸集。</p>
-<p><strong>Definition 3 (Hyperplanes and Polyhedra, 超平面与多面体).</strong> For $a\neq0$, a hyperplane and a closed halfspace are respectively</p>
-$$
+$$<p>It is the smallest convex set containing $C$.</p><p>凸集的两点定义反复应用后，便得到对任意有限凸组合的封闭性。下面先列出常见的凸集，再讨论如何构造新的凸集。</p><p><strong>Definition 3 (Hyperplanes and Polyhedra, 超平面与多面体).</strong> For $a\neq0$, a hyperplane and a closed halfspace are respectively</p>$$
 H=\lbrace x:a^\top x=b\rbrace,\qquad H_-=\lbrace x:a^\top x\leq b\rbrace.
-$$
-<p>A polyhedron is a set $\mathcal P=\lbrace x:Gx\leq h,\ Ax=b\rbrace$. All these sets are convex.</p>
-<p>超平面是平直的边界，半空间选取边界的一侧，多面体则同时满足有限个这样的线性要求。</p>
-<p><strong>Definition 4 ($\ell_p$ Norms and Norm Balls, 向量范数与范数球).</strong> For $x\in\mathbb R^n$,</p>
-$$
+$$<p>A polyhedron is a set $\mathcal P=\lbrace x:Gx\leq h,\ Ax=b\rbrace$. All these sets are convex.</p><p>超平面是平直的边界，半空间选取边界的一侧，多面体则同时满足有限个这样的线性要求。</p><p><strong>Definition 4 ($\ell_p$ Norms and Norm Balls, 向量范数与范数球).</strong> For $x\in\mathbb R^n$,</p>$$
 \|x\|_p=\left(\sum_{i=1}^n|x_i|^p\right)^{1/p},\quad 1\leq p<\infty,\qquad
 \|x\|_\infty=\max_i|x_i|.
-$$
-<p>For any norm and $r\geq0$, the norm ball $\lbrace x:\|x-x_c\|\leq r\rbrace$ is convex.</p>
-<p>$p=1,2,\infty$ 分别对应绝对值之和、欧氏长度和最大绝对值；在二维中，单位球分别呈菱形、圆形和正方形。</p>
-<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：函数空间中的 Lp 范数</summary>
-<p>有限维向量用 $\ell_p$，函数空间中对应的是 $L_p$。对测度 $\mu$ 下的可测函数，</p>
-$$
+$$<p>For any norm and $r\geq0$, the norm ball $\lbrace x:\|x-x_c\|\leq r\rbrace$ is convex.</p><p>$p=1,2,\infty$ 分别对应绝对值之和、欧氏长度和最大绝对值；在二维中，单位球分别呈菱形、圆形和正方形。</p><details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：函数空间中的 Lp 范数</summary><p>有限维向量用 $\ell_p$，函数空间中对应的是 $L_p$。对测度 $\mu$ 下的可测函数，</p>$$
 \|f\|_{L_p}=\left(\int|f|^p\,d\mu\right)^{1/p},\quad 1\leq p<\infty,
 \qquad\|f\|_{L_\infty}=\operatorname*{ess\,sup}|f|.
+$$<p>下文默认 $\|\cdot\|_p$ 表示向量范数。</p></details><p><strong>Proposition 5 (Operations that Preserve Convexity, 保凸运算).</strong> Convexity is preserved under:</p><ul><li><strong>Intersection:</strong> $\bigcap_\alpha C_\alpha$ when every $C_\alpha$ is convex.</li><li><strong>Affine image and inverse image:</strong> $AC+b$ and $\lbrace x:Ax+b\in C\rbrace$ when $C$ is convex.</li><li><strong>Perspective mapping:</strong> the image of a convex set in $\lbrace(x,t):t>0\rbrace$ under $P(x,t)=x/t$.</li><li><strong>Linear-fractional mapping:</strong> the image of a convex set under
 $$
-<p>下文默认 $\|\cdot\|_p$ 表示向量范数。</p>
-</details>
-<p><strong>Proposition 5 (Operations that Preserve Convexity, 保凸运算).</strong> Convexity is preserved under:</p>
-<ul>
-<li><strong>Intersection:</strong> $\bigcap_\alpha C_\alpha$ when every $C_\alpha$ is convex.</li>
-<li><strong>Affine image and inverse image:</strong> $AC+b$ and $\lbrace x:Ax+b\in C\rbrace$ when $C$ is convex.</li>
-<li><strong>Perspective mapping:</strong> the image of a convex set in $\lbrace(x,t):t>0\rbrace$ under $P(x,t)=x/t$.</li>
-<li><strong>Linear-fractional mapping:</strong> the image of a convex set under
-$$
-  f(x)=\frac{Ax+b}{c^\top x+d},\qquad c^\top x+d>0.
-  $$</li>
-</ul>
-<p>前两项可直接代入凸组合验证。透视映射通过重新分配正权重保持凸性；线性分式映射则是仿射映射与透视映射的复合。</p>
-<p>例如，椭球是单位球的仿射像。对可逆矩阵 $A$，令 $P=AA^\top$，则
-</p>
-$$
+f(x)=\frac{Ax+b}{c^\top x+d},\qquad c^\top x+d>0.
+$$</li></ul><p>前两项可直接代入凸组合验证。透视映射通过重新分配正权重保持凸性；线性分式映射则是仿射映射与透视映射的复合。</p><p>例如，椭球是单位球的仿射像。对可逆矩阵 $A$，令 $P=AA^\top$，则</p>$$
 \mathcal E=\lbrace x_c+Au:\|u\|_2\leq1\rbrace
 =\lbrace x:(x-x_c)^\top P^{-1}(x-x_c)\leq1\rbrace.
-$$
-<p>
-前面通过组合点构造凸集；反过来，也可以用超平面从外部描述它。</p>
-<p><strong>Theorem 6 (Separating and Supporting Hyperplanes, 分离与支撑超平面).</strong> Any two nonempty disjoint convex sets $C,D\subseteq\mathbb R^n$ admit a separating hyperplane:</p>
-$$
+$$<p>前面通过组合点构造凸集；反过来，也可以用超平面从外部描述它。</p><p><strong>Theorem 6 (Separating and Supporting Hyperplanes, 分离与支撑超平面).</strong> Any two nonempty disjoint convex sets $C,D\subseteq\mathbb R^n$ admit a separating hyperplane:</p>$$
 a^\top x\leq b\leq a^\top y,\qquad x\in C,\ y\in D,\quad a\neq0.
-$$
-<p>If one set is compact and the other is closed, they can be strongly separated. At every boundary point $x_0$ of a nonempty convex set $C$, there exists a supporting hyperplane:</p>
-$$
+$$<p>If one set is compact and the other is closed, they can be strongly separated. At every boundary point $x_0$ of a nonempty convex set $C$, there exists a supporting hyperplane:</p>$$
 a^\top x\leq a^\top x_0,\qquad x\in C,\quad a\neq0.
-$$
-<p>分离超平面把两个集合放在两侧；支撑超平面则贴住集合的边界，让整个集合位于同一侧。特别地，闭凸集外的点可以被线性不等式与集合严格区分，这将用于后面的双对偶刻画。</p>
-<p>接下来把凸集增加一个结构：允许从原点沿其中的方向任意非负缩放。凸组合去掉权重和为 $1$ 的限制，就得到锥组合。</p>
-<p><strong>Definition 7 (Conic Combination and Convex Cone, 锥组合与凸锥).</strong> A conic combination is a sum $\sum_i\theta_i x_i$ with $\theta_i\geq0$. A nonempty set $K$ is a convex cone if</p>
-$$
+$$<p>分离超平面把两个集合放在两侧；支撑超平面则贴住集合的边界，让整个集合位于同一侧。特别地，闭凸集外的点可以被线性不等式与集合严格区分，这将用于后面的双对偶刻画。</p><p>接下来把凸集增加一个结构：允许从原点沿其中的方向任意非负缩放。凸组合去掉权重和为 $1$ 的限制，就得到锥组合。</p><p><strong>Definition 7 (Conic Combination and Convex Cone, 锥组合与凸锥).</strong> A conic combination is a sum $\sum_i\theta_i x_i$ with $\theta_i\geq0$. A nonempty set $K$ is a convex cone if</p>$$
 x,y\in K,\quad\alpha,\beta\geq0\quad\Longrightarrow\quad\alpha x+\beta y\in K.
-$$
-<p>常见凸锥包括非负正交锥 $\mathbb R_+^n$、半正定锥 $\mathbb S_+^n$ 和二阶锥</p>
-$$
+$$<p>常见凸锥包括非负正交锥 $\mathbb R_+^n$、半正定锥 $\mathbb S_+^n$ 和二阶锥</p>$$
 \mathcal Q^{n+1}=\lbrace(x,t):\|x\|_2\leq t\rbrace.
-$$
-<p>结合前面的保凸运算，$\lbrace x:\|Ax+b\|_2\leq c^\top x+d\rbrace$ 是二阶锥的仿射逆像，因此也是凸集。</p>
-<p>实数中，$a\leq b$ 等价于 $b-a\in\mathbb R_+$。推广到向量时，可以用锥 $K$ 规定哪些方向算作“非负”。</p>
-<p><strong>Definition 8 (Proper Cone and Generalized Inequality, 正则锥与广义不等式).</strong> A cone $K$ is proper if it is closed, convex, pointed, and has nonempty interior, where pointedness means $K\cap(-K)=\lbrace0\rbrace$. A proper cone induces
-</p>
-$$
+$$<p>结合前面的保凸运算，$\lbrace x:\|Ax+b\|_2\leq c^\top x+d\rbrace$ 是二阶锥的仿射逆像，因此也是凸集。</p><p>实数中，$a\leq b$ 等价于 $b-a\in\mathbb R_+$。推广到向量时，可以用锥 $K$ 规定哪些方向算作“非负”。</p><p><strong>Definition 8 (Proper Cone and Generalized Inequality, 正则锥与广义不等式).</strong> A cone $K$ is proper if it is closed, convex, pointed, and has nonempty interior, where pointedness means $K\cap(-K)=\lbrace0\rbrace$. A proper cone induces</p>$$
 x\preceq_K y\iff y-x\in K,\qquad
 x\prec_K y\iff y-x\in\operatorname{int}K.
-$$
-<p>当 $K=\mathbb R_+^n$ 时，得到逐分量不等式；当 $K=\mathbb S_+^n$ 时，得到矩阵的 Loewner 次序 $A\preceq B\iff B-A\succeq0$。</p>
-<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：为什么用正则锥定义广义不等式</summary>
-<p>普通锥只要求沿已有方向非负缩放后仍在集合中；前面定义的凸锥还要求非负组合封闭。在此基础上，正则锥进一步要求闭、尖且内部非空，使它适合规定“正方向”：</p>
-<ul>
-<li><strong>凸：</strong> 两个允许的位移合起来，仍然允许。因此先从 $a$ 正向走到 $b$，再从 $b$ 正向走到 $c$，总位移仍为正，即 $a\preceq_K b$ 且 $b\preceq_K c$ 推出 $a\preceq_K c$。</li>
-<li><strong>尖：</strong> 不能同时允许一个非零位移和它的反方向。例如 $(1,0)$ 与 $(-1,0)$ 不能同时属于 $K$，否则向右、向左都算正，两个不同的点就可能互相“比对方大”。尖性排除这种情况，保证 $a\preceq_K b$ 且 $b\preceq_K a$ 时只能有 $a=b$，这就是反对称性。</li>
-<li><strong>闭：</strong> 边界也算进去，不会无限接近一个允许方向，极限却突然不允许。因此一串成立的广义不等式在两端点收敛后仍然成立。</li>
-<li><strong>内部非空：</strong> 在所在空间里有厚度，不只是细线或薄片。位移若落在内部，稍微扰动仍为正，这给出了有余量的严格不等式。</li>
-</ul>
-<p>“尖”不要求不同向量的长度不同，也不要求图形一定有一个尖角；它只禁止同时包含 $v$ 和 $-v$（$v\neq0$）。例如右上象限同时包含等长的 $(1,0)$ 与 $(0,1)$，但不包含它们的反方向，因而仍然是尖锥。相反，上半平面同时包含向左和向右的水平向量，所以不尖。</p>
-<p>锥结构还保证平移和非负数乘保持次序：</p>
-$$
+$$<p>当 $K=\mathbb R_+^n$ 时，得到逐分量不等式；当 $K=\mathbb S_+^n$ 时，得到矩阵的 Loewner 次序 $A\preceq B\iff B-A\succeq0$。</p><details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：为什么用正则锥定义广义不等式</summary><p>普通锥只要求沿已有方向非负缩放后仍在集合中；前面定义的凸锥还要求非负组合封闭。在此基础上，正则锥进一步要求闭、尖且内部非空，使它适合规定“正方向”：</p><ul><li><strong>凸：</strong> 两个允许的位移合起来，仍然允许。因此先从 $a$ 正向走到 $b$，再从 $b$ 正向走到 $c$，总位移仍为正，即 $a\preceq_K b$ 且 $b\preceq_K c$ 推出 $a\preceq_K c$。</li><li><strong>尖：</strong> 不能同时允许一个非零位移和它的反方向。例如 $(1,0)$ 与 $(-1,0)$ 不能同时属于 $K$，否则向右、向左都算正，两个不同的点就可能互相“比对方大”。尖性排除这种情况，保证 $a\preceq_K b$ 且 $b\preceq_K a$ 时只能有 $a=b$，这就是反对称性。</li><li><strong>闭：</strong> 边界也算进去，不会无限接近一个允许方向，极限却突然不允许。因此一串成立的广义不等式在两端点收敛后仍然成立。</li><li><strong>内部非空：</strong> 在所在空间里有厚度，不只是细线或薄片。位移若落在内部，稍微扰动仍为正，这给出了有余量的严格不等式。</li></ul><p>“尖”不要求不同向量的长度不同，也不要求图形一定有一个尖角；它只禁止同时包含 $v$ 和 $-v$（$v\neq0$）。例如右上象限同时包含等长的 $(1,0)$ 与 $(0,1)$，但不包含它们的反方向，因而仍然是尖锥。相反，上半平面同时包含向左和向右的水平向量，所以不尖。</p><p>锥结构还保证平移和非负数乘保持次序：</p>$$
 x\preceq_K y\Longrightarrow
 \alpha x+z\preceq_K\alpha y+z,\qquad\alpha\geq0.
-$$
-<p>不需要四个条件全部满足才能定义某种次序。例如二维空间中向右的射线，只允许同一水平线上的点比较，但它没有二维厚度，也就没有上述内部意义下的严格正方向。右上象限则有内部：向右且向上移动对应严格大于，只向右移动虽然两点不同，却只对应非严格大于。两个点也可能不可比，例如从一点到另一点，一个坐标增加、另一个减少。</p>
-</details>
-<p>锥规定了正方向，接下来问：哪些线性测量会把这些正方向读成非负数？</p>
-<p><strong>Definition 9 (Dual Cone, 对偶锥).</strong> The dual cone of $K\subseteq\mathbb R^n$ is
-</p>
-$$
+$$<p>不需要四个条件全部满足才能定义某种次序。例如二维空间中向右的射线，只允许同一水平线上的点比较，但它没有二维厚度，也就没有上述内部意义下的严格正方向。右上象限则有内部：向右且向上移动对应严格大于，只向右移动虽然两点不同，却只对应非严格大于。两个点也可能不可比，例如从一点到另一点，一个坐标增加、另一个减少。</p></details><p>锥规定了正方向，接下来问：哪些线性测量会把这些正方向读成非负数？</p><p><strong>Definition 9 (Dual Cone, 对偶锥).</strong> The dual cone of $K\subseteq\mathbb R^n$ is</p>$$
 K^*=\lbrace y:y^\top x\geq0\text{ for every }x\in K\rbrace.
-$$
-<p>这个定义来自保持次序的要求：若 $u\preceq_K v$，希望 $y^\top u\leq y^\top v$，就必须要求 $y^\top x\geq0$ 对所有 $x\in K$ 成立。因此，$K$ 规定正方向，$K^*$ 收集与这些方向相容的线性测量。广义不等式由 $K$ 本身诱导；定义 $K^*$ 并不要求 $K$ 正则。</p>
-<p><strong>Theorem 10 (Dual-Cone Properties, 对偶锥的性质).</strong> The dual cone is always closed and convex. For a closed convex cone $K$,
-</p>
-$$
+$$<p>这个定义来自保持次序的要求：若 $u\preceq_K v$，希望 $y^\top u\leq y^\top v$，就必须要求 $y^\top x\geq0$ 对所有 $x\in K$ 成立。因此，$K$ 规定正方向，$K^*$ 收集与这些方向相容的线性测量。广义不等式由 $K$ 本身诱导；定义 $K^*$ 并不要求 $K$ 正则。</p><p><strong>Theorem 10 (Dual-Cone Properties, 对偶锥的性质).</strong> The dual cone is always closed and convex. For a closed convex cone $K$,</p>$$
 K^{**}=K,\qquad
 z\in K\iff y^\top z\geq0\text{ for every }y\in K^*.
-$$
-<p>
-The dual of a proper cone is proper.</p>
-<p>双对偶结论是分离定理的直接应用：若 $z\notin K$，就存在 $y\in K^*$ 使 $y^\top z<0$。因此，对偶锥不仅给出必要的不等式，还能完整刻画闭凸锥。</p>
-<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：对偶锥的结构与拉格朗日乘子</summary>
-<p>闭凸锥的尖性和内部通过对偶交换角色：</p>
-$$
+$$<p>The dual of a proper cone is proper.</p><p>双对偶结论是分离定理的直接应用：若 $z\notin K$，就存在 $y\in K^*$ 使 $y^\top z<0$。因此，对偶锥不仅给出必要的不等式，还能完整刻画闭凸锥。</p><details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：对偶锥的结构与拉格朗日乘子</summary><p>闭凸锥的尖性和内部通过对偶交换角色：</p>$$
 K\text{ is pointed}\iff\operatorname{int}K^*\neq\varnothing,\qquad
 \operatorname{int}K\neq\varnothing\iff K^*\text{ is pointed}.
-$$
-<p>这解释了正则锥的对偶为何仍然正则。它在优化中的作用也由符号要求决定：对可行约束 $g(x)\preceq_K0$，选择 $\lambda\in K^*$，便有
-</p>
-$$
+$$<p>这解释了正则锥的对偶为何仍然正则。它在优化中的作用也由符号要求决定：对可行约束 $g(x)\preceq_K0$，选择 $\lambda\in K^*$，便有</p>$$
 \lambda^\top g(x)\leq0,\qquad
 f_0(x)+\lambda^\top g(x)\leq f_0(x).
-$$
-<p>
-这正是拉格朗日下界的来源。普通不等式对应 $K=K^*=\mathbb R_+$，因此恢复熟悉的乘子条件 $\lambda\geq0$；完整推导放在对偶章节。</p>
-</details>
-<p>最后，用范数锥把这些抽象定义落到具体计算上。为计算它的对偶，先引入单位球上线性测量的最大值。</p>
-<p><strong>Definition 11 (Dual Norm, 对偶范数).</strong> The dual norm of $\|\cdot\|$ is
-</p>
-$$
+$$<p>这正是拉格朗日下界的来源。普通不等式对应 $K=K^*=\mathbb R_+$，因此恢复熟悉的乘子条件 $\lambda\geq0$；完整推导放在对偶章节。</p></details><p>最后，用范数锥把这些抽象定义落到具体计算上。为计算它的对偶，先引入单位球上线性测量的最大值。</p><p><strong>Definition 11 (Dual Norm, 对偶范数).</strong> The dual norm of $\|\cdot\|$ is</p>$$
 \|y\|_*=\sup_{\|x\|\leq1}y^\top x.
-$$
-<p>由定义可得 $|y^\top x|\leq\|y\|_*\|x\|$。对共轭指数 $p,q\in[1,\infty]$，满足 $1/p+1/q=1$ 时，Hölder 不等式及取等条件给出
-</p>
-$$
+$$<p>由定义可得 $|y^\top x|\leq\|y\|_*\|x\|$。对共轭指数 $p,q\in[1,\infty]$，满足 $1/p+1/q=1$ 时，Hölder 不等式及取等条件给出</p>$$
 \|\cdot\|_p^*=\|\cdot\|_q.
-$$
-<p>
-特别地，欧氏范数自对偶，$\ell_1$ 与 $\ell_\infty$ 互为对偶。</p>
-<p><strong>Proposition 12 (Norm-Cone Duality, 范数锥的对偶).</strong> For
-</p>
-$$
+$$<p>特别地，欧氏范数自对偶，$\ell_1$ 与 $\ell_\infty$ 互为对偶。</p><p><strong>Proposition 12 (Norm-Cone Duality, 范数锥的对偶).</strong> For</p>$$
 K=\lbrace(x,t):\|x\|\leq t\rbrace,
-$$
-<p>
-the dual cone is
-</p>
-$$
+$$<p>the dual cone is</p>$$
 K^*=\lbrace(y,s):\|y\|_*\leq s\rbrace.
-$$
-<p>证明只需检查 $y^\top x+st$ 在锥上是否非负。对 $t>0$ 缩放到 $t=1$ 后，其最小值为 $s-\|y\|_*$；$t=0$ 时只有 $x=0$，不增加限制。因此二阶锥自对偶。非负正交锥和半正定锥也自对偶，后者使用矩阵内积 $\langle A,B\rangle=\operatorname{tr}(AB)$。</p>
-<details class="cone-geometry" style="border:1.5px solid #337eab;border-radius:6px;padding:16px 20px;margin:24px 0">
-<summary style="cursor:pointer;font-weight:600;color:#337eab">几何直观：凸锥、广义不等式、对偶锥与对偶范数</summary>
-<figure style="max-width:760px;margin:16px auto">
-<img src="cone-intuition.svg" alt="非负组合生成凸锥；平移正交锥比较向量；对偶锥收集与原锥所有方向夹角不超过九十度的向量" style="width:100%;height:auto">
-<figcaption>图中锥都从原点无限延伸，画出的边缘仅为示意；中图将锥的顶点移到 x。</figcaption>
-</figure>
-<p><strong>图 (a)：锥组合是在两根方向之间“铺出一片区域”。</strong> 把 $a,b$ 分别拉长、缩短，再首尾相加；只允许非负倍数，不允许反向。所有结果组成蓝色扇形 $K$，例如橙色的 $a+b$。凸组合要求权重和为 $1$，只铺出 $a,b$ 之间的线段；锥组合没有这个限制，便能从原点向外无限延伸。凸锥中的两点连线仍在锥内，每个方向也能任意非负缩放。</p>
-<p><strong>正则锥是适合规定“正方向”的凸锥。</strong> 图中的闭扇形和非负象限都是例子：边界包含在内（闭）；内部没有缺口（凸）；不同时容纳某个非零方向及其反方向（尖）；也不是一条细线，而有真正的内部区域（内部非空）。半平面虽然闭、凸且有内部，但边界包含一整条过原点的直线，不尖；单独一条射线则没有二维内部。这两者都不是二维正则锥。</p>
-<p><strong>图 (b)：比较大小，就是把锥的顶点搬到 $x$。</strong> 以 $K=\mathbb R_+^2$ 为例，蓝色区域 $x+K$ 中的点就是所有满足 $x\preceq_K y$ 的点。$y$ 在内部，两个坐标都增加，所以 $x\prec_K y$；$z$ 在边界，一个坐标不变，所以只有 $x\preceq_K z$，不是严格次序。$w$ 在左上方：一个坐标减少、另一个增加，故它与 $x$ 不可比。这里的“大”不是离原点更远，而是位移属于规定的正方向。</p>
-<p>图中的 $y,z$ 都比 $x$ 大，但它们彼此不可比：$z$ 比 $y$ 靠左，也比 $y$ 靠上。传递性说的是另一种情形，例如另取 $a=(0,0)$、$b=(1,2)$、$c=(3,3)$，两次移动都向右上，总移动也向右上，因此 $a\preceq_K b\preceq_K c$。把这些点一起平移，或把位移乘以非负数，都不改变比较关系。</p>
-<p><strong>图 (c)：对偶锥收集所有“看原锥不带负投影”的方向。</strong> 蓝色为原锥 $K$，橙色为对偶锥 $K^*$，两者重叠处颜色加深。对非零向量，内积非负等价于夹角不超过 $90^\circ$：一个方向只有与蓝色锥中的每个方向都满足这个要求，才能进入对偶锥。橙色边界方向 $q$ 恰好与蓝色下边界方向 $v$ 垂直，与其他蓝色方向则成锐角；再向外转到红色 $w$，它与 $v$ 就成钝角，因而被排除。对偶锥不是原锥的外部，而是另一组满足夹角条件的方向；在这个例子中，原锥较窄，对偶锥反而较宽。</p>
-<figure style="max-width:760px;margin:16px auto">
-<img src="dual-norm-geometry.svg" alt="移动支撑线计算菱形和正方形单位球的对偶范数，以及通过单位截面判断范数锥的对偶" style="width:100%;height:auto">
-<figcaption>橙色平行线表示线性测量的等值线；沿箭头方向移动，读数增大。右图为一维绝对值范数生成的二维锥。</figcaption>
-</figure>
-<p>这里的“球”是<strong>范数单位球</strong>，不一定是圆：欧氏范数要求 $\sqrt{x_1^2+x_2^2}\leq1$，得到圆盘；$\ell_1$ 范数要求 $|x_1|+|x_2|\leq1$，得到菱形；$\ell_\infty$ 范数要求 $\max(|x_1|,|x_2|)\leq1$，也就是两个坐标分别处于 $[-1,1]$，得到正方形。例如 $(1,0)$ 与 $(1,1)$ 的欧氏长度不同，但 $\ell_\infty$ 长度都为 $1$。这里先选定范数，再由它构造范数球和范数锥，不是由任意锥直接诱导出范数。</p>
-<p><strong>图 (d)、(e)：对偶范数是单位球在给定测量方向上的最大读数。</strong> 固定 $y$，把垂直于它的直线 $y^\top x=c$ 沿箭头方向推，直到最后一次碰到蓝色单位球；这时的 $c$ 就是 $\|y\|_*$。图中同取 $y=(1,0.6)$：菱形单位球在 $(1,0)$ 取得最大读数 $1$，因此 $\ell_1$ 的对偶是 $\ell_\infty$；正方形单位球在 $(1,1)$ 取得最大读数 $1.6$，因此 $\ell_\infty$ 的对偶是 $\ell_1$。若单位球是圆，接触点沿 $y$ 的方向，最大读数就是 $\|y\|_2$，所以欧氏范数自对偶。这里的读数是内积；只有 $y$ 为欧氏单位向量时，它才等于投影长度。</p>
-<p><strong>为什么 $\ell_1$ 的单位球是菱形？</strong> 在第一象限，$|x_1|+|x_2|\leq1$ 就是 $x_1+x_2\leq1$，边界是连接 $(1,0)$ 与 $(0,1)$ 的斜线。其余三个象限对称复制，四条斜边围成菱形。<strong>为什么 $\ell_\infty$ 的单位球是正方形？</strong> $\max(|x_1|,|x_2|)\leq1$ 等价于 $|x_1|\leq1$ 且 $|x_2|\leq1$：横坐标、纵坐标各自在 $[-1,1]$ 内，围成正方形。前者限制两个坐标的总额度，后者分别限制每个坐标的额度。</p>
-<figure style="max-width:760px;margin:16px auto">
-<img src="norm-cone-stack.svg" alt="菱形、圆盘、正方形截面随高度同比放大，分别堆叠成不同的范数锥" style="width:100%;height:auto">
-<figcaption>橙色为 t=1 的单位球截面，蓝色为其他高度的截面轮廓；锥包括轮廓围成的实心区域，不只是画出的几层线。</figcaption>
-</figure>
-<p><strong>图 (g)–(i)：范数锥就是把逐渐放大的范数球叠起来。</strong> $K=\lbrace(x,t):\|x\|\leq t\rbrace$ 中，$x$ 是横向位置，$t$ 是额外增加的高度。在高度 $1$ 放一个单位球，在高度 $2$ 放一个放大两倍的球，依此类推，把所有高度的实心截面叠起来。菱形叠成一种四棱锥，正方形叠成另一种四棱锥，圆盘叠成圆锥。因此“截面”是固定高度后横切出来的形状，不是把整个锥压到平面上的投影。</p>
-<p><strong>图 (f) 也不是投影，而是直接画出低维的范数锥。</strong> 那里 $x$ 只有一个坐标，单位球是区间 $[-1,1]$；不同高度的区间叠起来，就是 $|x|\leq t$ 的 V 形内部。橙色横线是高度 $1$ 的截面；斜虚线则是支撑线，不是投影线。</p>
-<p><strong>Norm-Cone Duality 问的不是“截面长什么样”，而是“哪些测量在整个锥上都不会给出负数”。</strong> 一个候选测量 $(y,s)$ 给锥中点 $(x,t)$ 的读数为 $y^\top x+st$。先看高度 $1$：横向部分 $y^\top x$ 有时为负，而高度部分统一补上 $s$。要让截面上所有点的总读数非负，$s$ 必须补得住最坏的负数。</p>
-<p>以图 (e) 的正方形截面为例，取 $y=(1,0.6)$。横向得分最高为 $1.6$，在对面的角点 $(-1,-1)$，最低就是 $-1.6$。所以候选测量必须满足 $s\geq1.6$。换一个 $y$，需要补上的数就是 $|y_1|+|y_2|=\|y\|_1$；因此正方形截面生成的 $\ell_\infty$ 范数锥，其对偶具有菱形截面：
-</p>
-$$
+$$<p>证明只需检查 $y^\top x+st$ 在锥上是否非负。对 $t>0$ 缩放到 $t=1$ 后，其最小值为 $s-\|y\|_*$；$t=0$ 时只有 $x=0$，不增加限制。因此二阶锥自对偶。非负正交锥和半正定锥也自对偶，后者使用矩阵内积 $\langle A,B\rangle=\operatorname{tr}(AB)$。</p><details class=cone-geometry style="border:1.5px solid #337eab;border-radius:6px;padding:16px 20px;margin:24px 0"><summary style=cursor:pointer;font-weight:600;color:#337eab>几何直观：凸锥、广义不等式、对偶锥与对偶范数</summary><figure style="max-width:760px;margin:16px auto"><img src=cone-intuition.svg alt=非负组合生成凸锥；平移正交锥比较向量；对偶锥收集与原锥所有方向夹角不超过九十度的向量 style=width:100%;height:auto><figcaption>图中锥都从原点无限延伸，画出的边缘仅为示意；中图将锥的顶点移到 x。</figcaption></figure><p><strong>图 (a)：锥组合是在两根方向之间“铺出一片区域”。</strong> 把 $a,b$ 分别拉长、缩短，再首尾相加；只允许非负倍数，不允许反向。所有结果组成蓝色扇形 $K$，例如橙色的 $a+b$。凸组合要求权重和为 $1$，只铺出 $a,b$ 之间的线段；锥组合没有这个限制，便能从原点向外无限延伸。凸锥中的两点连线仍在锥内，每个方向也能任意非负缩放。</p><p><strong>正则锥是适合规定“正方向”的凸锥。</strong> 图中的闭扇形和非负象限都是例子：边界包含在内（闭）；内部没有缺口（凸）；不同时容纳某个非零方向及其反方向（尖）；也不是一条细线，而有真正的内部区域（内部非空）。半平面虽然闭、凸且有内部，但边界包含一整条过原点的直线，不尖；单独一条射线则没有二维内部。这两者都不是二维正则锥。</p><p><strong>图 (b)：比较大小，就是把锥的顶点搬到 $x$。</strong> 以 $K=\mathbb R_+^2$ 为例，蓝色区域 $x+K$ 中的点就是所有满足 $x\preceq_K y$ 的点。$y$ 在内部，两个坐标都增加，所以 $x\prec_K y$；$z$ 在边界，一个坐标不变，所以只有 $x\preceq_K z$，不是严格次序。$w$ 在左上方：一个坐标减少、另一个增加，故它与 $x$ 不可比。这里的“大”不是离原点更远，而是位移属于规定的正方向。</p><p>图中的 $y,z$ 都比 $x$ 大，但它们彼此不可比：$z$ 比 $y$ 靠左，也比 $y$ 靠上。传递性说的是另一种情形，例如另取 $a=(0,0)$、$b=(1,2)$、$c=(3,3)$，两次移动都向右上，总移动也向右上，因此 $a\preceq_K b\preceq_K c$。把这些点一起平移，或把位移乘以非负数，都不改变比较关系。</p><p><strong>图 (c)：对偶锥收集所有“看原锥不带负投影”的方向。</strong> 蓝色为原锥 $K$，橙色为对偶锥 $K^*$，两者重叠处颜色加深。对非零向量，内积非负等价于夹角不超过 $90^\circ$：一个方向只有与蓝色锥中的每个方向都满足这个要求，才能进入对偶锥。橙色边界方向 $q$ 恰好与蓝色下边界方向 $v$ 垂直，与其他蓝色方向则成锐角；再向外转到红色 $w$，它与 $v$ 就成钝角，因而被排除。对偶锥不是原锥的外部，而是另一组满足夹角条件的方向；在这个例子中，原锥较窄，对偶锥反而较宽。</p><figure style="max-width:760px;margin:16px auto"><img src=dual-norm-geometry.svg alt=移动支撑线计算菱形和正方形单位球的对偶范数，以及通过单位截面判断范数锥的对偶 style=width:100%;height:auto><figcaption>橙色平行线表示线性测量的等值线；沿箭头方向移动，读数增大。右图为一维绝对值范数生成的二维锥。</figcaption></figure><p>这里的“球”是<strong>范数单位球</strong>，不一定是圆：欧氏范数要求 $\sqrt{x_1^2+x_2^2}\leq1$，得到圆盘；$\ell_1$ 范数要求 $|x_1|+|x_2|\leq1$，得到菱形；$\ell_\infty$ 范数要求 $\max(|x_1|,|x_2|)\leq1$，也就是两个坐标分别处于 $[-1,1]$，得到正方形。例如 $(1,0)$ 与 $(1,1)$ 的欧氏长度不同，但 $\ell_\infty$ 长度都为 $1$。这里先选定范数，再由它构造范数球和范数锥，不是由任意锥直接诱导出范数。</p><p><strong>图 (d)、(e)：对偶范数是单位球在给定测量方向上的最大读数。</strong> 固定 $y$，把垂直于它的直线 $y^\top x=c$ 沿箭头方向推，直到最后一次碰到蓝色单位球；这时的 $c$ 就是 $\|y\|_*$。图中同取 $y=(1,0.6)$：菱形单位球在 $(1,0)$ 取得最大读数 $1$，因此 $\ell_1$ 的对偶是 $\ell_\infty$；正方形单位球在 $(1,1)$ 取得最大读数 $1.6$，因此 $\ell_\infty$ 的对偶是 $\ell_1$。若单位球是圆，接触点沿 $y$ 的方向，最大读数就是 $\|y\|_2$，所以欧氏范数自对偶。这里的读数是内积；只有 $y$ 为欧氏单位向量时，它才等于投影长度。</p><p><strong>为什么 $\ell_1$ 的单位球是菱形？</strong> 在第一象限，$|x_1|+|x_2|\leq1$ 就是 $x_1+x_2\leq1$，边界是连接 $(1,0)$ 与 $(0,1)$ 的斜线。其余三个象限对称复制，四条斜边围成菱形。<strong>为什么 $\ell_\infty$ 的单位球是正方形？</strong> $\max(|x_1|,|x_2|)\leq1$ 等价于 $|x_1|\leq1$ 且 $|x_2|\leq1$：横坐标、纵坐标各自在 $[-1,1]$ 内，围成正方形。前者限制两个坐标的总额度，后者分别限制每个坐标的额度。</p><figure style="max-width:760px;margin:16px auto"><img src=norm-cone-stack.svg alt=菱形、圆盘、正方形截面随高度同比放大，分别堆叠成不同的范数锥 style=width:100%;height:auto><figcaption>橙色为 t=1 的单位球截面，蓝色为其他高度的截面轮廓；锥包括轮廓围成的实心区域，不只是画出的几层线。</figcaption></figure><p><strong>图 (g)–(i)：范数锥就是把逐渐放大的范数球叠起来。</strong> $K=\lbrace(x,t):\|x\|\leq t\rbrace$ 中，$x$ 是横向位置，$t$ 是额外增加的高度。在高度 $1$ 放一个单位球，在高度 $2$ 放一个放大两倍的球，依此类推，把所有高度的实心截面叠起来。菱形叠成一种四棱锥，正方形叠成另一种四棱锥，圆盘叠成圆锥。因此“截面”是固定高度后横切出来的形状，不是把整个锥压到平面上的投影。</p><p><strong>图 (f) 也不是投影，而是直接画出低维的范数锥。</strong> 那里 $x$ 只有一个坐标，单位球是区间 $[-1,1]$；不同高度的区间叠起来，就是 $|x|\leq t$ 的 V 形内部。橙色横线是高度 $1$ 的截面；斜虚线则是支撑线，不是投影线。</p><p><strong>Norm-Cone Duality 问的不是“截面长什么样”，而是“哪些测量在整个锥上都不会给出负数”。</strong> 一个候选测量 $(y,s)$ 给锥中点 $(x,t)$ 的读数为 $y^\top x+st$。先看高度 $1$：横向部分 $y^\top x$ 有时为负，而高度部分统一补上 $s$。要让截面上所有点的总读数非负，$s$ 必须补得住最坏的负数。</p><p>以图 (e) 的正方形截面为例，取 $y=(1,0.6)$。横向得分最高为 $1.6$，在对面的角点 $(-1,-1)$，最低就是 $-1.6$。所以候选测量必须满足 $s\geq1.6$。换一个 $y$，需要补上的数就是 $|y_1|+|y_2|=\|y\|_1$；因此正方形截面生成的 $\ell_\infty$ 范数锥，其对偶具有菱形截面：</p>$$
 K_\infty^*=\lbrace(y,s):\|y\|_1\leq s\rbrace.
-$$
-<p>若原截面是菱形，最坏负分的大小则为 $\max(|y_1|,|y_2|)$，所以对偶截面变成正方形。若原截面是圆盘，最坏负分的大小为 $\|y\|_2$，所以对偶截面仍为圆盘。这就是三类截面之间的对应：<strong>菱形与正方形互换，圆盘保持不变。</strong></p>
-<p>为什么只检查高度 $1$ 就够？因为高度 $t>0$ 的每个点都能写成 $t(v,1)$，其中 $\|v\|\leq1$；它的总读数只是高度 $1$ 时读数的 $t$ 倍，不改变正负。原点的读数则为零。于是一般结论正是
-</p>
-$$
+$$<p>若原截面是菱形，最坏负分的大小则为 $\max(|y_1|,|y_2|)$，所以对偶截面变成正方形。若原截面是圆盘，最坏负分的大小为 $\|y\|_2$，所以对偶截面仍为圆盘。这就是三类截面之间的对应：<strong>菱形与正方形互换，圆盘保持不变。</strong></p><p>为什么只检查高度 $1$ 就够？因为高度 $t>0$ 的每个点都能写成 $t(v,1)$，其中 $\|v\|\leq1$；它的总读数只是高度 $1$ 时读数的 $t$ 倍，不改变正负。原点的读数则为零。于是一般结论正是</p>$$
 K^*=\lbrace(y,s):s\geq\|y\|_*\rbrace.
-$$
-</details>
-<h2 id="convex-functions">Convex Functions</h2>
-<p><strong>Definition 1 (Convex Function, 凸函数).</strong> A function $f:D\to\mathbb R$ is convex if $D\subseteq\mathbb R^n$ is convex and</p>
-$$
+$$</details><h2 id=convex-functions>Convex Functions</h2><p><strong>Definition 1 (Convex Function, 凸函数).</strong> A function $f:D\to\mathbb R$ is convex if $D\subseteq\mathbb R^n$ is convex and</p>$$
 f(\theta x+(1-\theta)y)
 \leq\theta f(x)+(1-\theta)f(y),
 \qquad x,y\in D,\quad\theta\in[0,1].
-$$
-<p>If the inequality is strict whenever $x\neq y$ and $0<\theta<1$, then $f$ is strictly convex. A function is concave if $-f$ is convex. Affine functions are both convex and concave.</p>
-<p><strong>Theorem 2 (Equivalent Characterizations, 凸性的等价判据).</strong> Let $D$ be a nonempty convex set. Each of the following characterizes convexity of $f:D\to\mathbb R$; the differential criteria require the additional assumptions stated below.</p>
-<ul>
-<li>
-<p><strong>First order.</strong> If $D$ is open and $f$ is differentiable, then</p>
-$$
-  f(y)\geq f(x)+\nabla f(x)^\top(y-x),\qquad x,y\in D.
-  $$
-<p>即一阶近似是全局下界。</p>
-</li>
-<li>
-<p><strong>Second order.</strong> If $D$ is open and $f$ is twice continuously differentiable, then</p>
-$$
-  \nabla^2f(x)\succeq0,\qquad x\in D.
-  $$
-</li>
-<li>
-<p><strong>Restriction to a line.</strong> Every $g(t)=f(x+tv)$ is convex on $\lbrace t:x+tv\in D\rbrace$.</p>
-<p>直观上，输入沿任意直线移动时，记录下来的高度曲线都是凸的。这里的直线在输入空间中，读出的函数值并不一定形成直线。例如，$f(x_1,x_2)=x_1^2+x_2^2$ 沿 $(x_1,x_2)=(t,0)$ 的限制是 $g(t)=t^2$。</p>
-</li>
-<li>
-<p><strong>Epigraph.</strong> The epigraph (上图集) $\operatorname{epi}f=\lbrace(x,t):x\in D,\ f(x)\leq t\rbrace$ is a convex set.</p>
-<p>上图集包含函数图像及其上方的所有点。$t$ 可以看成预算，$(x,t)$ 属于上图集就是“预算足以支付成本 $f(x)$”。凸性要求连接图像上两点的弦位于图像上方；把端点再向上移动，线段仍在上方，因此整个上图集凸。反过来，对图像上的点使用上图集的凸性，就得到凸函数定义。</p>
-</li>
-<li>
-<p><strong>Jensen&rsquo;s inequality.</strong> For all finite choices of $x_i\in D$ and $\theta_i\geq0$ with $\sum_i\theta_i=1$,</p>
-$$
-  f\left(\sum_{i=1}^k\theta_i x_i\right)
-  \leq\sum_{i=1}^k\theta_i f(x_i).
-  $$
-</li>
-</ul>
-<p>Hessian 处处正定是严格凸的充分条件，但不是必要条件。凹函数的一阶不等式方向相反，二阶判据为 Hessian 半负定。</p>
-<p>除了直接使用判据，也可以通过以下运算构造凸函数。</p>
-<p><strong>Proposition 3 (Operations that Preserve Convexity).</strong> The following constructions preserve convexity on their natural convex domains.</p>
-<ul>
-<li>
-<p><strong>Nonnegative weighted sums.</strong> If $f_i$ are convex and $\alpha_i\geq0$, then $\sum_i\alpha_i f_i$ is convex.</p>
-</li>
-<li>
-<p><strong>Affine composition.</strong> If $f$ is convex, then $x\mapsto f(Ax+b)$ is convex on $\lbrace x:Ax+b\in\operatorname{dom}f\rbrace$.</p>
-</li>
-<li>
-<p><strong>Pointwise maximum and supremum.</strong> The pointwise supremum $g(x)=\sup_\alpha f_\alpha(x)$ of convex functions on a common convex domain is convex wherever finite. Finite maxima are a special case.</p>
-</li>
-<li>
-<p><strong>Partial minimization.</strong> If $F(x,y)$ is jointly convex and $C$ is a nonempty convex set, then</p>
-$$
-  g(x)=\inf_{y\in C}F(x,y)
-  $$
-<p>is convex, provided the infimum never equals $-\infty$; values $+\infty$ may represent infeasible $x$.</p>
-</li>
-<li>
-<p><strong>Perspective.</strong> If $f$ is convex, then</p>
-$$
-  g(x,t)=t f(x/t),\qquad
-  \operatorname{dom}g=\lbrace(x,t):t>0,\ x/t\in\operatorname{dom}f\rbrace
-  $$
-<p>is jointly convex in $(x,t)$. The perspective of a concave function is jointly concave.</p>
-</li>
-</ul>
-<p><strong>Proposition 4 (Scalar Composition, 标量复合).</strong> On a convex domain, $h\circ g$ is convex if either:</p>
-<ul>
-<li>$g$ is convex, and $h$ is convex and nondecreasing;</li>
-<li>$g$ is concave, and $h$ is convex and nonincreasing.</li>
-</ul>
-<p>The stated properties of $h$ must hold on an interval containing the range of $g$.</p>
-<details class="convexity-remark" style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：保凸运算的几何直观</summary>
-<p>注意，逐点上确界只要求每个函数分别对 $x$ 凸；部分最小化要求对 $(x,y)$ <strong>联合凸</strong>。一般凸函数的逐点最小值不一定凸。</p>
-<p>如果把全部变量都取下确界，得到的是一个数 $p^*=\inf_{x,y}F(x,y)$，不再有剩余变量可讨论曲率。若这个数有限，把它视作常函数时自然既凸又凹，但这对任意函数都成立，并非原函数凸性的特殊结果。部分最小化的内容在于：消去一些变量后，关于其余变量的函数仍凸。</p>
-<p>最大值的几何直观是：位于最高曲线上方，等价于同时位于每条曲线上方。因此
-</p>
-$$
+$$<p>If the inequality is strict whenever $x\neq y$ and $0<\theta<1$, then $f$ is strictly convex. A function is concave if $-f$ is convex. Affine functions are both convex and concave.</p><p><strong>Theorem 2 (Equivalent Characterizations, 凸性的等价判据).</strong> Let $D$ be a nonempty convex set. Each of the following characterizes convexity of $f:D\to\mathbb R$; the differential criteria require the additional assumptions stated below.</p><ul><li><p><strong>First order.</strong> If $D$ is open and $f$ is differentiable, then</p>$$
+f(y)\geq f(x)+\nabla f(x)^\top(y-x),\qquad x,y\in D.
+$$<p>即一阶近似是全局下界。</p></li><li><p><strong>Second order.</strong> If $D$ is open and $f$ is twice continuously differentiable, then</p>$$
+\nabla^2f(x)\succeq0,\qquad x\in D.
+$$</li><li><p><strong>Restriction to a line.</strong> Every $g(t)=f(x+tv)$ is convex on $\lbrace t:x+tv\in D\rbrace$.</p><p>直观上，输入沿任意直线移动时，记录下来的高度曲线都是凸的。这里的直线在输入空间中，读出的函数值并不一定形成直线。例如，$f(x_1,x_2)=x_1^2+x_2^2$ 沿 $(x_1,x_2)=(t,0)$ 的限制是 $g(t)=t^2$。</p></li><li><p><strong>Epigraph.</strong> The epigraph (上图集) $\operatorname{epi}f=\lbrace(x,t):x\in D,\ f(x)\leq t\rbrace$ is a convex set.</p><p>上图集包含函数图像及其上方的所有点。$t$ 可以看成预算，$(x,t)$ 属于上图集就是“预算足以支付成本 $f(x)$”。凸性要求连接图像上两点的弦位于图像上方；把端点再向上移动，线段仍在上方，因此整个上图集凸。反过来，对图像上的点使用上图集的凸性，就得到凸函数定义。</p></li><li><p><strong>Jensen&rsquo;s inequality.</strong> For all finite choices of $x_i\in D$ and $\theta_i\geq0$ with $\sum_i\theta_i=1$,</p>$$
+f\left(\sum_{i=1}^k\theta_i x_i\right)
+\leq\sum_{i=1}^k\theta_i f(x_i).
+$$</li></ul><p>Hessian 处处正定是严格凸的充分条件，但不是必要条件。凹函数的一阶不等式方向相反，二阶判据为 Hessian 半负定。</p><p>除了直接使用判据，也可以通过以下运算构造凸函数。</p><p><strong>Proposition 3 (Operations that Preserve Convexity).</strong> The following constructions preserve convexity on their natural convex domains.</p><ul><li><p><strong>Nonnegative weighted sums.</strong> If $f_i$ are convex and $\alpha_i\geq0$, then $\sum_i\alpha_i f_i$ is convex.</p></li><li><p><strong>Affine composition.</strong> If $f$ is convex, then $x\mapsto f(Ax+b)$ is convex on $\lbrace x:Ax+b\in\operatorname{dom}f\rbrace$.</p></li><li><p><strong>Pointwise maximum and supremum.</strong> The pointwise supremum $g(x)=\sup_\alpha f_\alpha(x)$ of convex functions on a common convex domain is convex wherever finite. Finite maxima are a special case.</p></li><li><p><strong>Partial minimization.</strong> If $F(x,y)$ is jointly convex and $C$ is a nonempty convex set, then</p>$$
+g(x)=\inf_{y\in C}F(x,y)
+$$<p>is convex, provided the infimum never equals $-\infty$; values $+\infty$ may represent infeasible $x$.</p></li><li><p><strong>Perspective.</strong> If $f$ is convex, then</p>$$
+g(x,t)=t f(x/t),\qquad
+\operatorname{dom}g=\lbrace(x,t):t>0,\ x/t\in\operatorname{dom}f\rbrace
+$$<p>is jointly convex in $(x,t)$. The perspective of a concave function is jointly concave.</p></li></ul><p><strong>Proposition 4 (Scalar Composition, 标量复合).</strong> On a convex domain, $h\circ g$ is convex if either:</p><ul><li>$g$ is convex, and $h$ is convex and nondecreasing;</li><li>$g$ is concave, and $h$ is convex and nonincreasing.</li></ul><p>The stated properties of $h$ must hold on an interval containing the range of $g$.</p><details class=convexity-remark style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：保凸运算的几何直观</summary><p>注意，逐点上确界只要求每个函数分别对 $x$ 凸；部分最小化要求对 $(x,y)$ <strong>联合凸</strong>。一般凸函数的逐点最小值不一定凸。</p><p>如果把全部变量都取下确界，得到的是一个数 $p^*=\inf_{x,y}F(x,y)$，不再有剩余变量可讨论曲率。若这个数有限，把它视作常函数时自然既凸又凹，但这对任意函数都成立，并非原函数凸性的特殊结果。部分最小化的内容在于：消去一些变量后，关于其余变量的函数仍凸。</p><p>最大值的几何直观是：位于最高曲线上方，等价于同时位于每条曲线上方。因此</p>$$
 t\geq\sup_\alpha f_\alpha(x)
 \iff t\geq f_\alpha(x)\quad\forall\alpha,
 \qquad
 \operatorname{epi}\!\left(\sup_\alpha f_\alpha\right)
 =\bigcap_\alpha\operatorname{epi}f_\alpha.
-$$
-<p>
-每个上图集凸，交集也凸，所以逐点最大值及上确界保持凸性。下图左侧的蓝色区域是上图集，橙色线段仍在其中；右侧蓝色区域同时位于两条曲线上方，其下边界就是最大值。</p>
-<figure style="max-width:660px;margin:20px auto"><img src="epigraph-maximum.svg" alt="左图展示凸函数的上图集及其中的线段，右图展示最大值的上图集等于两个上图集的交集" loading="lazy" style="width:100%;height:auto"></figure>
-<p>部分最小化则是“消去 $y$，只保留每个 $x$ 能达到的最低高度”。考虑凸集
-</p>
-$$
+$$<p>每个上图集凸，交集也凸，所以逐点最大值及上确界保持凸性。下图左侧的蓝色区域是上图集，橙色线段仍在其中；右侧蓝色区域同时位于两条曲线上方，其下边界就是最大值。</p><figure style="max-width:660px;margin:20px auto"><img src=epigraph-maximum.svg alt=左图展示凸函数的上图集及其中的线段，右图展示最大值的上图集等于两个上图集的交集 loading=lazy style=width:100%;height:auto></figure><p>部分最小化则是“消去 $y$，只保留每个 $x$ 能达到的最低高度”。考虑凸集</p>$$
 E=\lbrace(x,y,t):y\in C,\ F(x,y)\leq t\rbrace.
-$$
-<p>
-将它沿 $y$ 方向投影到 $(x,t)$ 平面，便保留所有“存在某个 $y$ 能支付得起”的点。投影保持凸性；若每个有限的下确界都能取到，投影恰好就是 $g(x)=\inf_{y\in C}F(x,y)$ 的上图集。若下确界取不到，边界上可能缺点；使用严格上图集 $t>g(x)$ 可得到同样的凸性结论。</p>
-<p>具体看 $F(x,y)=(x-y)^2+y^2=2(y-x/2)^2+x^2/2$。固定 $x$ 后沿 $y$ 方向寻找最低点，得到 $y=x/2$、$g(x)=x^2/2$。下图左侧是高度不超过 $2$ 的椭圆区域，它在 $x$ 轴上的投影为 $[-2,2]$；右侧恰好有 $g(x)\leq2\iff x\in[-2,2]$。让高度 $t$ 变化，就得到整个投影后的上图集。</p>
-<figure style="max-width:660px;margin:20px auto"><img src="partial-minimization.svg" alt="联合凸二次函数的椭圆水平集投影为区间，右图显示部分最小化函数的对应水平集和上图集" loading="lazy" style="width:100%;height:auto"></figure>
-<p>透视函数可以理解为：把原函数的上图集放在 $t=1$ 的截面上，再从原点沿射线伸缩。以下取 $f(u)=u^2$，用 $s$ 表示高度，避免与尺度 $t$ 混淆。</p>
-<figure style="max-width:700px;margin:20px auto"><img src="perspective-geometry.svg" alt="左图将尺度为一的抛物线上图集沿原点射线缩放，右图展示不同尺度下的透视函数截面及同一条射线上的对应点" loading="lazy" style="width:100%;height:auto"></figure>
-<p>左图蓝色区域位于 $t=1$ 平面，是原上图集 $s\geq u^2$。从其中一点 $(u,1,r)$ 出发，将三个坐标同时乘以 $t>0$，得到 $(x,t,s)=(tu,t,tr)$。例如，边界点 $(1,1,1)$ 缩放后变为 $(2,2,2)$，而不是 $(2,2,4)$：沿射线缩放时，横坐标和高度一起加倍。</p>
-<p>因为 $u=x/t$、$r=s/t$，缩放后的区域满足
-</p>
-$$
+$$<p>将它沿 $y$ 方向投影到 $(x,t)$ 平面，便保留所有“存在某个 $y$ 能支付得起”的点。投影保持凸性；若每个有限的下确界都能取到，投影恰好就是 $g(x)=\inf_{y\in C}F(x,y)$ 的上图集。若下确界取不到，边界上可能缺点；使用严格上图集 $t>g(x)$ 可得到同样的凸性结论。</p><p>具体看 $F(x,y)=(x-y)^2+y^2=2(y-x/2)^2+x^2/2$。固定 $x$ 后沿 $y$ 方向寻找最低点，得到 $y=x/2$、$g(x)=x^2/2$。下图左侧是高度不超过 $2$ 的椭圆区域，它在 $x$ 轴上的投影为 $[-2,2]$；右侧恰好有 $g(x)\leq2\iff x\in[-2,2]$。让高度 $t$ 变化，就得到整个投影后的上图集。</p><figure style="max-width:660px;margin:20px auto"><img src=partial-minimization.svg alt=联合凸二次函数的椭圆水平集投影为区间，右图显示部分最小化函数的对应水平集和上图集 loading=lazy style=width:100%;height:auto></figure><p>透视函数可以理解为：把原函数的上图集放在 $t=1$ 的截面上，再从原点沿射线伸缩。以下取 $f(u)=u^2$，用 $s$ 表示高度，避免与尺度 $t$ 混淆。</p><figure style="max-width:700px;margin:20px auto"><img src=perspective-geometry.svg alt=左图将尺度为一的抛物线上图集沿原点射线缩放，右图展示不同尺度下的透视函数截面及同一条射线上的对应点 loading=lazy style=width:100%;height:auto></figure><p>左图蓝色区域位于 $t=1$ 平面，是原上图集 $s\geq u^2$。从其中一点 $(u,1,r)$ 出发，将三个坐标同时乘以 $t>0$，得到 $(x,t,s)=(tu,t,tr)$。例如，边界点 $(1,1,1)$ 缩放后变为 $(2,2,2)$，而不是 $(2,2,4)$：沿射线缩放时，横坐标和高度一起加倍。</p><p>因为 $u=x/t$、$r=s/t$，缩放后的区域满足</p>$$
 r\geq f(u)
 \iff\frac{s}{t}\geq f(x/t)
 \iff s\geq t f(x/t).
-$$
-<p>
-所以这些射线扫出的区域，正是透视函数 $g(x,t)=t f(x/t)$ 的上图集。右图将不同 $t$ 的截面叠放在同一平面；三个彩色点来自同一个原始边界点，沿射线对应，而每条曲线的表达式为 $s=x^2/t$。</p>
-<p>这个区域为什么凸？取其中两点 $p_i=t_i(u_i,1,r_i)$，其中 $(u_i,r_i)\in\operatorname{epi}f$。将线段上的点 $p_\theta=\theta p_1+(1-\theta)p_2$ 归一化到 $t=1$，得到原上图集中两点的凸组合，其权重为
-</p>
-$$
+$$<p>所以这些射线扫出的区域，正是透视函数 $g(x,t)=t f(x/t)$ 的上图集。右图将不同 $t$ 的截面叠放在同一平面；三个彩色点来自同一个原始边界点，沿射线对应，而每条曲线的表达式为 $s=x^2/t$。</p><p>这个区域为什么凸？取其中两点 $p_i=t_i(u_i,1,r_i)$，其中 $(u_i,r_i)\in\operatorname{epi}f$。将线段上的点 $p_\theta=\theta p_1+(1-\theta)p_2$ 归一化到 $t=1$，得到原上图集中两点的凸组合，其权重为</p>$$
 \alpha=\frac{\theta t_1}{\theta t_1+(1-\theta)t_2},
 \qquad 1-\alpha=\frac{(1-\theta)t_2}{\theta t_1+(1-\theta)t_2}.
-$$
-<p>
-原上图集凸，归一化后的点仍在其中，因此 $p_\theta$ 仍在射线扫出的区域内。这就证明了透视函数的联合凸性。集合的透视映射则沿同一射线反向归一化：$(x,t,s)\mapsto(x/t,s/t)$。一个从截面向外伸缩，一个投回截面，二者由同一套几何结构联系起来。</p>
-<p>外层的单调性负责传递内层的不等式，外层的凸性则负责把“平均输入的输出”控制在“输出的平均”之下。以 $g$ 凸、$h$ 凸且非减为例，令 $x_\theta=\theta x+(1-\theta)y$，有
-</p>
-$$
+$$<p>原上图集凸，归一化后的点仍在其中，因此 $p_\theta$ 仍在射线扫出的区域内。这就证明了透视函数的联合凸性。集合的透视映射则沿同一射线反向归一化：$(x,t,s)\mapsto(x/t,s/t)$。一个从截面向外伸缩，一个投回截面，二者由同一套几何结构联系起来。</p><p>外层的单调性负责传递内层的不等式，外层的凸性则负责把“平均输入的输出”控制在“输出的平均”之下。以 $g$ 凸、$h$ 凸且非减为例，令 $x_\theta=\theta x+(1-\theta)y$，有</p>$$
 \begin{aligned}
 h(g(x_\theta))
 &\leq h\bigl(\theta g(x)+(1-\theta)g(y)\bigr)
@@ -378,14 +98,7 @@ h(g(x_\theta))
 &\leq\theta h(g(x))+(1-\theta)h(g(y))
 &&\text{（外层凸）}.
 \end{aligned}
-$$
-<p>
-第二步正是最终所需的弦上界，单调性无法替代它。例如 $g(x)=x$、$h(u)=\sqrt u$ 在正半轴上都递增，但复合函数仍然凹。这里给的是保证凸性的充分条件；某个具体复合函数即使不满足这些条件，也可能凸。</p>
-</details>
-<details class="convex-function-examples" style="border:1.5px solid #bd4545;border-radius:6px;padding:16px 20px;margin:24px 0">
-<summary style="cursor:pointer;font-weight:600">典型凹凸函数</summary>
-<p><strong>凸函数：</strong></p>
-$$
+$$<p>第二步正是最终所需的弦上界，单调性无法替代它。例如 $g(x)=x$、$h(u)=\sqrt u$ 在正半轴上都递增，但复合函数仍然凹。这里给的是保证凸性的充分条件；某个具体复合函数即使不满足这些条件，也可能凸。</p></details><details class=convex-function-examples style="border:1.5px solid #bd4545;border-radius:6px;padding:16px 20px;margin:24px 0"><summary style=cursor:pointer;font-weight:600>典型凹凸函数</summary><p><strong>凸函数：</strong></p>$$
 \begin{gathered}
 \|x\|,\qquad \log\!\left(\sum_i e^{x_i}\right),\qquad
 \sum_{i=1}^r x_{[i]},\\[4pt]
@@ -396,128 +109,53 @@ t\log\frac{t}{x}\quad(x,t>0),\\[4pt]
 \quad(X\in\mathbb S^n),\\[4pt]
 \max_i f_i(x)\quad(f_i\text{ convex on a common convex domain}).
 \end{gathered}
-$$
-<p>其中 $x_{[1]}\geq\cdots\geq x_{[n]}$，$1\leq r\leq n$；$x\log x$ 在 $x=0$ 处可取连续延拓值 $0$。</p>
-<p><strong>凹函数：</strong></p>
-$$
+$$<p>其中 $x_{[1]}\geq\cdots\geq x_{[n]}$，$1\leq r\leq n$；$x\log x$ 在 $x=0$ 处可取连续延拓值 $0$。</p><p><strong>凹函数：</strong></p>$$
 \begin{gathered}
 \left(\prod_{i=1}^n x_i\right)^{1/n}\quad(x_i\geq0),\\[4pt]
 \log\det X\quad(X\succ0),\\[4pt]
 \log\det(I+HXH^\top)\quad(X\in\mathbb S^n,\ I+HXH^\top\succ0).
 \end{gathered}
-$$
-<p><strong>既凸又凹：</strong></p>
-$$
+$$<p><strong>既凸又凹：</strong></p>$$
 a^\top x+b,\qquad \operatorname{tr}(AX)+b.
-$$
-<p>这里 $a,A,H,b$ 均为固定参数，矩阵维数按表达式匹配。</p>
-</details>
-<p>以下是几种相关的凸性概念。</p>
-<p><strong>Definition 5 (Quasiconvex Function, 拟凸函数).</strong> A function $f:D\to\mathbb R$ is quasiconvex if $D$ is convex and every sublevel set</p>
-$$
+$$<p>这里 $a,A,H,b$ 均为固定参数，矩阵维数按表达式匹配。</p></details><p>以下是几种相关的凸性概念。</p><p><strong>Definition 5 (Quasiconvex Function, 拟凸函数).</strong> A function $f:D\to\mathbb R$ is quasiconvex if $D$ is convex and every sublevel set</p>$$
 S_\alpha=\lbrace x\in D:f(x)\leq\alpha\rbrace,
 \qquad\alpha\in\mathbb R,
-$$
-<p>is convex. Equivalently,</p>
-$$
+$$<p>is convex. Equivalently,</p>$$
 f(\theta x+(1-\theta)y)
 \leq\max\lbrace f(x),f(y)\rbrace,
 \qquad\theta\in[0,1].
-$$
-<p>A function is quasiconcave if $-f$ is quasiconvex, or equivalently if all its superlevel sets are convex. A function that is both quasiconvex and quasiconcave is called quasilinear.</p>
-<p>凸函数一定拟凸，反之不成立。拟凸性只要求沿线段的函数值不超过两个端点中的较大值，比凸性要求的加权平均上界更弱。</p>
-<details class="quasiconvexity-remark" style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：拟凸、拟凹与拟线性的直观</summary>
-<p>在一维中，可以用一条水平线 $\alpha$ 检查：把满足 $f(x)\leq\alpha$ 的横坐标标出来，如果对任意高度都得到区间、射线、空集或整个定义域，函数就是拟凸的。它可以有尖点或跳跃，也不必向上弯；关键是低值区域不能被中间的高值隔开。</p>
-<figure style="max-width:660px;margin:20px auto"><img src="quasiconvex-examples.svg" alt="六个小图比较根号绝对值、向上取整、对数、乘积、线性分式函数的水平集，以及双谷函数的非凸下水平集" loading="lazy" style="width:100%;height:auto"></figure>
-<p>图中橙色虚线表示一个选定高度；浅蓝色竖带和横轴粗线标出对应下水平集，均只展示绘图区内的部分。图 (d) 则直接画出二维的上水平集。</p>
-<ul>
-<li>$f(x)=\sqrt{|x|}$ 在 $\mathbb R$ 上拟凸但不凸。对 $\alpha\geq0$，下水平集为 $[-\alpha^2,\alpha^2]$：虽然两侧曲线并非向上弯，低值区域仍是完整区间。</li>
-<li>$f(x)=\lceil x\rceil$ 在 $\mathbb R$ 上拟线性，即同时拟凸、拟凹。它单调不减，因此下水平集是向左的射线，上水平集是向右的射线；跳跃不影响这些集合的凸性。这里“拟线性”不表示图像是直线。</li>
-<li>$f(x)=\log x$ 在 $x>0$ 上拟线性。它严格递增，下水平集为 $(0,e^\alpha]$，上水平集为 $[e^\alpha,\infty)$。</li>
-<li>$f(x_1,x_2)=x_1x_2$ 在 $x_1,x_2>0$ 上拟凹。对 $\alpha>0$，上水平集为 $x_2\geq\alpha/x_1$，即凸曲线 $\alpha/x_1$ 的上图集；对 $\alpha\leq0$，上水平集是整个正象限。它不是拟凸函数。</li>
-<li>$f(x)=(a^\top x+b)/(c^\top x+d)$ 在 $c^\top x+d>0$ 上拟线性。固定高度 $\alpha$ 后，下水平集满足 $(a-\alpha c)^\top x\leq\alpha d-b$，上水平集则将不等号反向；两者都是半空间与定义域的交集。图 (e) 取 $f(x)=x/(x+1)$，$x>-1$。</li>
-</ul>
-<p>图 (f) 的 $f(x)=(x^2-1)^2$ 不拟凸：低于所示水平线的点分成两个互不相连的区间，两个低谷之间有一个更高的隆起。相比之下，一维拟凸函数的典型形态是先不增、再不减，单调函数也包含在内。</p>
-<p>拟凹则反过来看高值区域：两个端点的值都不低，中间就不能跌到较低端点以下，即 $f(\theta x+(1-\theta)y)\geq\min\lbrace f(x),f(y)\rbrace$。凹函数要求中间值不低于两端的加权平均，拟凹只要求不低于两端中较小的值，因此条件更弱。它可以形成一个山峰，也可以始终单调；不要求每一段都向下弯。</p>
-<p>拟线性同时满足拟凸与拟凹，因此沿任意线段都有
-</p>
-$$
+$$<p>A function is quasiconcave if $-f$ is quasiconvex, or equivalently if all its superlevel sets are convex. A function that is both quasiconvex and quasiconcave is called quasilinear.</p><p>凸函数一定拟凸，反之不成立。拟凸性只要求沿线段的函数值不超过两个端点中的较大值，比凸性要求的加权平均上界更弱。</p><details class=quasiconvexity-remark style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：拟凸、拟凹与拟线性的直观</summary><p>在一维中，可以用一条水平线 $\alpha$ 检查：把满足 $f(x)\leq\alpha$ 的横坐标标出来，如果对任意高度都得到区间、射线、空集或整个定义域，函数就是拟凸的。它可以有尖点或跳跃，也不必向上弯；关键是低值区域不能被中间的高值隔开。</p><figure style="max-width:660px;margin:20px auto"><img src=quasiconvex-examples.svg alt=六个小图比较根号绝对值、向上取整、对数、乘积、线性分式函数的水平集，以及双谷函数的非凸下水平集 loading=lazy style=width:100%;height:auto></figure><p>图中橙色虚线表示一个选定高度；浅蓝色竖带和横轴粗线标出对应下水平集，均只展示绘图区内的部分。图 (d) 则直接画出二维的上水平集。</p><ul><li>$f(x)=\sqrt{|x|}$ 在 $\mathbb R$ 上拟凸但不凸。对 $\alpha\geq0$，下水平集为 $[-\alpha^2,\alpha^2]$：虽然两侧曲线并非向上弯，低值区域仍是完整区间。</li><li>$f(x)=\lceil x\rceil$ 在 $\mathbb R$ 上拟线性，即同时拟凸、拟凹。它单调不减，因此下水平集是向左的射线，上水平集是向右的射线；跳跃不影响这些集合的凸性。这里“拟线性”不表示图像是直线。</li><li>$f(x)=\log x$ 在 $x>0$ 上拟线性。它严格递增，下水平集为 $(0,e^\alpha]$，上水平集为 $[e^\alpha,\infty)$。</li><li>$f(x_1,x_2)=x_1x_2$ 在 $x_1,x_2>0$ 上拟凹。对 $\alpha>0$，上水平集为 $x_2\geq\alpha/x_1$，即凸曲线 $\alpha/x_1$ 的上图集；对 $\alpha\leq0$，上水平集是整个正象限。它不是拟凸函数。</li><li>$f(x)=(a^\top x+b)/(c^\top x+d)$ 在 $c^\top x+d>0$ 上拟线性。固定高度 $\alpha$ 后，下水平集满足 $(a-\alpha c)^\top x\leq\alpha d-b$，上水平集则将不等号反向；两者都是半空间与定义域的交集。图 (e) 取 $f(x)=x/(x+1)$，$x>-1$。</li></ul><p>图 (f) 的 $f(x)=(x^2-1)^2$ 不拟凸：低于所示水平线的点分成两个互不相连的区间，两个低谷之间有一个更高的隆起。相比之下，一维拟凸函数的典型形态是先不增、再不减，单调函数也包含在内。</p><p>拟凹则反过来看高值区域：两个端点的值都不低，中间就不能跌到较低端点以下，即 $f(\theta x+(1-\theta)y)\geq\min\lbrace f(x),f(y)\rbrace$。凹函数要求中间值不低于两端的加权平均，拟凹只要求不低于两端中较小的值，因此条件更弱。它可以形成一个山峰，也可以始终单调；不要求每一段都向下弯。</p><p>拟线性同时满足拟凸与拟凹，因此沿任意线段都有</p>$$
 \min\lbrace f(x),f(y)\rbrace
 \leq f(\theta x+(1-\theta)y)
 \leq\max\lbrace f(x),f(y)\rbrace.
-$$
-<p>
-也就是中间值始终落在两端值之间，既不冒出更高的峰，也不陷入更低的谷。在一维区间上，这等价于函数单调（允许平台和跳跃），而不是图像为直线。因此，单调递增的 $\log x$ 和 $\lceil x\rceil$ 都拟线性。</p>
-</details>
-<p><strong>Definition 6 (Log-Convexity and Log-Concavity, 对数凸与对数凹).</strong> A positive function $f$ on a convex domain is log-convex if $\log f$ is convex, equivalently,</p>
-$$
+$$<p>也就是中间值始终落在两端值之间，既不冒出更高的峰，也不陷入更低的谷。在一维区间上，这等价于函数单调（允许平台和跳跃），而不是图像为直线。因此，单调递增的 $\log x$ 和 $\lceil x\rceil$ 都拟线性。</p></details><p><strong>Definition 6 (Log-Convexity and Log-Concavity, 对数凸与对数凹).</strong> A positive function $f$ on a convex domain is log-convex if $\log f$ is convex, equivalently,</p>$$
 f(\theta x+(1-\theta)y)
 \leq f(x)^\theta f(y)^{1-\theta}.
-$$
-<p>It is log-concave if $\log f$ is concave, in which case the inequality is reversed.</p>
-<p>由加权算术—几何平均不等式，对数凸函数一定凸；正值凹函数一定对数凹。由于对数保持水平集的次序，对数凹函数也一定拟凹。</p>
-<p>最后，对向量值函数，可以用上一节的广义不等式替代标量不等式。</p>
-<p><strong>Definition 7 ($K$-Convexity, 关于广义不等式的凸性).</strong> Let $K\subseteq\mathbb R^m$ be a proper cone. A function $F:D\to\mathbb R^m$ is $K$-convex if $D$ is convex and</p>
-$$
+$$<p>It is log-concave if $\log f$ is concave, in which case the inequality is reversed.</p><p>由加权算术—几何平均不等式，对数凸函数一定凸；正值凹函数一定对数凹。由于对数保持水平集的次序，对数凹函数也一定拟凹。</p><p>最后，对向量值函数，可以用上一节的广义不等式替代标量不等式。</p><p><strong>Definition 7 ($K$-Convexity, 关于广义不等式的凸性).</strong> Let $K\subseteq\mathbb R^m$ be a proper cone. A function $F:D\to\mathbb R^m$ is $K$-convex if $D$ is convex and</p>$$
 F(\theta x+(1-\theta)y)
 \preceq_K\theta F(x)+(1-\theta)F(y),
 \qquad x,y\in D,\quad\theta\in[0,1].
-$$
-<p>当 $K=\mathbb R_+^m$ 时，$K$-凸等价于各分量分别凸。一般地，可借助对偶锥统一刻画：</p>
-$$
+$$<p>当 $K=\mathbb R_+^m$ 时，$K$-凸等价于各分量分别凸。一般地，可借助对偶锥统一刻画：</p>$$
 F\text{ is }K\text{-convex}
 \quad\Longleftrightarrow\quad
 x\mapsto\lambda^\top F(x)\text{ is convex for every }\lambda\in K^*.
-$$
-<p>这里用到了闭凸锥的刻画：$z\in K$ 当且仅当对所有 $\lambda\in K^*$，都有 $\lambda^\top z\geq0$。</p>
-<h2 id="convex-problems">Convex Problems</h2>
-<p><strong>Definition 1 (Standard Form and Convex Problem, 标准形式与凸优化问题).</strong> An optimization problem has the form</p>
-$$
+$$<p>这里用到了闭凸锥的刻画：$z\in K$ 当且仅当对所有 $\lambda\in K^*$，都有 $\lambda^\top z\geq0$。</p><h2 id=convex-problems>Convex Problems</h2><p><strong>Definition 1 (Standard Form and Convex Problem, 标准形式与凸优化问题).</strong> An optimization problem has the form</p>$$
 \begin{aligned}
 \operatorname{minimize}_{x}\quad & f_0(x)\\
 \text{subject to}\quad & f_i(x)\leq0,\quad i=1,\ldots,m,\\
 & h_j(x)=0,\quad j=1,\ldots,p.
 \end{aligned}
-$$
-<p>Its domain is $D=\bigcap_{i=0}^m\operatorname{dom}f_i\cap\bigcap_{j=1}^p\operatorname{dom}h_j$. A point is feasible if it belongs to $D$ and satisfies all constraints. Write the feasible set as $C$ and the optimal value as</p>
-$$
+$$<p>Its domain is $D=\bigcap_{i=0}^m\operatorname{dom}f_i\cap\bigcap_{j=1}^p\operatorname{dom}h_j$. A point is feasible if it belongs to $D$ and satisfies all constraints. Write the feasible set as $C$ and the optimal value as</p>$$
 p^*=\inf_{x\in C}f_0(x).
-$$
-<p>If $C=\varnothing$, set $p^*=+\infty$; if the objective is unbounded below on $C$, then $p^*=-\infty$. A feasible $x^*$ is optimal if $f_0(x^*)=p^*$. 有限最优值不保证最优解存在。只寻找可行点时，可令目标函数为常数 $0$。</p>
-<p>A standard-form problem is convex if $f_0,f_1,\ldots,f_m$ are convex and the equality constraints are affine, written as $Ax=b$.</p>
-<p>这些条件保证可行域是凸集：每个不等式选取凸函数的下水平集，仿射等式选取仿射集，再取交集仍然凸。因此，凸优化是在凸可行域上最小化凸函数；不是要求所有约束函数都“严格向上弯”，仿射函数本身也既凸又凹。一般的凸函数等式则不能保证可行域凸，例如 $x_1^2+x_2^2=1$ 是圆周。</p>
-<p>这里判断的是问题的表达形式。同一个可行集可以由非凸函数表达，因此不符合标准凸形式的问题，有时仍能通过等价改写成为凸问题。</p>
-<p><strong>Definition 2 (Stationary Point and Saddle Point, 驻点与鞍点).</strong> Let $f$ be differentiable on an open domain $D$. A point $x\in D$ is stationary if $\nabla f(x)=0$. It is a saddle point if it is stationary and, for every $\varepsilon>0$, there exist $y,z\in D\cap B_\varepsilon(x)$ such that</p>
-$$
+$$<p>If $C=\varnothing$, set $p^*=+\infty$; if the objective is unbounded below on $C$, then $p^*=-\infty$. A feasible $x^*$ is optimal if $f_0(x^*)=p^*$. 有限最优值不保证最优解存在。只寻找可行点时，可令目标函数为常数 $0$。</p><p>A standard-form problem is convex if $f_0,f_1,\ldots,f_m$ are convex and the equality constraints are affine, written as $Ax=b$.</p><p>这些条件保证可行域是凸集：每个不等式选取凸函数的下水平集，仿射等式选取仿射集，再取交集仍然凸。因此，凸优化是在凸可行域上最小化凸函数；不是要求所有约束函数都“严格向上弯”，仿射函数本身也既凸又凹。一般的凸函数等式则不能保证可行域凸，例如 $x_1^2+x_2^2=1$ 是圆周。</p><p>这里判断的是问题的表达形式。同一个可行集可以由非凸函数表达，因此不符合标准凸形式的问题，有时仍能通过等价改写成为凸问题。</p><p><strong>Definition 2 (Stationary Point and Saddle Point, 驻点与鞍点).</strong> Let $f$ be differentiable on an open domain $D$. A point $x\in D$ is stationary if $\nabla f(x)=0$. It is a saddle point if it is stationary and, for every $\varepsilon>0$, there exist $y,z\in D\cap B_\varepsilon(x)$ such that</p>$$
 f(z)\lt f(x)\lt f(y).
-$$
-<p>If $f$ is twice continuously differentiable, a necessary condition for a saddle point is</p>
-$$
+$$<p>If $f$ is twice continuously differentiable, a necessary condition for a saddle point is</p>$$
 \lambda_{\min}(\nabla^2f(x))\leq0\leq\lambda_{\max}(\nabla^2f(x)).
-$$
-<p>A sufficient condition at a stationary point is</p>
-$$
+$$<p>A sufficient condition at a stationary point is</p>$$
 \lambda_{\min}(\nabla^2f(x))\lt0\lt\lambda_{\max}(\nabla^2f(x)).
-$$
-<p>鞍点一阶上是平的，但任意近处既有上坡也有下坡，因此既不是局部极小点，也不是局部极大点。例如 $f(x_1,x_2)=x_1^2-x_2^2$ 在原点沿一个方向上弯、沿另一个方向下弯。若驻点处 Hessian 同时有正、负特征值，则它是鞍点；仅有最小特征值不大于零不足以判断。这里讨论的是无约束函数的鞍点，与后面拉格朗日函数关于两组变量的鞍点概念需区分。</p>
-<p><strong>Theorem 3 (Optimality, 最优性判据).</strong> For a convex problem:</p>
-<ul>
-<li>
-<p>Every local minimum is a global minimum.</p>
-</li>
-<li>
-<p>The set of optimal points is convex. If $f_0$ is strictly convex on $C$, there is at most one optimal point.</p>
-</li>
-<li>
-<p>If $f_0$ is differentiable on an open set containing $C$, a feasible $x^*$ is optimal if and only if</p>
-$$
-  \nabla f_0(x^*)^\top(y-x^*)\geq0,\qquad y\in C.
-  $$
-</li>
-</ul>
-<p>最后一个条件表示：任何可行方向都不能在一阶上降低目标值。它包含以下常用情形，假设 $f_0$ 定义并可微于整个 $\mathbb R^n$：</p>
-$$
+$$<p>鞍点一阶上是平的，但任意近处既有上坡也有下坡，因此既不是局部极小点，也不是局部极大点。例如 $f(x_1,x_2)=x_1^2-x_2^2$ 在原点沿一个方向上弯、沿另一个方向下弯。若驻点处 Hessian 同时有正、负特征值，则它是鞍点；仅有最小特征值不大于零不足以判断。这里讨论的是无约束函数的鞍点，与后面拉格朗日函数关于两组变量的鞍点概念需区分。</p><p><strong>Theorem 3 (Optimality, 最优性判据).</strong> For a convex problem:</p><ul><li><p>Every local minimum is a global minimum.</p></li><li><p>The set of optimal points is convex. If $f_0$ is strictly convex on $C$, there is at most one optimal point.</p></li><li><p>If $f_0$ is differentiable on an open set containing $C$, a feasible $x^*$ is optimal if and only if</p>$$
+\nabla f_0(x^*)^\top(y-x^*)\geq0,\qquad y\in C.
+$$</li></ul><p>最后一个条件表示：任何可行方向都不能在一阶上降低目标值。它包含以下常用情形，假设 $f_0$ 定义并可微于整个 $\mathbb R^n$：</p>$$
 \begin{array}{ll}
 C=\mathbb R^n:
 &\nabla f_0(x^*)=0,\\[3pt]
@@ -528,40 +166,12 @@ C=\mathbb R_+^n:
 &x^*\geq0,\quad\nabla f_0(x^*)\geq0,\quad
 x_i^*\nabla_i f_0(x^*)=0\text{ for every }i.
 \end{array}
-$$
-<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：约束最优点的几何直观与互补松弛</summary>
-<p>对于等式约束 $Ax=b$，可行移动 $d$ 满足 $Ad=0$，而且正反两个方向都允许。最优点处必须有 $\nabla f_0(x^*)^\top d=0$，即<strong>梯度垂直于可行仿射空间</strong>。因此梯度可以不为零，但必须属于 $A$ 的行空间，等价地写成 $\nabla f_0(x^*)+A^\top\nu=0$。图 (a) 中，等高线在最优点与可行直线相切。</p>
-<p>对于非负约束，把 $x\geq0$ 写成 $-x\leq0$，拉格朗日函数为
-</p>
-$$
+$$<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：约束最优点的几何直观与互补松弛</summary><p>对于等式约束 $Ax=b$，可行移动 $d$ 满足 $Ad=0$，而且正反两个方向都允许。最优点处必须有 $\nabla f_0(x^*)^\top d=0$，即<strong>梯度垂直于可行仿射空间</strong>。因此梯度可以不为零，但必须属于 $A$ 的行空间，等价地写成 $\nabla f_0(x^*)+A^\top\nu=0$。图 (a) 中，等高线在最优点与可行直线相切。</p><p>对于非负约束，把 $x\geq0$ 写成 $-x\leq0$，拉格朗日函数为</p>$$
 L(x,\lambda)=f_0(x)-\lambda^\top x,\qquad\lambda\geq0.
-$$
-<p>
-这里的驻点条件是对 $x$ 求偏导，而不是要求原目标的梯度为零：
-</p>
-$$
+$$<p>这里的驻点条件是对 $x$ 求偏导，而不是要求原目标的梯度为零：</p>$$
 \nabla_xL(x^*,\lambda)=\nabla f_0(x^*)-\lambda=0
 \quad\Longrightarrow\quad\lambda=\nabla f_0(x^*).
-$$
-<p>
-因此 $x_i^*\nabla_i f_0(x^*)=0$ 正是<strong>互补松弛</strong> $x_i^*\lambda_i=0$。若 $x_i^*>0$，该坐标可以向两边移动，偏导数必须为零；若 $x_i^*=0$，只能向正方向移动，偏导数只需非负。图 (b) 取 $f(x)=(x_1+1)^2+(x_2-1)^2$，最优点为 $(0,1)$：向左下坡被边界挡住，沿边界上下移动则已到谷底。</p>
-<figure style="max-width:680px;margin:16px auto">
-<img src="constrained-optimality.svg" alt="等式约束下梯度垂直于可行直线；非负约束下边界阻挡下降方向" style="width:100%;height:auto">
-<figcaption>灰线为目标函数等高线，蓝色表示可行集合，红色箭头为目标梯度。</figcaption>
-</figure>
-</details>
-<p>整理模型时，常通过引入变量或消去变量，把问题变成更容易识别的形式。</p>
-<p><strong>Proposition 4 (Equivalent Reformulations, 等价改写).</strong> The following preserve the optimal value, with solutions recovered as indicated.</p>
-<ul>
-<li><strong>Eliminating affine equalities.</strong> If $Ax=b$ is consistent, write $x=x_0+Fz$, where $Ax_0=b$ and the columns of $F$ span $\ker A$, then substitute into the objective and inequalities.</li>
-<li><strong>Slack variables.</strong> Replace $Gx\leq h$ by $Gx+s=h$, $s\geq0$.</li>
-<li><strong>Epigraph form.</strong> Replace minimizing $f_0(x)$ over $C$ by minimizing $t$ subject to $x\in C$ and $f_0(x)\leq t$.</li>
-<li><strong>Partial minimization.</strong> Replace $\inf_{x\in C,y}F(x,y)$ by $\inf_{x\in C}\widetilde f(x)$, where $\widetilde f(x)=\inf_yF(x,y)$. Recovering an optimal pair requires the inner infimum at the chosen $x$ to be attained.</li>
-</ul>
-<p>上图集改写把“降低函数值”变成“降低一个足以覆盖函数值的高度 $t$”。例如，无穷范数最小化满足
-</p>
-$$
+$$<p>因此 $x_i^*\nabla_i f_0(x^*)=0$ 正是<strong>互补松弛</strong> $x_i^*\lambda_i=0$。若 $x_i^*>0$，该坐标可以向两边移动，偏导数必须为零；若 $x_i^*=0$，只能向正方向移动，偏导数只需非负。图 (b) 取 $f(x)=(x_1+1)^2+(x_2-1)^2$，最优点为 $(0,1)$：向左下坡被边界挡住，沿边界上下移动则已到谷底。</p><figure style="max-width:680px;margin:16px auto"><img src=constrained-optimality.svg alt=等式约束下梯度垂直于可行直线；非负约束下边界阻挡下降方向 style=width:100%;height:auto><figcaption>灰线为目标函数等高线，蓝色表示可行集合，红色箭头为目标梯度。</figcaption></figure></details><p>整理模型时，常通过引入变量或消去变量，把问题变成更容易识别的形式。</p><p><strong>Proposition 4 (Equivalent Reformulations, 等价改写).</strong> The following preserve the optimal value, with solutions recovered as indicated.</p><ul><li><strong>Eliminating affine equalities.</strong> If $Ax=b$ is consistent, write $x=x_0+Fz$, where $Ax_0=b$ and the columns of $F$ span $\ker A$, then substitute into the objective and inequalities.</li><li><strong>Slack variables.</strong> Replace $Gx\leq h$ by $Gx+s=h$, $s\geq0$.</li><li><strong>Epigraph form.</strong> Replace minimizing $f_0(x)$ over $C$ by minimizing $t$ subject to $x\in C$ and $f_0(x)\leq t$.</li><li><strong>Partial minimization.</strong> Replace $\inf_{x\in C,y}F(x,y)$ by $\inf_{x\in C}\widetilde f(x)$, where $\widetilde f(x)=\inf_yF(x,y)$. Recovering an optimal pair requires the inner infimum at the chosen $x$ to be attained.</li></ul><p>上图集改写把“降低函数值”变成“降低一个足以覆盖函数值的高度 $t$”。例如，无穷范数最小化满足</p>$$
 \min_{x\in C}\|Ax-b\|_\infty
 \quad\Longleftrightarrow\quad
 \begin{aligned}
@@ -569,31 +179,21 @@ $$
 \text{subject to}\quad&-t\mathbf1\leq Ax-b\leq t\mathbf1,\\
 &x\in C.
 \end{aligned}
-$$
-<p>
-因为 $\|Ax-b\|_\infty\leq t$ 等价于每个残差都落在 $[-t,t]$ 中，$t$ 就是统一的最大误差上界。对固定的 $x$，最小可行 $t$ 恰好等于原范数，因此改写是精确的；若原问题有最优解，最优点上必有 $t=\|Ax-b\|_\infty$。当 $C$ 由线性约束给出时，新问题就是线性规划：不可微的最大绝对值目标被换成了线性目标与线性不等式，便于直接使用 LP 算法。取 $A=I,b=0$ 即得到 $\min_{x\in C}\|x\|_\infty$；若完全没有约束，其最优解就是 $x=0$。</p>
-<p>下面几类模型都有专门的算法。矩阵 $P_i$ 均取对称矩阵，SOCP 中的范数为欧氏范数。</p>
-<p><strong>Definition 5 (LP, QP, and QCQP).</strong> A linear program (LP) has affine objective and constraints. A convex quadratic program (QP) allows a convex quadratic objective; a convex QCQP also allows convex quadratic inequalities:</p>
-$$
+$$<p>因为 $\|Ax-b\|_\infty\leq t$ 等价于每个残差都落在 $[-t,t]$ 中，$t$ 就是统一的最大误差上界。对固定的 $x$，最小可行 $t$ 恰好等于原范数，因此改写是精确的；若原问题有最优解，最优点上必有 $t=\|Ax-b\|_\infty$。当 $C$ 由线性约束给出时，新问题就是线性规划：不可微的最大绝对值目标被换成了线性目标与线性不等式，便于直接使用 LP 算法。取 $A=I,b=0$ 即得到 $\min_{x\in C}\|x\|_\infty$；若完全没有约束，其最优解就是 $x=0$。</p><p>下面几类模型都有专门的算法。矩阵 $P_i$ 均取对称矩阵，SOCP 中的范数为欧氏范数。</p><p><strong>Definition 5 (LP, QP, and QCQP).</strong> A linear program (LP) has affine objective and constraints. A convex quadratic program (QP) allows a convex quadratic objective; a convex QCQP also allows convex quadratic inequalities:</p>$$
 \begin{array}{lll}
 \text{(LP)}&\min_x c^\top x+d
 &\text{s.t. }Gx\leq h,\ Ax=b,\\[3pt]
 \text{(QP)}&\min_x\frac12x^\top Px+q^\top x+r
 &\text{s.t. }Gx\leq h,\ Ax=b,\quad P\succeq0.
 \end{array}
-$$
-<p>A convex QCQP has the form</p>
-$$
+$$<p>A convex QCQP has the form</p>$$
 \text{(QCQP)}\qquad
 \begin{aligned}
 \operatorname{minimize}_x\quad &\frac12x^\top P_0x+q_0^\top x+r_0\\
 \text{subject to}\quad &\frac12x^\top P_ix+q_i^\top x+r_i\leq0,\quad i=1,\ldots,m,\\
 &Ax=b.
 \end{aligned}
-$$
-<p>Convexity requires $P_i\succeq0$ for $i=0,\ldots,m$. Equality constraints remain affine.</p>
-<p><strong>Definition 6 (SOCP and SDP).</strong> A second-order cone program (SOCP) has the form</p>
-$$
+$$<p>Convexity requires $P_i\succeq0$ for $i=0,\ldots,m$. Equality constraints remain affine.</p><p><strong>Definition 6 (SOCP and SDP).</strong> A second-order cone program (SOCP) has the form</p>$$
 \text{(SOCP)}\qquad
 \begin{aligned}
 \operatorname{minimize}_x\quad &c^\top x\\
@@ -601,9 +201,7 @@ $$
 &\|A_ix+b_i\|_2\leq c_i^\top x+d_i,\quad i=1,\ldots,m,\\
 &Fx=g.
 \end{aligned}
-$$
-<p>A semidefinite program (SDP) has an affine objective, affine equalities, and linear matrix inequalities (LMIs):</p>
-$$
+$$<p>A semidefinite program (SDP) has an affine objective, affine equalities, and linear matrix inequalities (LMIs):</p>$$
 \text{(SDP)}\qquad
 \begin{aligned}
 \operatorname{minimize}_x\quad &c^\top x\\
@@ -611,55 +209,27 @@ $$
 &Ax=b,
 \end{aligned}
 \qquad F_i,G\in\mathbb S^r.
-$$
-<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：LP、QP、QCQP、SOCP 与 SDP 如何转换</summary>
-<figure style="max-width:720px;margin:18px auto">
-<img src="problem-conversions.svg" alt="LP、凸 QP、凸 QCQP、SOCP、SDP 的精确改写关系" style="width:100%;height:auto">
-<figcaption>箭头表示左侧问题可以精确改写为右侧形式，不表示一般情况下可以反向转换。</figcaption>
-</figure>
-<p>这里 QP、QCQP 均指凸情形。LP 是令二次项为零的 QP；QP 又是所有不等式约束均为仿射的 QCQP。这两步只是特殊情形的包含，不需要引入变量。</p>
-<p><strong>凸 QCQP → SOCP：把半正定二次型写成平方范数。</strong> 对 $P_i\succeq0$，取分解 $P_i=R_i^\top R_i$。令 $s_i=-q_i^\top x-r_i$，则每个二次约束等价于</p>
-$$
+$$<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：LP、QP、QCQP、SOCP 与 SDP 如何转换</summary><figure style="max-width:720px;margin:18px auto"><img src=problem-conversions.svg alt="LP、凸 QP、凸 QCQP、SOCP、SDP 的精确改写关系" style=width:100%;height:auto><figcaption>箭头表示左侧问题可以精确改写为右侧形式，不表示一般情况下可以反向转换。</figcaption></figure><p>这里 QP、QCQP 均指凸情形。LP 是令二次项为零的 QP；QP 又是所有不等式约束均为仿射的 QCQP。这两步只是特殊情形的包含，不需要引入变量。</p><p><strong>凸 QCQP → SOCP：把半正定二次型写成平方范数。</strong> 对 $P_i\succeq0$，取分解 $P_i=R_i^\top R_i$。令 $s_i=-q_i^\top x-r_i$，则每个二次约束等价于</p>$$
 \frac12x^\top P_ix+q_i^\top x+r_i\leq0
 \quad\Longleftrightarrow\quad
 \left\|\begin{pmatrix}\sqrt2R_ix\\s_i-1\end{pmatrix}\right\|_2\leq s_i+1.
-$$
-<p>右侧平方展开即为 $\|R_ix\|_2^2\leq2s_i$，且范数不等式自动保证 $s_i\geq0$。对二次目标先引入上图集变量 $t$，把目标改为最小化 $t$，再将 $\frac12x^\top P_0x+q_0^\top x+r_0\leq t$ 同样转换即可。因此凸 QP 也可以沿这条路径写成 SOCP。</p>
-<p><strong>SOCP → SDP：把范数约束写成块矩阵半正定约束。</strong> 利用</p>
-$$
+$$<p>右侧平方展开即为 $\|R_ix\|_2^2\leq2s_i$，且范数不等式自动保证 $s_i\geq0$。对二次目标先引入上图集变量 $t$，把目标改为最小化 $t$，再将 $\frac12x^\top P_0x+q_0^\top x+r_0\leq t$ 同样转换即可。因此凸 QP 也可以沿这条路径写成 SOCP。</p><p><strong>SOCP → SDP：把范数约束写成块矩阵半正定约束。</strong> 利用</p>$$
 \|u\|_2\leq t
 \quad\Longleftrightarrow\quad
 \begin{pmatrix}tI&u\\u^\top&t\end{pmatrix}\succeq0.
-$$
-<p>在 SOCP 中代入 $u=A_ix+b_i$、$t=c_i^\top x+d_i$，块矩阵的每个元素都是 $x$ 的仿射函数，因此得到 LMI。</p>
-<p>这里用到 <strong>Schur 补</strong>：对称分块矩阵消去左上角的块后，右下角剩下的部分为</p>
-$$
+$$<p>在 SOCP 中代入 $u=A_ix+b_i$、$t=c_i^\top x+d_i$，块矩阵的每个元素都是 $x$ 的仿射函数，因此得到 LMI。</p><p>这里用到 <strong>Schur 补</strong>：对称分块矩阵消去左上角的块后，右下角剩下的部分为</p>$$
 M=\begin{pmatrix}A&B\\B^\top&C\end{pmatrix},
 \qquad S=C-B^\top A^{-1}B.
-$$
-<p>当 $A\succ0$ 时，$M\succeq0$ 当且仅当 $S\succeq0$。可以把它记成“右下角 − 左下角 × 左上角的逆 × 右上角”，类似分块高斯消元。</p>
-<p>对上面的范数约束，$t>0$ 时取 $A=tI$、$B=u$、$C=t$，直接代入：</p>
-$$
+$$<p>当 $A\succ0$ 时，$M\succeq0$ 当且仅当 $S\succeq0$。可以把它记成“右下角 − 左下角 × 左上角的逆 × 右上角”，类似分块高斯消元。</p><p>对上面的范数约束，$t>0$ 时取 $A=tI$、$B=u$、$C=t$，直接代入：</p>$$
 S=t-u^\top(tI)^{-1}u
 =t-\frac{u^\top u}{t}
 =t-\frac{\|u\|_2^2}{t}.
-$$
-<p>因此</p>
-$$
+$$<p>因此</p>$$
 M\succeq0
 \iff t-\frac{\|u\|_2^2}{t}\geq0
 \iff t^2\geq\|u\|_2^2
 \iff t\geq\|u\|_2.
-$$
-<p>上述 Schur 补判据要求左上角正定，因此这里先取 $t>0$。$t=0$ 时半正定要求 $u=0$；$t<0$ 时对角元素为负，不可能半正定。合起来即得到完整的等价关系。</p>
-<p><strong>反向转换取决于结构。</strong> SOCP 中若所有范数都是标量绝对值，就可拆成两条线性不等式，得到 LP；SDP 中若所有矩阵约束都是对角矩阵半正定，也退化为 LP。具有上述块结构的 LMI 可以还原为 SOCP，但一般 SDP 不能统一写成 SOCP。类似地，不能把一般 SOCP 直接平方就声称得到凸 QCQP：平方后可能丢失右侧非负条件，所得二次型也未必半正定。</p>
-<p>沿箭头转换的意义是获得统一的建模与求解形式，并不意味着一定求得更快；能保留更简单的模型结构时，通常优先保留。</p>
-</details>
-<details class="rank-lifting-example" style="border:1px solid #b8c5cf;border-radius:6px;padding:16px 20px;margin:24px 0">
-<summary style="cursor:pointer;font-weight:600">例：不定二次规划的提升与秩一约束</summary>
-<p>考虑 $\min_{Ax\leq b}\frac12x^\top Px+q^\top x$，其中 $P$ 对称但可以不定。引入 $X=xx^\top$，利用 $x^\top Px=\operatorname{tr}(PX)$，原问题精确等价于</p>
-$$
+$$<p>上述 Schur 补判据要求左上角正定，因此这里先取 $t>0$。$t=0$ 时半正定要求 $u=0$；$t<0$ 时对角元素为负，不可能半正定。合起来即得到完整的等价关系。</p><p><strong>反向转换取决于结构。</strong> SOCP 中若所有范数都是标量绝对值，就可拆成两条线性不等式，得到 LP；SDP 中若所有矩阵约束都是对角矩阵半正定，也退化为 LP。具有上述块结构的 LMI 可以还原为 SOCP，但一般 SDP 不能统一写成 SOCP。类似地，不能把一般 SOCP 直接平方就声称得到凸 QCQP：平方后可能丢失右侧非负条件，所得二次型也未必半正定。</p><p>沿箭头转换的意义是获得统一的建模与求解形式，并不意味着一定求得更快；能保留更简单的模型结构时，通常优先保留。</p></details><details class=rank-lifting-example style="border:1px solid #b8c5cf;border-radius:6px;padding:16px 20px;margin:24px 0"><summary style=cursor:pointer;font-weight:600>例：不定二次规划的提升与秩一约束</summary><p>考虑 $\min_{Ax\leq b}\frac12x^\top Px+q^\top x$，其中 $P$ 对称但可以不定。引入 $X=xx^\top$，利用 $x^\top Px=\operatorname{tr}(PX)$，原问题精确等价于</p>$$
 \begin{aligned}
 \operatorname{minimize}_{X,x}\quad
 &\frac12\operatorname{tr}(PX)+q^\top x\\
@@ -667,107 +237,47 @@ $$
 &Y=\begin{pmatrix}X&x\\x^\top&1\end{pmatrix}\succeq0,
 \quad\operatorname{rank}Y=1.
 \end{aligned}
-$$
-<p>二次目标变成了线性目标，但非凸性转移到了秩约束中。删掉秩约束便得到 SDP 松弛，其最优值是原问题的下界。</p>
-<p>对 $Y\succeq0$，特征值非负，因而
-</p>
-$$
+$$<p>二次目标变成了线性目标，但非凸性转移到了秩约束中。删掉秩约束便得到 SDP 松弛，其最优值是原问题的下界。</p><p>对 $Y\succeq0$，特征值非负，因而</p>$$
 \operatorname{tr}Y-\lambda_{\max}(Y)
 =\sum_{i=2}^{n+1}\lambda_i(Y)=0
 \iff\operatorname{rank}Y\leq1.
-$$
-<p>
-这里 $Y_{n+1,n+1}=1$ 排除了零矩阵，所以恰好等价于秩一。因此，保留 $Y=\begin{pmatrix}X&x\\x^\top&1\end{pmatrix}\succeq0$，将 $\operatorname{rank}Y=1$ 替换为 $\operatorname{tr}Y-\lambda_{\max}(Y)=0$，仍是精确改写；该等式不能替代半正定约束。</p>
-<p>也可以在目标中加入惩罚 $\rho[\operatorname{tr}Y-\lambda_{\max}(Y)]$，其中 $\rho>0$。取当前矩阵 $Y_k$ 的单位最大特征向量 $u_k$，有
-</p>
-$$
+$$<p>这里 $Y_{n+1,n+1}=1$ 排除了零矩阵，所以恰好等价于秩一。因此，保留 $Y=\begin{pmatrix}X&x\\x^\top&1\end{pmatrix}\succeq0$，将 $\operatorname{rank}Y=1$ 替换为 $\operatorname{tr}Y-\lambda_{\max}(Y)=0$，仍是精确改写；该等式不能替代半正定约束。</p><p>也可以在目标中加入惩罚 $\rho[\operatorname{tr}Y-\lambda_{\max}(Y)]$，其中 $\rho>0$。取当前矩阵 $Y_k$ 的单位最大特征向量 $u_k$，有</p>$$
 \lambda_{\max}(Y)\geq u_k^\top Yu_k,
 \qquad\lambda_{\max}(Y_k)=u_k^\top Y_ku_k.
-$$
-<p>
-迹是线性函数，最大特征值是凸函数，因此该惩罚具有 DC（Difference of Convex Functions，凸函数之差）结构。用在当前点贴合的线性上界 $\operatorname{tr}Y-u_k^\top Yu_k$ 替换惩罚项，每步求解一个凸 SDP，这就是 MM（Majorization–Minimization，上界最小化）的思路。</p>
-</details>
-<p><strong>Proposition 7 (Cone Constraints, 锥约束).</strong> A problem with convex objective, affine equalities, and constraints $F_i(x)\preceq_{K_i}0$ is convex when each $F_i$ is $K_i$-convex and each $K_i$ is proper. If the objective and all constraint maps are affine, this is a conic program. LP, SOCP, and SDP correspond respectively to nonnegative, second-order, and positive-semidefinite cones.</p>
-<p><strong>Definition 8 (Quasiconvex Problem, 拟凸优化问题).</strong> A problem is quasiconvex if its objective is quasiconvex and its feasible set $C$ is convex. For fixed $t$, the problem</p>
-$$
+$$<p>迹是线性函数，最大特征值是凸函数，因此该惩罚具有 DC（Difference of Convex Functions，凸函数之差）结构。用在当前点贴合的线性上界 $\operatorname{tr}Y-u_k^\top Yu_k$ 替换惩罚项，每步求解一个凸 SDP，这就是 MM（Majorization–Minimization，上界最小化）的思路。</p></details><p><strong>Proposition 7 (Cone Constraints, 锥约束).</strong> A problem with convex objective, affine equalities, and constraints $F_i(x)\preceq_{K_i}0$ is convex when each $F_i$ is $K_i$-convex and each $K_i$ is proper. If the objective and all constraint maps are affine, this is a conic program. LP, SOCP, and SDP correspond respectively to nonnegative, second-order, and positive-semidefinite cones.</p><p><strong>Definition 8 (Quasiconvex Problem, 拟凸优化问题).</strong> A problem is quasiconvex if its objective is quasiconvex and its feasible set $C$ is convex. For fixed $t$, the problem</p>$$
 \text{find }x\in C\quad\text{such that }f_0(x)\leq t
-$$
-<p>is a convex feasibility problem.</p>
-<p>给定 $\ell\leq p^*\leq u$ 且上界 $u$ 对应可行点，测试 $t=(\ell+u)/2$：若可行，令 $u=t$；若不可行，令 $\ell=t$。每次将区间长度减半。</p>
-<p>拟凸问题不保证每个局部最优点都是全局最优点；二分法依赖的是水平集的凸性及可行性随 $t$ 的单调变化。</p>
-<h2 id="lagrange-duality">Lagrange Duality</h2>
-<p>对偶的出发点是构造原问题最优值的下界。以下先考虑标准形式问题，定义域为非空集合 $D$，暂不要求问题凸。</p>
-<p>这里 $p^*$ 中的 $p$ 表示 primal（原问题），不是某个最优点。记原始可行域为</p>
-$$
+$$<p>is a convex feasibility problem.</p><p>给定 $\ell\leq p^*\leq u$ 且上界 $u$ 对应可行点，测试 $t=(\ell+u)/2$：若可行，令 $u=t$；若不可行，令 $\ell=t$。每次将区间长度减半。</p><p>拟凸问题不保证每个局部最优点都是全局最优点；二分法依赖的是水平集的凸性及可行性随 $t$ 的单调变化。</p><h2 id=lagrange-duality>Lagrange Duality</h2><p>对偶的出发点是构造原问题最优值的下界。以下先考虑标准形式问题，定义域为非空集合 $D$，暂不要求问题凸。</p><p>这里 $p^*$ 中的 $p$ 表示 primal（原问题），不是某个最优点。记原始可行域为</p>$$
 \mathcal F=\lbrace x\in D:f_i(x)\leq0,\ h_j(x)=0\rbrace,
 \qquad p^*=\inf_{x\in\mathcal F}f_0(x).
-$$
-<p>$p^*$ 是目标值的下确界，只有存在 $x^*\in\mathcal F$ 满足 $f_0(x^*)=p^*$ 时，才称原始最优值被取到（primal attainment）。</p>
-<p><strong>Definition 1 (Lagrangian and Dual Function, 拉格朗日函数与对偶函数).</strong> Define</p>
-$$
+$$<p>$p^*$ 是目标值的下确界，只有存在 $x^*\in\mathcal F$ 满足 $f_0(x^*)=p^*$ 时，才称原始最优值被取到（primal attainment）。</p><p><strong>Definition 1 (Lagrangian and Dual Function, 拉格朗日函数与对偶函数).</strong> Define</p>$$
 L(x,\lambda,\nu)
 =f_0(x)+\sum_{i=1}^m\lambda_if_i(x)
 +\sum_{j=1}^p\nu_jh_j(x),
 \qquad
 g(\lambda,\nu)=\inf_{x\in D}L(x,\lambda,\nu).
-$$
-<p>其中 $\lambda$ 和 $\nu$ 为乘子。取下确界时保留 $x\in D$，但去掉显式约束。对固定的 $x$，$L$ 关于乘子是仿射函数，因此其逐点下确界 $g$ 是凹函数，也可能取 $-\infty$。</p>
-<p><strong>Proposition 2 (Lower Bounds and Weak Duality, 下界与弱对偶).</strong> For any primal-feasible $x$ and any $\lambda\geq0$,</p>
-$$
+$$<p>其中 $\lambda$ 和 $\nu$ 为乘子。取下确界时保留 $x\in D$，但去掉显式约束。对固定的 $x$，$L$ 关于乘子是仿射函数，因此其逐点下确界 $g$ 是凹函数，也可能取 $-\infty$。</p><p><strong>Proposition 2 (Lower Bounds and Weak Duality, 下界与弱对偶).</strong> For any primal-feasible $x$ and any $\lambda\geq0$,</p>$$
 g(\lambda,\nu)\leq L(x,\lambda,\nu)\leq f_0(x).
-$$
-<p>因此 $g(\lambda,\nu)\leq p^*$。不等式乘子要求非负，是为了保证可行点上 $\lambda_if_i(x)\leq0$；等式项在可行点上为零，所以 $\nu$ 没有符号限制。</p>
-<p><strong>Definition 3 (Dual Problem, 对偶问题).</strong> The Lagrange dual problem seeks the best such lower bound:</p>
-$$
+$$<p>因此 $g(\lambda,\nu)\leq p^*$。不等式乘子要求非负，是为了保证可行点上 $\lambda_if_i(x)\leq0$；等式项在可行点上为零，所以 $\nu$ 没有符号限制。</p><p><strong>Definition 3 (Dual Problem, 对偶问题).</strong> The Lagrange dual problem seeks the best such lower bound:</p>$$
 \begin{aligned}
 \operatorname{maximize}_{\lambda,\nu}\quad &g(\lambda,\nu)\\
 \text{subject to}\quad &\lambda\geq0.
 \end{aligned}
-$$
-<p>有效可行域还要求 $g(\lambda,\nu)>-\infty$，记最优值为 $d^*$。由于 $g$ 凹，对偶问题总是最大化形式的凸优化问题；即使原问题非凸，也有弱对偶 $d^*\leq p^*$。</p>
-$$
+$$<p>有效可行域还要求 $g(\lambda,\nu)>-\infty$，记最优值为 $d^*$。由于 $g$ 凹，对偶问题总是最大化形式的凸优化问题；即使原问题非凸，也有弱对偶 $d^*\leq p^*$。</p>$$
 d^*=\sup_{\lambda\geq0,\nu}g(\lambda,\nu).
-$$
-<p>对偶问题是凸问题，不等于对偶函数容易计算：非凸原问题中，求一次 $g$ 就可能需要全局求解一个非凸的内层问题。对偶提供的是原始全局最优值的下界；不能只找到内层的局部极小点，就把它的函数值当成 $g$。</p>
-<p><strong>Definition 4 (Strong Duality, 强对偶).</strong> Strong duality means $d^*=p^*$. When both values are finite, $p^*-d^*$ is the duality gap.</p>
-<p>对目标值有限的原始可行点 $x$ 和对偶可行点 $(\lambda,\nu)$，有</p>
-$$
+$$<p>对偶问题是凸问题，不等于对偶函数容易计算：非凸原问题中，求一次 $g$ 就可能需要全局求解一个非凸的内层问题。对偶提供的是原始全局最优值的下界；不能只找到内层的局部极小点，就把它的函数值当成 $g$。</p><p><strong>Definition 4 (Strong Duality, 强对偶).</strong> Strong duality means $d^*=p^*$. When both values are finite, $p^*-d^*$ is the duality gap.</p><p>对目标值有限的原始可行点 $x$ 和对偶可行点 $(\lambda,\nu)$，有</p>$$
 0\leq f_0(x)-p^*\leq f_0(x)-g(\lambda,\nu).
-$$
-<p>因此，可行原始解与对偶解之间的差可以作为最优性误差上界；若两者目标值相等，它们分别就是原问题和对偶问题的最优解。凸性本身不保证强对偶，通常还需要约束资格条件。</p>
-<p>要区分三个问题：强对偶问的是两个最优值是否相等；attainment 问的是有没有点达到这些值；KKT 等最优性判据问的是如何判断一个点是否最优。强对偶不自动保证任一侧的最优解存在；非凸问题也可能强对偶，并非一定有正间隙。</p>
-<details style="border:1.5px solid #337eab;border-radius:6px;padding:16px 20px;margin:24px 0">
-<summary style="cursor:pointer;font-weight:600;color:#337eab">几何直观：primal 与 dual 的相对位置</summary>
-<figure style="max-width:740px;margin:16px auto">
-<img src="primal-dual-curves.svg" alt="蓝色原始可行成本曲线在上，橙色凹对偶曲线在下；左图最低与最高高度相等，右图之间留有对偶间隙" style="width:100%;height:auto">
-<figcaption>蓝线表示原问题在可行点上的成本，橙线表示对偶下界；横轴分别代表原始变量与乘子，并非同一变量，只共用纵轴比较目标值。</figcaption>
-</figure>
-<p>原问题向下找最低值 $p^*$，对偶问题向上找最高下界 $d^*$。弱对偶保证任何对偶值都不超过任何原始可行成本。两条曲线的最低、最高高度之间，便留下 $p^*-d^*$：左图恰好接上，右图仍有空隙。凸问题在满足 Slater 等条件时可保证接上；非凸问题可能留有间隙，也可能没有。</p>
-<p>凸原问题的目标像向上的碗；非凸原问题则可能有多个山谷，但对偶函数始终凹。凸问题的 KKT 点可证明全局最优，非凸问题的 KKT 点却可能是局部谷底、山顶或鞍点。KKT 是条件，不是逼近山谷的算法；局部谷底与全局谷底的高度差也不是对偶间隙。</p>
-</details>
-<p><strong>Theorem 5 (Slater&rsquo;s Condition, Slater 条件).</strong> Consider a convex problem on an open convex domain $D$, with affine equalities $Ax=b$. If there exists $\bar x\in D$ such that</p>
-$$
+$$<p>因此，可行原始解与对偶解之间的差可以作为最优性误差上界；若两者目标值相等，它们分别就是原问题和对偶问题的最优解。凸性本身不保证强对偶，通常还需要约束资格条件。</p><p>要区分三个问题：强对偶问的是两个最优值是否相等；attainment 问的是有没有点达到这些值；KKT 等最优性判据问的是如何判断一个点是否最优。强对偶不自动保证任一侧的最优解存在；非凸问题也可能强对偶，并非一定有正间隙。</p><details style="border:1.5px solid #337eab;border-radius:6px;padding:16px 20px;margin:24px 0"><summary style=cursor:pointer;font-weight:600;color:#337eab>几何直观：primal 与 dual 的相对位置</summary><figure style="max-width:740px;margin:16px auto"><img src=primal-dual-curves.svg alt=蓝色原始可行成本曲线在上，橙色凹对偶曲线在下；左图最低与最高高度相等，右图之间留有对偶间隙 style=width:100%;height:auto><figcaption>蓝线表示原问题在可行点上的成本，橙线表示对偶下界；横轴分别代表原始变量与乘子，并非同一变量，只共用纵轴比较目标值。</figcaption></figure><p>原问题向下找最低值 $p^*$，对偶问题向上找最高下界 $d^*$。弱对偶保证任何对偶值都不超过任何原始可行成本。两条曲线的最低、最高高度之间，便留下 $p^*-d^*$：左图恰好接上，右图仍有空隙。凸问题在满足 Slater 等条件时可保证接上；非凸问题可能留有间隙，也可能没有。</p><p>凸原问题的目标像向上的碗；非凸原问题则可能有多个山谷，但对偶函数始终凹。凸问题的 KKT 点可证明全局最优，非凸问题的 KKT 点却可能是局部谷底、山顶或鞍点。KKT 是条件，不是逼近山谷的算法；局部谷底与全局谷底的高度差也不是对偶间隙。</p></details><p><strong>Theorem 5 (Slater&rsquo;s Condition, Slater 条件).</strong> Consider a convex problem on an open convex domain $D$, with affine equalities $Ax=b$. If there exists $\bar x\in D$ such that</p>$$
 f_i(\bar x)<0,\quad i=1,\ldots,m,
 \qquad A\bar x=b,
-$$
-<p>then strong duality holds. If $p^*$ is finite, the dual optimum is attained.</p>
-<p>这里采用定义域为开集的常用版本：找到一个满足等式、且所有不等式都留有余量的点。在 $p^*$ 有限时，它保证强对偶和对偶最优解存在，但不保证原始最优解存在。</p>
-<p>Slater 的这个保证依赖凸性。比如凸问题 $\min_{x\leq0}e^x$ 满足 Slater，且 $p^*=d^*=0$，对偶最优乘子为 $\lambda=0$；但 $e^x$ 只能趋近零，原始最优解并不存在。</p>
-<p><strong>Proposition 6 (Complementary Slackness, 互补松弛).</strong> Suppose strong duality holds with finite optimal value, and both optima are attained at $x^*$ and $(\lambda^*,\nu^*)$. Then</p>
-$$
+$$<p>then strong duality holds. If $p^*$ is finite, the dual optimum is attained.</p><p>这里采用定义域为开集的常用版本：找到一个满足等式、且所有不等式都留有余量的点。在 $p^*$ 有限时，它保证强对偶和对偶最优解存在，但不保证原始最优解存在。</p><p>Slater 的这个保证依赖凸性。比如凸问题 $\min_{x\leq0}e^x$ 满足 Slater，且 $p^*=d^*=0$，对偶最优乘子为 $\lambda=0$；但 $e^x$ 只能趋近零，原始最优解并不存在。</p><p><strong>Proposition 6 (Complementary Slackness, 互补松弛).</strong> Suppose strong duality holds with finite optimal value, and both optima are attained at $x^*$ and $(\lambda^*,\nu^*)$. Then</p>$$
 \lambda_i^*f_i(x^*)=0,\quad i=1,\ldots,m,
 \qquad
 x^*\in\operatorname*{arg\,min}_{x\in D}L(x,\lambda^*,\nu^*).
-$$
-<p>因为 $g(\lambda^*,\nu^*)\leq L(x^*,\lambda^*,\nu^*)\leq f_0(x^*)$ 两端相等，中间两步也必须取等。特别地，</p>
-$$
+$$<p>因为 $g(\lambda^*,\nu^*)\leq L(x^*,\lambda^*,\nu^*)\leq f_0(x^*)$ 两端相等，中间两步也必须取等。特别地，</p>$$
 f_i(x^*)<0\Longrightarrow\lambda_i^*=0,
 \qquad
 \lambda_i^*>0\Longrightarrow f_i(x^*)=0.
-$$
-<p>上述互补松弛结论不要求原问题凸，依赖的是强对偶与两侧最优解存在。约束取等号不意味着乘子一定为正；乘子也可能为零。</p>
-<p><strong>Theorem 7 (KKT Conditions, KKT 条件).</strong> Assume the objective and constraint functions are differentiable on an open domain $D$. The Karush&ndash;Kuhn&ndash;Tucker conditions are</p>
-$$
+$$<p>上述互补松弛结论不要求原问题凸，依赖的是强对偶与两侧最优解存在。约束取等号不意味着乘子一定为正；乘子也可能为零。</p><p><strong>Theorem 7 (KKT Conditions, KKT 条件).</strong> Assume the objective and constraint functions are differentiable on an open domain $D$. The Karush&ndash;Kuhn&ndash;Tucker conditions are</p>$$
 \begin{aligned}
 &f_i(x^*)\leq0,\quad h_j(x^*)=0,
 &&\text{(primal feasibility)},\\
@@ -779,17 +289,7 @@ $$
 +\sum_j\nu_j^*\nabla h_j(x^*)=0,
 &&\text{(stationarity)}.
 \end{aligned}
-$$
-<ul>
-<li><strong>Necessity.</strong> A primal-dual optimal pair with finite equal values satisfies KKT. More generally, suitable constraint qualifications give KKT multipliers at a local optimum.</li>
-<li><strong>Sufficiency for convex problems.</strong> Any KKT triple is primal-dual optimal, with zero duality gap. Slater&rsquo;s condition is not needed for this implication.</li>
-<li><strong>Necessary and sufficient under Slater.</strong> For a differentiable convex problem satisfying Slater&rsquo;s condition, a feasible $x^*$ is optimal if and only if some multipliers make it a KKT triple.</li>
-</ul>
-<p>KKT 的驻点条件表示目标梯度与活跃约束的法向量平衡；非活跃不等式的乘子由互补松弛变为零。</p>
-<p>凸问题中，$L(\cdot,\lambda,\nu)$ 在 $\lambda\geq0$ 时为凸函数，所以驻点条件保证它在 $D$ 上全局最小，再由互补松弛得到 $g(\lambda,\nu)=f_0(x)$。因此一个 KKT 三元组本身就是原始、对偶全局最优的证书，不需要再用 Slater 证明充分性。</p>
-<p>非凸问题中，驻点不再保证 $L$ 的全局最小，KKT 点可以是局部极小点、局部极大点或鞍点。例如无约束最小化 $x^4-x^2$，$x=0$ 满足 KKT（梯度为零），却是局部极大点。只有在适当约束资格条件下，局部最优点才必须满足 KKT；不能把 KKT 当成所有非凸问题无条件成立的必要条件。若一个可行三元组满足互补松弛，且 $x^*$ 确实全局最小化 $L(\cdot,\lambda^*,\nu^*)$，那么即使原问题非凸，它仍能给出零间隙的全局最优证书。</p>
-<p>对可微凸问题，常用逻辑可以压缩为</p>
-$$
+$$<ul><li><strong>Necessity.</strong> A primal-dual optimal pair with finite equal values satisfies KKT. More generally, suitable constraint qualifications give KKT multipliers at a local optimum.</li><li><strong>Sufficiency for convex problems.</strong> Any KKT triple is primal-dual optimal, with zero duality gap. Slater&rsquo;s condition is not needed for this implication.</li><li><strong>Necessary and sufficient under Slater.</strong> For a differentiable convex problem satisfying Slater&rsquo;s condition, a feasible $x^*$ is optimal if and only if some multipliers make it a KKT triple.</li></ul><p>KKT 的驻点条件表示目标梯度与活跃约束的法向量平衡；非活跃不等式的乘子由互补松弛变为零。</p><p>凸问题中，$L(\cdot,\lambda,\nu)$ 在 $\lambda\geq0$ 时为凸函数，所以驻点条件保证它在 $D$ 上全局最小，再由互补松弛得到 $g(\lambda,\nu)=f_0(x)$。因此一个 KKT 三元组本身就是原始、对偶全局最优的证书，不需要再用 Slater 证明充分性。</p><p>非凸问题中，驻点不再保证 $L$ 的全局最小，KKT 点可以是局部极小点、局部极大点或鞍点。例如无约束最小化 $x^4-x^2$，$x=0$ 满足 KKT（梯度为零），却是局部极大点。只有在适当约束资格条件下，局部最优点才必须满足 KKT；不能把 KKT 当成所有非凸问题无条件成立的必要条件。若一个可行三元组满足互补松弛，且 $x^*$ 确实全局最小化 $L(\cdot,\lambda^*,\nu^*)$，那么即使原问题非凸，它仍能给出零间隙的全局最优证书。</p><p>对可微凸问题，常用逻辑可以压缩为</p>$$
 \begin{gathered}
 \text{Convexity + Slater + finite }p^*\\
 \Downarrow\\
@@ -797,354 +297,95 @@ $$
 \Downarrow\quad\text{if the primal optimum is attained}\\
 \text{KKT holds at a primal optimum with suitable multipliers}.
 \end{gathered}
-$$
-<p>反过来，凸问题只要找到满足 KKT 的点和乘子，就已经证明全局最优。原问题非凸时，弱对偶和对偶函数的凹性仍保留，但这条由凸性支持的充分性推理不再自动成立。</p>
-<p><strong>Proposition 8 (Dual Multipliers for Cone Constraints, 锥约束的对偶乘子).</strong> For a constraint $F_i(x)\preceq_{K_i}0$, use a multiplier $\lambda_i\in K_i^*$ and the Lagrangian term $\langle\lambda_i,F_i(x)\rangle$. Then the same lower-bound argument applies, and complementary slackness becomes</p>
-$$
+$$<p>反过来，凸问题只要找到满足 KKT 的点和乘子，就已经证明全局最优。原问题非凸时，弱对偶和对偶函数的凹性仍保留，但这条由凸性支持的充分性推理不再自动成立。</p><p><strong>Proposition 8 (Dual Multipliers for Cone Constraints, 锥约束的对偶乘子).</strong> For a constraint $F_i(x)\preceq_{K_i}0$, use a multiplier $\lambda_i\in K_i^*$ and the Lagrangian term $\langle\lambda_i,F_i(x)\rangle$. Then the same lower-bound argument applies, and complementary slackness becomes</p>$$
 \langle\lambda_i^*,F_i(x^*)\rangle=0.
-$$
-<p>对称矩阵的内积取 $\langle A,B\rangle=\operatorname{tr}(AB)$。原始锥规定约束的方向，对偶锥规定哪些线性权重能保持下界成立。</p>
-<h2 id="gradient-descent-for-unconstrained-problems">Gradient Descent for Unconstrained Problems</h2>
-<p>本节以 $L$-smooth 为共同基础，从强凸、PL、凸逐步减少额外结构，介绍 GD 能保证的收敛性质；最后讨论仅有光滑性时的下降，以及允许非凸时的近似驻点收敛。PL 与凸性是两种不同条件，这里的顺序不表示它们互相蕴含。</p>
-<p>考虑 $\min_{x\in\mathbb R^n}f(x)$。Gradient Descent（GD）的更新为
-</p>
-$$
+$$<p>对称矩阵的内积取 $\langle A,B\rangle=\operatorname{tr}(AB)$。原始锥规定约束的方向，对偶锥规定哪些线性权重能保持下界成立。</p><h2 id=gradient-descent-for-unconstrained-problems>Gradient Descent for Unconstrained Problems</h2><p>本节以 $L$-smooth 为共同基础，从强凸、PL、凸逐步减少额外结构，介绍 GD 能保证的收敛性质；最后讨论仅有光滑性时的下降，以及允许非凸时的近似驻点收敛。PL 与凸性是两种不同条件，这里的顺序不表示它们互相蕴含。</p><p>考虑 $\min_{x\in\mathbb R^n}f(x)$。Gradient Descent（GD）的更新为</p>$$
 x^{t+1}=x^t-\eta_t\nabla f(x^t).
-$$
-<p><strong>Definition 1 (Smoothness and Strong Convexity, 光滑性与强凸性).</strong> Let $f:\mathbb R^n\to\mathbb R$ be differentiable and convex. It is $L$-smooth if
-</p>
-$$
+$$<p><strong>Definition 1 (Smoothness and Strong Convexity, 光滑性与强凸性).</strong> Let $f:\mathbb R^n\to\mathbb R$ be differentiable and convex. It is $L$-smooth if</p>$$
 f(y)\leq f(x)+\nabla f(x)^\top(y-x)+\frac L2\|y-x\|_2^2,
 \qquad\forall x,y,
-$$
-<p>
-and $\mu$-strongly convex, with $\mu>0$, if
-</p>
-$$
+$$<p>and $\mu$-strongly convex, with $\mu>0$, if</p>$$
 f(y)\geq f(x)+\nabla f(x)^\top(y-x)+\frac\mu2\|y-x\|_2^2,
 \qquad\forall x,y.
-$$
-<p>
-For a possibly nonconvex differentiable function, $L$-smoothness means that its gradient is $L$-Lipschitz.</p>
-<p>光滑性给出二次上界，强凸性给出二次下界，同时成立时将函数夹在两个二次模型之间。</p>
-<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：光滑性与强凸性的等价条件</summary>
-<p>以下 $f$ 可微且凸，所有条件均对任意 $x,y$ 成立，$\theta\in[0,1]$。每一列中的条件彼此等价；Hessian 判据额外要求 $f$ 二阶连续可微。</p>
-<p><strong>L-smoothness：</strong></p>
-<ul>
-<li>梯度 Lipschitz：$\|\nabla f(x)-\nabla f(y)\|_2\leq L\|x-y\|_2$。</li>
-<li>二次上界：$f(y)\leq f(x)+\nabla f(x)^\top(y-x)+\frac L2\|y-x\|_2^2$。</li>
-<li>Cocoercivity：$\langle\nabla f(x)-\nabla f(y),x-y\rangle\geq\frac1L\|\nabla f(x)-\nabla f(y)\|_2^2$。</li>
-<li>插值下界：
-$f(\theta x+(1-\theta)y)\geq\theta f(x)+(1-\theta)f(y)-\frac L2\theta(1-\theta)\|x-y\|_2^2$。</li>
-<li>Hessian 上界：$0\preceq\nabla^2f(x)\preceq LI$。</li>
-</ul>
-<p><strong>μ-strong convexity：</strong></p>
-<ul>
-<li>二次下界：$f(y)\geq f(x)+\nabla f(x)^\top(y-x)+\frac\mu2\|y-x\|_2^2$。</li>
-<li>梯度强单调：$\langle\nabla f(x)-\nabla f(y),x-y\rangle\geq\mu\|x-y\|_2^2$。</li>
-<li>插值上界：
-$f(\theta x+(1-\theta)y)\leq\theta f(x)+(1-\theta)f(y)-\frac\mu2\theta(1-\theta)\|x-y\|_2^2$。</li>
-<li>函数 $x\mapsto f(x)-\frac\mu2\|x\|_2^2$ 为凸。</li>
-<li>Hessian 下界：$\nabla^2f(x)\succeq\mu I$。</li>
-</ul>
-<p>非凸情形中，梯度 Lipschitz 仍蕴含二次上界，但单独的二次上界不再与它等价；二阶连续可微时，应使用 $\|\nabla^2f(x)\|_2\leq L$。</p>
-</details>
-<p><strong>Definition 2 (PL and Regularity Conditions, PL 条件与正则性条件).</strong> A differentiable function with a minimizer $x^*$ satisfies the Polyak–Łojasiewicz (PL) condition with parameter $\mu>0$ if
-</p>
-$$
+$$<p>For a possibly nonconvex differentiable function, $L$-smoothness means that its gradient is $L$-Lipschitz.</p><p>光滑性给出二次上界，强凸性给出二次下界，同时成立时将函数夹在两个二次模型之间。</p><details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：光滑性与强凸性的等价条件</summary><p>以下 $f$ 可微且凸，所有条件均对任意 $x,y$ 成立，$\theta\in[0,1]$。每一列中的条件彼此等价；Hessian 判据额外要求 $f$ 二阶连续可微。</p><p><strong>L-smoothness：</strong></p><ul><li>梯度 Lipschitz：$\|\nabla f(x)-\nabla f(y)\|_2\leq L\|x-y\|_2$。</li><li>二次上界：$f(y)\leq f(x)+\nabla f(x)^\top(y-x)+\frac L2\|y-x\|_2^2$。</li><li>Cocoercivity：$\langle\nabla f(x)-\nabla f(y),x-y\rangle\geq\frac1L\|\nabla f(x)-\nabla f(y)\|_2^2$。</li><li>插值下界：
+$f(\theta x+(1-\theta)y)\geq\theta f(x)+(1-\theta)f(y)-\frac L2\theta(1-\theta)\|x-y\|_2^2$。</li><li>Hessian 上界：$0\preceq\nabla^2f(x)\preceq LI$。</li></ul><p><strong>μ-strong convexity：</strong></p><ul><li>二次下界：$f(y)\geq f(x)+\nabla f(x)^\top(y-x)+\frac\mu2\|y-x\|_2^2$。</li><li>梯度强单调：$\langle\nabla f(x)-\nabla f(y),x-y\rangle\geq\mu\|x-y\|_2^2$。</li><li>插值上界：
+$f(\theta x+(1-\theta)y)\leq\theta f(x)+(1-\theta)f(y)-\frac\mu2\theta(1-\theta)\|x-y\|_2^2$。</li><li>函数 $x\mapsto f(x)-\frac\mu2\|x\|_2^2$ 为凸。</li><li>Hessian 下界：$\nabla^2f(x)\succeq\mu I$。</li></ul><p>非凸情形中，梯度 Lipschitz 仍蕴含二次上界，但单独的二次上界不再与它等价；二阶连续可微时，应使用 $\|\nabla^2f(x)\|_2\leq L$。</p></details><p><strong>Definition 2 (PL and Regularity Conditions, PL 条件与正则性条件).</strong> A differentiable function with a minimizer $x^*$ satisfies the Polyak–Łojasiewicz (PL) condition with parameter $\mu>0$ if</p>$$
 \frac12\|\nabla f(x)\|_2^2\geq\mu[f(x)-f(x^*)],\qquad\forall x.
-$$
-<p>It satisfies the regularity condition with respect to $x^*$, with $0\lt\mu\leq L$, if</p>
-$$
+$$<p>It satisfies the regularity condition with respect to $x^*$, with $0\lt\mu\leq L$, if</p>$$
 \langle\nabla f(x),x-x^*\rangle
 \geq\frac\mu2\|x-x^*\|_2^2+\frac1{2L}\|\nabla f(x)\|_2^2,
 \qquad\forall x.
-$$
-<p>PL 联系梯度范数与函数值误差，Regularity Condition 联系梯度与指向最优点的位移，直接控制参数距离。强凸且光滑蕴含这两个条件。单独凸性不保证它们成立，它们也可用于非凸函数。PL 允许多个最优点，而这里相对于固定 $x^*$ 的全局 Regularity Condition 保证最优点唯一。在 $L$-smooth 下，该正则性条件还蕴含 PL，常数可以改变。</p>
-<p>步长可固定为 $1/L$；强凸光滑时也可取 $2/(L+\mu)$。不知道 $L$ 时，Backtracking Line Search 从 $\eta=1$ 开始，以 $\eta\leftarrow\beta\eta$ 缩小步长，直到
-</p>
-$$
+$$<p>PL 联系梯度范数与函数值误差，Regularity Condition 联系梯度与指向最优点的位移，直接控制参数距离。强凸且光滑蕴含这两个条件。单独凸性不保证它们成立，它们也可用于非凸函数。PL 允许多个最优点，而这里相对于固定 $x^*$ 的全局 Regularity Condition 保证最优点唯一。在 $L$-smooth 下，该正则性条件还蕴含 PL，常数可以改变。</p><p>步长可固定为 $1/L$；强凸光滑时也可取 $2/(L+\mu)$。不知道 $L$ 时，Backtracking Line Search 从 $\eta=1$ 开始，以 $\eta\leftarrow\beta\eta$ 缩小步长，直到</p>$$
 f(x^t-\eta\nabla f(x^t))
 \leq f(x^t)-\alpha\eta\|\nabla f(x^t)\|_2^2,
 \qquad0\lt\alpha\leq\tfrac12,\quad0\lt\beta\lt1.
-$$
-<p><strong>Lemma 3 (Basic Properties, 基本性质).</strong> For GD with $\eta_t=1/L$:</p>
-<ul>
-<li>If $f$ is $L$-smooth, $f(x^{t+1})\leq f(x^t)-\frac1{2L}\|\nabla f(x^t)\|_2^2$.</li>
-<li>If $f$ is also convex and has a minimizer $x^*$, $\|x^{t+1}-x^*\|_2^2\leq\|x^t-x^*\|_2^2-\frac1{L^2}\|\nabla f(x^t)\|_2^2$.</li>
-<li>Every differentiable $\mu$-strongly convex function satisfies PL with the same $\mu$.</li>
-</ul>
-<p>以下统一取 $\eta_t=1/L$，条件数为 $\kappa=L/\mu$。函数值一栏表示 $f(x^t)-f(x^*)$，参数一栏表示 $\|x^t-x^*\|_2$。迭代次数省略初始误差等固定因子，精度分别指对应误差或梯度范数不超过 $\varepsilon$。</p>
-<table>
-<thead>
-<tr>
-<th>额外条件（均为 $L$-smooth）</th>
-<th style="text-align:center">$f$ 的 rate</th>
-<th style="text-align:center">$x$ 的 rate</th>
-<th style="text-align:center">梯度范数的 rate</th>
-<th>达到 $\varepsilon$ 精度的迭代次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Strongly convex</td>
-<td style="text-align:center">$O((1-\mu/L)^t)$</td>
-<td style="text-align:center">$O((1-\mu/L)^t)$</td>
-<td style="text-align:center">$O((1-\mu/L)^t)$</td>
-<td>$O(\kappa\log(1/\varepsilon))$</td>
-</tr>
-<tr>
-<td>Regularity Condition</td>
-<td style="text-align:center">$O((1-\mu/L)^t)$</td>
-<td style="text-align:center">$O((1-\mu/L)^{t/2})$</td>
-<td style="text-align:center">$O((1-\mu/L)^{t/2})$</td>
-<td>$O(\kappa\log(1/\varepsilon))$</td>
-</tr>
-<tr>
-<td>PL</td>
-<td style="text-align:center">$O((1-\mu/L)^t)$</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">$O((1-\mu/L)^{t/2})$</td>
-<td>$f$、梯度：$O(\kappa\log(1/\varepsilon))$</td>
-</tr>
-<tr>
-<td>Convex，最优点存在</td>
-<td style="text-align:center">$O(1/t)$</td>
-<td style="text-align:center">距离不增</td>
-<td style="text-align:center">后半段最小值 $O(1/t)$</td>
-<td>$f$、梯度：$O(1/\varepsilon)$</td>
-</tr>
-<tr>
-<td>无额外结构条件</td>
-<td style="text-align:center">单调下降</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td>—</td>
-</tr>
-<tr>
-<td>允许非凸，目标有下界</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">历史最小值 $O(1/\sqrt t)$</td>
-<td>梯度：$O(1/\varepsilon^2)$</td>
-</tr>
-</tbody>
-</table>
-<p>仅有光滑性时，下降性质仍然成立；若再有下界，函数值就收敛到某个有限值，但未必是全局最优值。“无额外结构”已包含非凸函数，最后一行是在此基础上量化找到近似驻点需要多少步。</p>
-<p><strong>Theorem 4 (Convergence Rates of Gradient Descent, 梯度下降的收敛率).</strong> Let $f$ be $L$-smooth on $\mathbb R^n$.</p>
-<ul>
-<li>
-<p><strong>Strongly convex.</strong> If $f$ is $\mu$-strongly convex, then with $\eta_t=1/L$,
-</p>
-$$
-  f(x^t)-f(x^*)\leq(1-\mu/L)^t[f(x^0)-f(x^*)],
-  \qquad
-  \|x^t-x^*\|_2\leq(1-\mu/L)^t\|x^0-x^*\|_2.
-  $$
-<p>
-Let $\kappa=L/\mu$ be the condition number. With $\eta_t=2/(L+\mu)$,
-</p>
-$$
-  \|x^t-x^*\|_2\leq
-  \left(\frac{\kappa-1}{\kappa+1}\right)^t\|x^0-x^*\|_2,
-  \qquad
-  f(x^t)-f(x^*)\leq\frac L2
-  \left(\frac{\kappa-1}{\kappa+1}\right)^{2t}\|x^0-x^*\|_2^2.
-  $$
-</li>
-<li>
-<p><strong>Regularity condition.</strong> If $f$ satisfies the regularity condition in Definition 2, then with $\eta_t=1/L$,
-</p>
-$$
-  \|x^t-x^*\|_2^2\leq(1-\mu/L)^t\|x^0-x^*\|_2^2,
-  \qquad
-  f(x^t)-f(x^*)\leq\frac L2(1-\mu/L)^t\|x^0-x^*\|_2^2.
-  $$
-</li>
-<li>
-<p><strong>PL.</strong> If $f$ satisfies PL with $0\lt\mu\leq L$, then with $\eta_t=1/L$,
-</p>
-$$
-  f(x^t)-f(x^*)\leq(1-\mu/L)^t[f(x^0)-f(x^*)].
-  $$
-</li>
-<li>
-<p><strong>Convex.</strong> If $f$ is convex and has a minimizer $x^*$, then with $\eta_t=1/L$,
-</p>
-$$
-  f(x^t)-f(x^*)\leq\frac{2L\|x^0-x^*\|_2^2}{t},\qquad t\geq1.
-  $$
-<p>
-For even $t\geq2$,
-</p>
-$$
-  \min_{t/2\leq k\lt t}\|\nabla f(x^k)\|_2
-  \leq\frac{4L\|x^0-x^*\|_2}{t}.
-  $$
-</li>
-<li>
-<p><strong>Smooth without additional structure.</strong> With $\eta_t=1/L$, $f(x^{t+1})\leq f(x^t)-\|\nabla f(x^t)\|_2^2/(2L)$. If $f$ is bounded below, the objective values converge to a finite limit.</p>
-</li>
-<li>
-<p><strong>Possibly nonconvex, bounded below.</strong> If $f_{\inf}=\inf_xf(x)>-\infty$, then with $\eta_t=1/L$,
-</p>
-$$
-  \min_{0\leq k\lt t}\|\nabla f(x^k)\|_2
-  \leq\sqrt{\frac{2L[f(x^0)-f_{\inf}]}{t}}.
-  $$
-</li>
-</ul>
-<p>强凸或 PL 下，函数值线性收敛；一般凸时为 $O(1/t)$。一般光滑问题保证找到近似驻点，达到 $\|\nabla f\|_2\leq\varepsilon$ 需要 $O(1/\varepsilon^2)$ 次迭代，驻点本身不保证最优。</p>
-<h2 id="gradient-methods-for-constrained-problems">Gradient Methods for Constrained Problems</h2>
-<p>考虑 $\min_{x\in C}f(x)$，其中 $C$ 非空、闭且凸。约束使梯度更新可能离开可行域，投影将更新点拉回 $C$。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Frank–Wolfe / Conditional Gradient, 条件梯度法).</strong> For compact convex $C$ and $x^0\in C$, Frank–Wolfe updates
-</p>
-$$
+$$<p><strong>Lemma 3 (Basic Properties, 基本性质).</strong> For GD with $\eta_t=1/L$:</p><ul><li>If $f$ is $L$-smooth, $f(x^{t+1})\leq f(x^t)-\frac1{2L}\|\nabla f(x^t)\|_2^2$.</li><li>If $f$ is also convex and has a minimizer $x^*$, $\|x^{t+1}-x^*\|_2^2\leq\|x^t-x^*\|_2^2-\frac1{L^2}\|\nabla f(x^t)\|_2^2$.</li><li>Every differentiable $\mu$-strongly convex function satisfies PL with the same $\mu$.</li></ul><p>以下统一取 $\eta_t=1/L$，条件数为 $\kappa=L/\mu$。函数值一栏表示 $f(x^t)-f(x^*)$，参数一栏表示 $\|x^t-x^*\|_2$。迭代次数省略初始误差等固定因子，精度分别指对应误差或梯度范数不超过 $\varepsilon$。</p><table><thead><tr><th>额外条件（均为 $L$-smooth）</th><th style=text-align:center>$f$ 的 rate</th><th style=text-align:center>$x$ 的 rate</th><th style=text-align:center>梯度范数的 rate</th><th>达到 $\varepsilon$ 精度的迭代次数</th></tr></thead><tbody><tr><td>Strongly convex</td><td style=text-align:center>$O((1-\mu/L)^t)$</td><td style=text-align:center>$O((1-\mu/L)^t)$</td><td style=text-align:center>$O((1-\mu/L)^t)$</td><td>$O(\kappa\log(1/\varepsilon))$</td></tr><tr><td>Regularity Condition</td><td style=text-align:center>$O((1-\mu/L)^t)$</td><td style=text-align:center>$O((1-\mu/L)^{t/2})$</td><td style=text-align:center>$O((1-\mu/L)^{t/2})$</td><td>$O(\kappa\log(1/\varepsilon))$</td></tr><tr><td>PL</td><td style=text-align:center>$O((1-\mu/L)^t)$</td><td style=text-align:center>—</td><td style=text-align:center>$O((1-\mu/L)^{t/2})$</td><td>$f$、梯度：$O(\kappa\log(1/\varepsilon))$</td></tr><tr><td>Convex，最优点存在</td><td style=text-align:center>$O(1/t)$</td><td style=text-align:center>距离不增</td><td style=text-align:center>后半段最小值 $O(1/t)$</td><td>$f$、梯度：$O(1/\varepsilon)$</td></tr><tr><td>无额外结构条件</td><td style=text-align:center>单调下降</td><td style=text-align:center>—</td><td style=text-align:center>—</td><td>—</td></tr><tr><td>允许非凸，目标有下界</td><td style=text-align:center>—</td><td style=text-align:center>—</td><td style=text-align:center>历史最小值 $O(1/\sqrt t)$</td><td>梯度：$O(1/\varepsilon^2)$</td></tr></tbody></table><p>仅有光滑性时，下降性质仍然成立；若再有下界，函数值就收敛到某个有限值，但未必是全局最优值。“无额外结构”已包含非凸函数，最后一行是在此基础上量化找到近似驻点需要多少步。</p><p><strong>Theorem 4 (Convergence Rates of Gradient Descent, 梯度下降的收敛率).</strong> Let $f$ be $L$-smooth on $\mathbb R^n$.</p><ul><li><p><strong>Strongly convex.</strong> If $f$ is $\mu$-strongly convex, then with $\eta_t=1/L$,</p>$$
+f(x^t)-f(x^*)\leq(1-\mu/L)^t[f(x^0)-f(x^*)],
+\qquad
+\|x^t-x^*\|_2\leq(1-\mu/L)^t\|x^0-x^*\|_2.
+$$<p>Let $\kappa=L/\mu$ be the condition number. With $\eta_t=2/(L+\mu)$,</p>$$
+\|x^t-x^*\|_2\leq
+\left(\frac{\kappa-1}{\kappa+1}\right)^t\|x^0-x^*\|_2,
+\qquad
+f(x^t)-f(x^*)\leq\frac L2
+\left(\frac{\kappa-1}{\kappa+1}\right)^{2t}\|x^0-x^*\|_2^2.
+$$</li><li><p><strong>Regularity condition.</strong> If $f$ satisfies the regularity condition in Definition 2, then with $\eta_t=1/L$,</p>$$
+\|x^t-x^*\|_2^2\leq(1-\mu/L)^t\|x^0-x^*\|_2^2,
+\qquad
+f(x^t)-f(x^*)\leq\frac L2(1-\mu/L)^t\|x^0-x^*\|_2^2.
+$$</li><li><p><strong>PL.</strong> If $f$ satisfies PL with $0\lt\mu\leq L$, then with $\eta_t=1/L$,</p>$$
+f(x^t)-f(x^*)\leq(1-\mu/L)^t[f(x^0)-f(x^*)].
+$$</li><li><p><strong>Convex.</strong> If $f$ is convex and has a minimizer $x^*$, then with $\eta_t=1/L$,</p>$$
+f(x^t)-f(x^*)\leq\frac{2L\|x^0-x^*\|_2^2}{t},\qquad t\geq1.
+$$<p>For even $t\geq2$,</p>$$
+\min_{t/2\leq k\lt t}\|\nabla f(x^k)\|_2
+\leq\frac{4L\|x^0-x^*\|_2}{t}.
+$$</li><li><p><strong>Smooth without additional structure.</strong> With $\eta_t=1/L$, $f(x^{t+1})\leq f(x^t)-\|\nabla f(x^t)\|_2^2/(2L)$. If $f$ is bounded below, the objective values converge to a finite limit.</p></li><li><p><strong>Possibly nonconvex, bounded below.</strong> If $f_{\inf}=\inf_xf(x)>-\infty$, then with $\eta_t=1/L$,</p>$$
+\min_{0\leq k\lt t}\|\nabla f(x^k)\|_2
+\leq\sqrt{\frac{2L[f(x^0)-f_{\inf}]}{t}}.
+$$</li></ul><p>强凸或 PL 下，函数值线性收敛；一般凸时为 $O(1/t)$。一般光滑问题保证找到近似驻点，达到 $\|\nabla f\|_2\leq\varepsilon$ 需要 $O(1/\varepsilon^2)$ 次迭代，驻点本身不保证最优。</p><h2 id=gradient-methods-for-constrained-problems>Gradient Methods for Constrained Problems</h2><p>考虑 $\min_{x\in C}f(x)$，其中 $C$ 非空、闭且凸。约束使梯度更新可能离开可行域，投影将更新点拉回 $C$。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Frank–Wolfe / Conditional Gradient, 条件梯度法).</strong> For compact convex $C$ and $x^0\in C$, Frank–Wolfe updates</p>$$
 s^t\in\operatorname*{arg\,min}_{s\in C}\langle\nabla f(x^t),s\rangle,
 \qquad
 x^{t+1}=(1-\eta_t)x^t+\eta_t s^t,\quad0\leq\eta_t\leq1.
-$$
-</div>
-<p>每步求解线性最小化问题，再沿可行线段移动。凸组合保证可行，因此无需投影。</p>
-<p><strong>Proposition 1 (Frank–Wolfe Convergence, 条件梯度法的收敛).</strong> If $f$ is convex and $L$-smooth on a neighborhood of compact convex $C$, with diameter $d_C$, then $\eta_t=2/(t+2)$ gives
-</p>
-$$
+$$</div><p>每步求解线性最小化问题，再沿可行线段移动。凸组合保证可行，因此无需投影。</p><p><strong>Proposition 1 (Frank–Wolfe Convergence, 条件梯度法的收敛).</strong> If $f$ is convex and $L$-smooth on a neighborhood of compact convex $C$, with diameter $d_C$, then $\eta_t=2/(t+2)$ gives</p>$$
 f(x^t)-f(x^*)\leq\frac{2Ld_C^2}{t+2},\qquad t\geq1.
-$$
-<p>仅加强目标函数的凸性，一般仍无法改善普通 FW 的 $O(1/t)$ 最坏情形速率。更快收敛还依赖可行域的几何结构，例如强凸集合。</p>
-<p><strong>Definition 2 (Strongly Convex Set, 强凸集合).</strong> A convex set $C$ is $\mu_C$-strongly convex if, for all $x,z\in C$ and $\theta\in[0,1]$,
-</p>
-$$
+$$<p>仅加强目标函数的凸性，一般仍无法改善普通 FW 的 $O(1/t)$ 最坏情形速率。更快收敛还依赖可行域的几何结构，例如强凸集合。</p><p><strong>Definition 2 (Strongly Convex Set, 强凸集合).</strong> A convex set $C$ is $\mu_C$-strongly convex if, for all $x,z\in C$ and $\theta\in[0,1]$,</p>$$
 B\!\left(\theta x+(1-\theta)z,\,
 \frac{\mu_C}{2}\theta(1-\theta)\|x-z\|_2^2\right)\subseteq C.
-$$
-<p>普通凸集只要求两点间的线段属于集合，强凸集合进一步要求线段中间容得下一个有厚度的球。欧氏球是典型例子。对凸光滑目标，强凸可行域配合 $\|\nabla f(x)\|_2\geq c>0$ 等条件及精确线搜索，可使 FW 线性收敛。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Projected Gradient Descent, 投影梯度下降).</strong> Starting from $x^0\in C$, PGD updates
-</p>
-$$
+$$<p>普通凸集只要求两点间的线段属于集合，强凸集合进一步要求线段中间容得下一个有厚度的球。欧氏球是典型例子。对凸光滑目标，强凸可行域配合 $\|\nabla f(x)\|_2\geq c>0$ 等条件及精确线搜索，可使 FW 线性收敛。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Projected Gradient Descent, 投影梯度下降).</strong> Starting from $x^0\in C$, PGD updates</p>$$
 x^{t+1}=\mathcal P_C(x^t-\eta_t\nabla f(x^t)),
 \qquad
 \mathcal P_C(z)=\operatorname*{arg\,min}_{x\in C}\frac12\|x-z\|_2^2.
-$$
-</div>
-<p><strong>梯度映射（Gradient Mapping）。</strong> 固定步长 $1/L$，记
-</p>
-$$
+$$</div><p><strong>梯度映射（Gradient Mapping）。</strong> 固定步长 $1/L$，记</p>$$
 x^+=\mathcal P_C(x-\nabla f(x)/L),\qquad
 g_C(x)=L(x-x^+).
-$$
-<p>
-于是 PGD 也可写成
-</p>
-$$
+$$<p>于是 PGD 也可写成</p>$$
 x^{t+1}=x^t-\frac1L g_C(x^t).
+$$<p>边界最优点可以有非零梯度，但梯度步经投影后回到原处。对可微凸目标，可行点 $x^*$ 最优当且仅当 $g_C(x^*)=0$；当 $C=\mathbb R^n$ 时，$g_C(x)=\nabla f(x)$。</p><p><strong>Lemma 3 (Projection and Gradient Mapping Properties, 投影与梯度映射的性质).</strong> Let $C$ be nonempty, closed and convex.</p><ul><li><strong>Projection theorem.</strong> $p=\mathcal P_C(z)$ if and only if $\langle z-p,y-p\rangle\leq0$ for all $y\in C$.</li><li><strong>Nonexpansiveness.</strong> $\|\mathcal P_C(u)-\mathcal P_C(v)\|_2\leq\|u-v\|_2$.</li><li><strong>Gradient mapping inequality.</strong> For $x\in C$, $\langle\nabla f(x),x^+-y\rangle\leq\langle g_C(x),x^+-y\rangle$ for all $y\in C$. In particular, $\langle\nabla f(x),x^+-x\rangle\leq-\|g_C(x)\|_2^2/L$.</li><li><strong>Generalized smoothness.</strong> If $f$ is convex and $L$-smooth, then
 $$
-<p>
-边界最优点可以有非零梯度，但梯度步经投影后回到原处。对可微凸目标，可行点 $x^*$ 最优当且仅当 $g_C(x^*)=0$；当 $C=\mathbb R^n$ 时，$g_C(x)=\nabla f(x)$。</p>
-<p><strong>Lemma 3 (Projection and Gradient Mapping Properties, 投影与梯度映射的性质).</strong> Let $C$ be nonempty, closed and convex.</p>
-<ul>
-<li><strong>Projection theorem.</strong> $p=\mathcal P_C(z)$ if and only if $\langle z-p,y-p\rangle\leq0$ for all $y\in C$.</li>
-<li><strong>Nonexpansiveness.</strong> $\|\mathcal P_C(u)-\mathcal P_C(v)\|_2\leq\|u-v\|_2$.</li>
-<li><strong>Gradient mapping inequality.</strong> For $x\in C$, $\langle\nabla f(x),x^+-y\rangle\leq\langle g_C(x),x^+-y\rangle$ for all $y\in C$. In particular, $\langle\nabla f(x),x^+-x\rangle\leq-\|g_C(x)\|_2^2/L$.</li>
-<li><strong>Generalized smoothness.</strong> If $f$ is convex and $L$-smooth, then
+f(y)\geq f(x^+)+\langle g_C(x),y-x\rangle+\frac1{2L}\|g_C(x)\|_2^2,
+\qquad x,y\in C.
+$$</li><li><strong>Generalized regularity.</strong> If $f$ is $\mu$-strongly convex and $L$-smooth, then
 $$
-  f(y)\geq f(x^+)+\langle g_C(x),y-x\rangle+\frac1{2L}\|g_C(x)\|_2^2,
-  \qquad x,y\in C.
-  $$</li>
-<li><strong>Generalized regularity.</strong> If $f$ is $\mu$-strongly convex and $L$-smooth, then
+\langle g_C(x),x-x^*\rangle
+\geq\frac\mu2\|x-x^*\|_2^2+\frac1{2L}\|g_C(x)\|_2^2.
+$$</li></ul><p>广义光滑性中取 $y=x$ 得到下降性质，取 $y=x^*$ 得到最优性误差控制。广义正则性对应 GD 的 Regularity Condition，将 $\nabla f$ 换为 $g_C$，用于控制参数距离。</p><details style="border:1.5px solid #337eab;border-radius:6px;padding:16px 20px;margin:24px 0"><summary style=cursor:pointer;font-weight:600;color:#337eab>投影几何的直观</summary><figure style="max-width:650px;margin:16px auto"><img src=projection-geometry.svg alt=投影点处夹角至少为直角，投影后的两点距离不超过原距离 style=width:100%;height:auto></figure><p>左图中，从投影点 $p$ 指向原位置 $z$，与指向集合内任一点 $y$ 的方向夹角至少为 $90^\circ$，这就是投影定理。右图中，蓝色投影点之间的距离不超过橙色原始距离，这就是非扩张性。</p></details><p><strong>Theorem 4 (Convergence of PGD, 投影梯度法的收敛).</strong> Let $f$ be convex and $L$-smooth on $\mathbb R^n$, and suppose a minimizer $x^*\in C$ exists.</p><ul><li><strong>Strongly convex.</strong> If $f$ is $\mu$-strongly convex, $\eta_t=1/L$ gives
 $$
-  \langle g_C(x),x-x^*\rangle
-  \geq\frac\mu2\|x-x^*\|_2^2+\frac1{2L}\|g_C(x)\|_2^2.
-  $$</li>
-</ul>
-<p>广义光滑性中取 $y=x$ 得到下降性质，取 $y=x^*$ 得到最优性误差控制。广义正则性对应 GD 的 Regularity Condition，将 $\nabla f$ 换为 $g_C$，用于控制参数距离。</p>
-<details style="border:1.5px solid #337eab;border-radius:6px;padding:16px 20px;margin:24px 0">
-<summary style="cursor:pointer;font-weight:600;color:#337eab">投影几何的直观</summary>
-<figure style="max-width:650px;margin:16px auto">
-<img src="projection-geometry.svg" alt="投影点处夹角至少为直角，投影后的两点距离不超过原距离" style="width:100%;height:auto">
-</figure>
-<p>左图中，从投影点 $p$ 指向原位置 $z$，与指向集合内任一点 $y$ 的方向夹角至少为 $90^\circ$，这就是投影定理。右图中，蓝色投影点之间的距离不超过橙色原始距离，这就是非扩张性。</p>
-</details>
-<p><strong>Theorem 4 (Convergence of PGD, 投影梯度法的收敛).</strong> Let $f$ be convex and $L$-smooth on $\mathbb R^n$, and suppose a minimizer $x^*\in C$ exists.</p>
-<ul>
-<li><strong>Strongly convex.</strong> If $f$ is $\mu$-strongly convex, $\eta_t=1/L$ gives
+\|x^t-x^*\|_2^2\leq(1-\mu/L)^t\|x^0-x^*\|_2^2.
+$$</li><li><strong>Interior optimum.</strong> If additionally $x^*$ is an interior point of $C$, then $\nabla f(x^*)=0$ and $\eta_t=2/(L+\mu)$ gives
 $$
-  \|x^t-x^*\|_2^2\leq(1-\mu/L)^t\|x^0-x^*\|_2^2.
-  $$</li>
-<li><strong>Interior optimum.</strong> If additionally $x^*$ is an interior point of $C$, then $\nabla f(x^*)=0$ and $\eta_t=2/(L+\mu)$ gives
+\|x^t-x^*\|_2\leq
+\left(\frac{\kappa-1}{\kappa+1}\right)^t\|x^0-x^*\|_2,
+\qquad\kappa=L/\mu.
+$$</li><li><strong>Convex.</strong> With $\eta_t=1/L$,
 $$
-  \|x^t-x^*\|_2\leq
-  \left(\frac{\kappa-1}{\kappa+1}\right)^t\|x^0-x^*\|_2,
-  \qquad\kappa=L/\mu.
-  $$</li>
-<li><strong>Convex.</strong> With $\eta_t=1/L$,
-$$
-  f(x^t)-f(x^*)\leq
-  \frac{3L\|x^0-x^*\|_2^2+f(x^0)-f(x^*)}{t+1}.
-  $$</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>方法</th>
-<th>条件</th>
-<th>误差</th>
-<th>Rate</th>
-<th>达到 $\varepsilon$ 精度的迭代次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>FW</td>
-<td>Convex + smooth，$C$ 紧</td>
-<td>函数值误差</td>
-<td>$O(1/t)$</td>
-<td>$O(1/\varepsilon)$</td>
-</tr>
-<tr>
-<td>PGD</td>
-<td>Convex + smooth</td>
-<td>函数值误差</td>
-<td>$O(1/t)$</td>
-<td>$O(1/\varepsilon)$</td>
-</tr>
-<tr>
-<td>PGD</td>
-<td>Strongly convex + smooth</td>
-<td>参数距离平方</td>
-<td>$O((1-1/\kappa)^t)$</td>
-<td>$O(\kappa\log(1/\varepsilon))$</td>
-</tr>
-</tbody>
-</table>
-<h2 id="subgradient-methods">Subgradient Methods</h2>
-<p>本节考虑凸但不一定光滑的目标函数：用次梯度代替梯度，在 Lipschitz 条件下讨论收敛，再加入强凸性改善收敛率。非光滑处的负次梯度未必是下降方向，因此关注历史最好值；凸凹鞍点问题则关注平均迭代点。</p>
-<p><strong>Definition 1 (Subgradient and Subdifferential, 次梯度与次微分).</strong> For a convex function $f$, a vector $g$ is a subgradient at $x$ if</p>
-$$
+f(x^t)-f(x^*)\leq
+\frac{3L\|x^0-x^*\|_2^2+f(x^0)-f(x^*)}{t+1}.
+$$</li></ul><table><thead><tr><th>方法</th><th>条件</th><th>误差</th><th>Rate</th><th>达到 $\varepsilon$ 精度的迭代次数</th></tr></thead><tbody><tr><td>FW</td><td>Convex + smooth，$C$ 紧</td><td>函数值误差</td><td>$O(1/t)$</td><td>$O(1/\varepsilon)$</td></tr><tr><td>PGD</td><td>Convex + smooth</td><td>函数值误差</td><td>$O(1/t)$</td><td>$O(1/\varepsilon)$</td></tr><tr><td>PGD</td><td>Strongly convex + smooth</td><td>参数距离平方</td><td>$O((1-1/\kappa)^t)$</td><td>$O(\kappa\log(1/\varepsilon))$</td></tr></tbody></table><h2 id=subgradient-methods>Subgradient Methods</h2><p>本节考虑凸但不一定光滑的目标函数：用次梯度代替梯度，在 Lipschitz 条件下讨论收敛，再加入强凸性改善收敛率。非光滑处的负次梯度未必是下降方向，因此关注历史最好值；凸凹鞍点问题则关注平均迭代点。</p><p><strong>Definition 1 (Subgradient and Subdifferential, 次梯度与次微分).</strong> For a convex function $f$, a vector $g$ is a subgradient at $x$ if</p>$$
 f(z)\geq f(x)+g^\top(z-x),\qquad\forall z\in\operatorname{dom}f.
-$$
-<p>The set of all subgradients at $x$ is the subdifferential $\partial f(x)$.</p>
-<p>次梯度是支撑平面的斜率：平面经过 $(x,f(x))$，并始终位于函数下方。尖角处可以有多个支撑平面，因此 $\partial f(x)$ 是一个集合。</p>
-<p><strong>Lemma 2 (Subgradient Properties and Calculus, 次梯度的性质与计算).</strong> For finite convex functions on $\mathbb R^n$:</p>
-<ul>
-<li><strong>Differentiability and optimality.</strong> If $f$ is differentiable at $x$, then $\partial f(x)=\{\nabla f(x)\}$. A point $x^*$ is an unconstrained minimizer if and only if $0\in\partial f(x^*)$.</li>
-<li><strong>Scaling and summation.</strong> $\partial(\alpha f)(x)=\alpha\partial f(x)$ for $\alpha>0$, and $\partial(f_1+f_2)(x)=\partial f_1(x)+\partial f_2(x)$.</li>
-<li><strong>Affine composition.</strong> For $h(x)=f(Ax+b)$, $\partial h(x)=A^\top\partial f(Ax+b)$.</li>
-<li><strong>Scalar composition.</strong> If $g$ is differentiable, convex and nondecreasing, then $\partial(g\circ f)(x)=g'(f(x))\partial f(x)$.</li>
-<li><strong>Vector composition.</strong> If $f(x)=h(f_1(x),\ldots,f_n(x))$, where $h$ is differentiable, convex and coordinatewise nondecreasing, then $\sum_{i=1}^n q_i g_i\in\partial f(x)$ for $q=\nabla h(f_1(x),\ldots,f_n(x))$ and $g_i\in\partial f_i(x)$.</li>
-<li><strong>Pointwise maximum.</strong> If $f(x)=\max_{1\leq i\leq k}f_i(x)$, then</li>
-</ul>
-$$
+$$<p>The set of all subgradients at $x$ is the subdifferential $\partial f(x)$.</p><p>次梯度是支撑平面的斜率：平面经过 $(x,f(x))$，并始终位于函数下方。尖角处可以有多个支撑平面，因此 $\partial f(x)$ 是一个集合。</p><p><strong>Lemma 2 (Subgradient Properties and Calculus, 次梯度的性质与计算).</strong> For finite convex functions on $\mathbb R^n$:</p><ul><li><strong>Differentiability and optimality.</strong> If $f$ is differentiable at $x$, then $\partial f(x)=\{\nabla f(x)\}$. A point $x^*$ is an unconstrained minimizer if and only if $0\in\partial f(x^*)$.</li><li><strong>Scaling and summation.</strong> $\partial(\alpha f)(x)=\alpha\partial f(x)$ for $\alpha>0$, and $\partial(f_1+f_2)(x)=\partial f_1(x)+\partial f_2(x)$.</li><li><strong>Affine composition.</strong> For $h(x)=f(Ax+b)$, $\partial h(x)=A^\top\partial f(Ax+b)$.</li><li><strong>Scalar composition.</strong> If $g$ is differentiable, convex and nondecreasing, then $\partial(g\circ f)(x)=g'(f(x))\partial f(x)$.</li><li><strong>Vector composition.</strong> If $f(x)=h(f_1(x),\ldots,f_n(x))$, where $h$ is differentiable, convex and coordinatewise nondecreasing, then $\sum_{i=1}^n q_i g_i\in\partial f(x)$ for $q=\nabla h(f_1(x),\ldots,f_n(x))$ and $g_i\in\partial f_i(x)$.</li><li><strong>Pointwise maximum.</strong> If $f(x)=\max_{1\leq i\leq k}f_i(x)$, then</li></ul>$$
 \partial f(x)=\operatorname{conv}\!\left(\bigcup_{i:f_i(x)=f(x)}\partial f_i(x)\right).
-$$
-<p>这里关注的是<strong>当前点 $x$ 激活的函数</strong>，即满足 $f_i(x)=f(x)$ 的那些函数；未达到最大值的函数不参与当前点的次微分。任选一个激活函数的次梯度就能用于更新；当前点改变，激活的函数也可能改变。</p>
-<details style="border:1px solid #d66b6b;border-radius:6px;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">典型次梯度</summary>
-<p>绝对值与范数在原点的次微分为</p>
-$$
+$$<p>这里关注的是<strong>当前点 $x$ 激活的函数</strong>，即满足 $f_i(x)=f(x)$ 的那些函数；未达到最大值的函数不参与当前点的次微分。任选一个激活函数的次梯度就能用于更新；当前点改变，激活的函数也可能改变。</p><details style="border:1px solid #d66b6b;border-radius:6px;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>典型次梯度</summary><p>绝对值与范数在原点的次微分为</p>$$
 \partial |x|=
 \begin{cases}
 \{-1\},&x\lt0,\\
@@ -1153,105 +394,35 @@ $$
 \end{cases}
 \qquad
 \partial\|\cdot\|(0)=\{g:\|g\|_*\leq1\}.
-$$
-<p>以下各式给出一个可选的次梯度，不必计算整个次微分：</p>
-$$
+$$<p>以下各式给出一个可选的次梯度，不必计算整个次微分：</p>$$
 \begin{aligned}
 f(x)=\|x\|_1:&\quad \sum_{i:x_i\ne0}\operatorname{sgn}(x_i)e_i\in\partial f(x),\\
 f(x)=\|Ax+b\|_1:&\quad \sum_{i:a_i^\top x+b_i\ne0}\operatorname{sgn}(a_i^\top x+b_i)a_i\in\partial f(x),\\
 f(x)=\max_i(a_i^\top x+b_i):&\quad a_j\in\partial f(x),\quad a_j^\top x+b_j=f(x),\\
 f(x)=\|x\|_\infty:&\quad \operatorname{sgn}(x_j)e_j\in\partial f(x),\quad |x_j|=\|x\|_\infty>0.
 \end{aligned}
-$$
-<p>若 $f(x)=\lambda_{\max}(\sum_i x_iA_i)$，$A_i$ 为实对称矩阵，取对应的单位最大特征向量 $y$，则</p>
-$$
+$$<p>若 $f(x)=\lambda_{\max}(\sum_i x_iA_i)$，$A_i$ 为实对称矩阵，取对应的单位最大特征向量 $y$，则</p>$$
 (y^\top A_1y,\ldots,y^\top A_ny)^\top\in\partial f(x).
-$$
-<p>若 $f(X)=\|X\|_*$，紧致奇异值分解为 $X=U\Sigma V^\top$，则 $UV^\top\in\partial f(X)$。</p>
-</details>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Projected Subgradient Method, 投影次梯度法).</strong> For a nonempty closed convex set $C$ and $x^0\in C$, choose</p>
-$$
+$$<p>若 $f(X)=\|X\|_*$，紧致奇异值分解为 $X=U\Sigma V^\top$，则 $UV^\top\in\partial f(X)$。</p></details><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Projected Subgradient Method, 投影次梯度法).</strong> For a nonempty closed convex set $C$ and $x^0\in C$, choose</p>$$
 g^t\in\partial f(x^t),\qquad
 x^{t+1}=\mathcal P_C(x^t-\eta_tg^t),\qquad\eta_t>0.
-$$
-</div>
-<p>这里的 $\mathcal P_C$ 仍是欧氏投影；$C=\mathbb R^n$ 时便是普通次梯度法。例如 $f(x)=|x_1|+3|x_2|$ 在 $(1,0)$ 可取 $g=(1,3)$，沿 $-g$ 走一小步反而会增大函数值。因此记录</p>
-$$
+$$</div><p>这里的 $\mathcal P_C$ 仍是欧氏投影；$C=\mathbb R^n$ 时便是普通次梯度法。例如 $f(x)=|x_1|+3|x_2|$ 在 $(1,0)$ 可取 $g=(1,3)$，沿 $-g$ 走一小步反而会增大函数值。因此记录</p>$$
 f^{\mathrm{best},t}=\min_{0\leq i\leq t}f(x^i),\qquad
 f^{\mathrm{opt}}=\min_{x\in C}f(x)=f(x^*).
-$$
-<p><strong>Lipschitz 条件。</strong> $L_f$ 控制函数值的变化：$|f(x)-f(z)|\leq L_f\|x-z\|_2$。对于全空间上的凸 Lipschitz 函数，这等价于所有次梯度满足 $\|g\|_2\leq L_f$。以下约束问题要求所选次梯度也满足这个界。</p>
-<p><strong>Theorem 3 (Convergence of Subgradient Methods, 次梯度法的收敛).</strong> Suppose $f$ is convex, $x^*$ minimizes $f$ over $C$, and $\|g^t\|_2\leq L_f$.</p>
-<ul>
-<li><strong>General step sizes.</strong> For any $\eta_t>0$,</li>
-</ul>
-$$
+$$<p><strong>Lipschitz 条件。</strong> $L_f$ 控制函数值的变化：$|f(x)-f(z)|\leq L_f\|x-z\|_2$。对于全空间上的凸 Lipschitz 函数，这等价于所有次梯度满足 $\|g\|_2\leq L_f$。以下约束问题要求所选次梯度也满足这个界。</p><p><strong>Theorem 3 (Convergence of Subgradient Methods, 次梯度法的收敛).</strong> Suppose $f$ is convex, $x^*$ minimizes $f$ over $C$, and $\|g^t\|_2\leq L_f$.</p><ul><li><strong>General step sizes.</strong> For any $\eta_t>0$,</li></ul>$$
 f^{\mathrm{best},t}-f^{\mathrm{opt}}
 \leq\frac{\|x^0-x^*\|_2^2+L_f^2\sum_{i=0}^t\eta_i^2}
 {2\sum_{i=0}^t\eta_i}.
-$$
-<ul>
-<li><strong>Polyak step size.</strong> If $f^{\mathrm{opt}}$ is known, choose $\eta_t=[f(x^t)-f^{\mathrm{opt}}]/\|g^t\|_2^2$ until an optimum is reached. Then $\|x^{t+1}-x^*\|_2\leq\|x^t-x^*\|_2$, and</li>
-</ul>
-$$
+$$<ul><li><strong>Polyak step size.</strong> If $f^{\mathrm{opt}}$ is known, choose $\eta_t=[f(x^t)-f^{\mathrm{opt}}]/\|g^t\|_2^2$ until an optimum is reached. Then $\|x^{t+1}-x^*\|_2\leq\|x^t-x^*\|_2$, and</li></ul>$$
 f^{\mathrm{best},t}-f^{\mathrm{opt}}
 \leq\frac{L_f\|x^0-x^*\|_2}{\sqrt{t+1}}.
-$$
-<ul>
-<li><strong>Strong convexity.</strong> If $f$ is additionally $\mu$-strongly convex on $C$, then $\eta_t=2/[\mu(t+1)]$ gives, for $t\geq1$,</li>
-</ul>
-$$
+$$<ul><li><strong>Strong convexity.</strong> If $f$ is additionally $\mu$-strongly convex on $C$, then $\eta_t=2/[\mu(t+1)]$ gives, for $t\geq1$,</li></ul>$$
 f^{\mathrm{best},t}-f^{\mathrm{opt}}\leq\frac{2L_f^2}{\mu(t+1)}.
-$$
-<p>固定步长 $\eta_t=\eta$ 时，误差最终不超过 $L_f^2\eta/2$；若 $\sum_t\eta_t=\infty$ 且 $\sum_t\eta_t^2<\infty$，则 $f^{\mathrm{best},t}\to f^{\mathrm{opt}}$。取 $\eta_t=1/\sqrt{t+1}$ 不需要知道最优值，代入上面的误差界得到以下速率。</p>
-<table>
-<thead>
-<tr>
-<th>条件</th>
-<th>步长</th>
-<th>函数值误差 $f^{\mathrm{best},t}-f^{\mathrm{opt}}$</th>
-<th>达到 $\varepsilon$ 误差的迭代数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Convex + Lipschitz</td>
-<td>Polyak</td>
-<td>$O(1/\sqrt t)$</td>
-<td>$O(1/\varepsilon^2)$</td>
-</tr>
-<tr>
-<td>Convex + Lipschitz</td>
-<td>$1/\sqrt{t+1}$</td>
-<td>$O(\log(t+1)/\sqrt t)$</td>
-<td>$\widetilde O(1/\varepsilon^2)$</td>
-</tr>
-<tr>
-<td>Strongly convex + Lipschitz</td>
-<td>$2/[\mu(t+1)]$</td>
-<td>$O(1/t)$</td>
-<td>$O(1/\varepsilon)$</td>
-</tr>
-</tbody>
-</table>
-<p>表中 $\widetilde O$ 省略对数因子。强凸性将速率改善到 $O(1/t)$；没有光滑性时，这里不再是 GD 的线性收敛。</p>
-<details style="border:1px solid #829bb0;border-radius:6px;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">应用例子：凸凹鞍点问题</summary>
-<p>下面给一个应用例子：凸凹鞍点问题 $\min_{x\in X}\max_{y\in Y}f(x,y)$，其中 $x$ 希望函数值变小，$y$ 希望函数值变大。</p>
-<p><strong>Definition 4 (Convex–Concave Saddle Point, 凸凹鞍点).</strong> Let $f(x,y)$ be convex in $x\in X$ and concave in $y\in Y$. A saddle point $(x^*,y^*)$ satisfies</p>
-$$
+$$<p>固定步长 $\eta_t=\eta$ 时，误差最终不超过 $L_f^2\eta/2$；若 $\sum_t\eta_t=\infty$ 且 $\sum_t\eta_t^2<\infty$，则 $f^{\mathrm{best},t}\to f^{\mathrm{opt}}$。取 $\eta_t=1/\sqrt{t+1}$ 不需要知道最优值，代入上面的误差界得到以下速率。</p><table><thead><tr><th>条件</th><th>步长</th><th>函数值误差 $f^{\mathrm{best},t}-f^{\mathrm{opt}}$</th><th>达到 $\varepsilon$ 误差的迭代数</th></tr></thead><tbody><tr><td>Convex + Lipschitz</td><td>Polyak</td><td>$O(1/\sqrt t)$</td><td>$O(1/\varepsilon^2)$</td></tr><tr><td>Convex + Lipschitz</td><td>$1/\sqrt{t+1}$</td><td>$O(\log(t+1)/\sqrt t)$</td><td>$\widetilde O(1/\varepsilon^2)$</td></tr><tr><td>Strongly convex + Lipschitz</td><td>$2/[\mu(t+1)]$</td><td>$O(1/t)$</td><td>$O(1/\varepsilon)$</td></tr></tbody></table><p>表中 $\widetilde O$ 省略对数因子。强凸性将速率改善到 $O(1/t)$；没有光滑性时，这里不再是 GD 的线性收敛。</p><details style="border:1px solid #829bb0;border-radius:6px;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>应用例子：凸凹鞍点问题</summary><p>下面给一个应用例子：凸凹鞍点问题 $\min_{x\in X}\max_{y\in Y}f(x,y)$，其中 $x$ 希望函数值变小，$y$ 希望函数值变大。</p><p><strong>Definition 4 (Convex–Concave Saddle Point, 凸凹鞍点).</strong> Let $f(x,y)$ be convex in $x\in X$ and concave in $y\in Y$. A saddle point $(x^*,y^*)$ satisfies</p>$$
 f(x^*,y)\leq f(x^*,y^*)\leq f(x,y^*),\qquad\forall x\in X,\ y\in Y.
-$$
-<p>令 $f^{\mathrm{opt}}=f(x^*,y^*)$。这里不能只用 $f(x,y)-f^{\mathrm{opt}}$ 衡量是否接近鞍点：一边最小化、一边最大化，函数值相等也不代表双方都已最优。例如 $f(x,y)=xy$、$X=Y=[-1,1]$，$(1,0)$ 与鞍点 $(0,0)$ 的函数值都为零，但固定 $x=1$ 后，$y$ 仍能把函数值提高到 $1$。</p>
-<p>因此用<strong>双方各自还能改善多少</strong>来度量。固定 $x$ 让 $y$ 最大化，再固定 $y$ 让 $x$ 最小化，两者之差就是鞍点间隙：</p>
-$$
+$$<p>令 $f^{\mathrm{opt}}=f(x^*,y^*)$。这里不能只用 $f(x,y)-f^{\mathrm{opt}}$ 衡量是否接近鞍点：一边最小化、一边最大化，函数值相等也不代表双方都已最优。例如 $f(x,y)=xy$、$X=Y=[-1,1]$，$(1,0)$ 与鞍点 $(0,0)$ 的函数值都为零，但固定 $x=1$ 后，$y$ 仍能把函数值提高到 $1$。</p><p>因此用<strong>双方各自还能改善多少</strong>来度量。固定 $x$ 让 $y$ 最大化，再固定 $y$ 让 $x$ 最小化，两者之差就是鞍点间隙：</p>$$
 \varepsilon(x,y)=\max_{\tilde y\in Y}f(x,\tilde y)-\min_{\tilde x\in X}f(\tilde x,y).
-$$
-<p>它非负，等于零时 $(x,y)$ 就是鞍点。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Projected Subgradient Descent–Ascent, 投影次梯度下降–上升).</strong> Starting from $(x^0,y^0)\in X\times Y$, update</p>
-$$
+$$<p>它非负，等于零时 $(x,y)$ 就是鞍点。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Projected Subgradient Descent–Ascent, 投影次梯度下降–上升).</strong> Starting from $(x^0,y^0)\in X\times Y$, update</p>$$
 \begin{bmatrix}x^{t+1}\\y^{t+1}\end{bmatrix}
 =\mathcal P_{X\times Y}\!\left(
 \begin{bmatrix}x^t\\y^t\end{bmatrix}
@@ -1259,165 +430,66 @@ $$
 \qquad
 g_x^t\in\partial_x f(x^t,y^t),\quad
 -g_y^t\in\partial_y[-f(x^t,\cdot)](y^t).
-$$
-</div>
-<p>对 $x$ 下降，对 $y$ 上升，再分别投影回可行域。原始迭代可能绕着鞍点振荡而不收敛，单看最后一个点不能保证误差变小。因此把历次迭代按步长加权平均，减弱来回振荡的影响；步长较大的迭代权重也较大，与各步累积的更新相对应：</p>
-$$
+$$</div><p>对 $x$ 下降，对 $y$ 上升，再分别投影回可行域。原始迭代可能绕着鞍点振荡而不收敛，单看最后一个点不能保证误差变小。因此把历次迭代按步长加权平均，减弱来回振荡的影响；步长较大的迭代权重也较大，与各步累积的更新相对应：</p>$$
 \hat x^t=\frac{\sum_{\tau=0}^t\eta_\tau x^\tau}{\sum_{\tau=0}^t\eta_\tau},\qquad
 \hat y^t=\frac{\sum_{\tau=0}^t\eta_\tau y^\tau}{\sum_{\tau=0}^t\eta_\tau}.
-$$
-<p><strong>Theorem 5 (Saddle-Point Convergence, 鞍点问题的收敛).</strong> Suppose $f$ is convex–concave, $X,Y$ are nonempty compact convex sets with diameters $D_X,D_Y$, and the selected subgradients satisfy $\|g_x^t\|_2^2+\|g_y^t\|_2^2\leq L_f^2$. Then</p>
-$$
+$$<p><strong>Theorem 5 (Saddle-Point Convergence, 鞍点问题的收敛).</strong> Suppose $f$ is convex–concave, $X,Y$ are nonempty compact convex sets with diameters $D_X,D_Y$, and the selected subgradients satisfy $\|g_x^t\|_2^2+\|g_y^t\|_2^2\leq L_f^2$. Then</p>$$
 \varepsilon(\hat x^t,\hat y^t)
 \leq\frac{D_X^2+D_Y^2+L_f^2\sum_{\tau=0}^t\eta_\tau^2}
 {2\sum_{\tau=0}^t\eta_\tau}.
-$$
-<p>取 $\eta_t=1/\sqrt{t+1}$，平均点的间隙为 $O(\log(t+1)/\sqrt t)$。这个结论保证平均点的间隙趋于零，不要求原始迭代点本身收敛。</p>
-</details>
-<h2 id="mirror-descent">Mirror Descent</h2>
-<p>镜像下降先把 $x^t$ 映到对偶坐标 $\nabla\phi(x^t)$，在这个坐标里沿负次梯度走一步，再映回原空间。$\phi$ 是可微严格凸函数，它决定原空间中的位移如何随位置和方向改变。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Mirror Descent, 镜像下降).</strong> Choose $g^t\in\partial f(x^t)$ and $\eta_t>0$. When the inverse mirror map is defined at the updated dual coordinate, set</p>
-$$
+$$<p>取 $\eta_t=1/\sqrt{t+1}$，平均点的间隙为 $O(\log(t+1)/\sqrt t)$。这个结论保证平均点的间隙趋于零，不要求原始迭代点本身收敛。</p></details><h2 id=mirror-descent>Mirror Descent</h2><p>镜像下降先把 $x^t$ 映到对偶坐标 $\nabla\phi(x^t)$，在这个坐标里沿负次梯度走一步，再映回原空间。$\phi$ 是可微严格凸函数，它决定原空间中的位移如何随位置和方向改变。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Mirror Descent, 镜像下降).</strong> Choose $g^t\in\partial f(x^t)$ and $\eta_t>0$. When the inverse mirror map is defined at the updated dual coordinate, set</p>$$
 \nabla\phi(y^{t+1})=\nabla\phi(x^t)-\eta_tg^t,
 \qquad x^{t+1}=\mathcal P_{C,\phi}(y^{t+1}).
-$$
-</div>
-<p>最后一步选取使 $D_\phi(x,y^{t+1})$ 最小的可行点。无约束时直接取 $x^{t+1}=y^{t+1}$。等价地，这一步可在原空间写成</p>
-$$
+$$</div><p>最后一步选取使 $D_\phi(x,y^{t+1})$ 最小的可行点。无约束时直接取 $x^{t+1}=y^{t+1}$。等价地，这一步可在原空间写成</p>$$
 x^{t+1}=\operatorname*{arg\,min}_{x\in C}
 \left\{f(x^t)+\langle g^t,x-x^t\rangle
 +\frac1{\eta_t}D_\phi(x,x^t)\right\}.
-$$
-<p>凸性保证线性近似是 $f$ 的下界。加上的散度惩罚在 $x^t$ 处为零，控制这一步离开 $x^t$ 有多远。若另有 $f(x)-f(x^t)-\langle g^t,x-x^t\rangle\leq D_\phi(x,x^t)/\eta_t$，带惩罚的模型就是上界，此时最小化模型保证目标值不增。</p>
-<details style="border:1px solid #829bb0;border-radius:6px;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">几何直观：线性下界与斜率匹配</summary>
-<p><img src="/p/convex-optimization/mirror-descent-slopes.png" alt="线性下界与负 Bregman 惩罚在新点的切线平行" loading="lazy">
-</p>
-<p>蓝色虚线是 $f$ 在旧点 $x^t$ 处的线性下界，紫色曲线是负惩罚。新点在可行域内部时，带惩罚模型的一阶最优条件为</p>
-$$
+$$<p>凸性保证线性近似是 $f$ 的下界。加上的散度惩罚在 $x^t$ 处为零，控制这一步离开 $x^t$ 有多远。若另有 $f(x)-f(x^t)-\langle g^t,x-x^t\rangle\leq D_\phi(x,x^t)/\eta_t$，带惩罚的模型就是上界，此时最小化模型保证目标值不增。</p><details style="border:1px solid #829bb0;border-radius:6px;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>几何直观：线性下界与斜率匹配</summary><p><img src=/p/convex-optimization/mirror-descent-slopes.png alt="线性下界与负 Bregman 惩罚在新点的切线平行" loading=lazy></p><p>蓝色虚线是 $f$ 在旧点 $x^t$ 处的线性下界，紫色曲线是负惩罚。新点在可行域内部时，带惩罚模型的一阶最优条件为</p>$$
 0=\nabla f(x^t)+\left.\frac1{\eta_t}\nabla_x D_\phi(x,x^t)\right|_{x=x^{t+1}}.
-$$
-<p>所以紫色曲线在新点的切线与蓝色虚线平行。图中两条线可以上下平移来比较斜率。换一种 Bregman 散度，紫色曲线的形状就会变，斜率匹配的位置也随之改变。若新点在约束边界，梯度还要与可行集的法向量平衡。</p>
-</details>
-<p><strong>Definition 1 (Bregman Divergence and Projection, Bregman 散度与投影).</strong> Let $\phi$ be strictly convex and differentiable on an open convex domain. The Bregman divergence is</p>
-$$
+$$<p>所以紫色曲线在新点的切线与蓝色虚线平行。图中两条线可以上下平移来比较斜率。换一种 Bregman 散度，紫色曲线的形状就会变，斜率匹配的位置也随之改变。若新点在约束边界，梯度还要与可行集的法向量平衡。</p></details><p><strong>Definition 1 (Bregman Divergence and Projection, Bregman 散度与投影).</strong> Let $\phi$ be strictly convex and differentiable on an open convex domain. The Bregman divergence is</p>$$
 D_\phi(x,z)=\phi(x)-\phi(z)-\langle\nabla\phi(z),x-z\rangle.
-$$
-<p>For a convex set $C$, its Bregman projection, when attained, is</p>
-$$
+$$<p>For a convex set $C$, its Bregman projection, when attained, is</p>$$
 \mathcal P_{C,\phi}(x)=\operatorname*{arg\,min}_{z\in C}D_\phi(z,x).
-$$
-<p>$D_\phi(x,z)$ 是 $\phi(x)$ 与在 $z$ 处作出的切平面之间的高度差。它衡量“用 $z$ 处的一阶近似描述 $x$ 会差多少”，一般不对称。若 $\phi$ 在边界连续，可将第一个变量延拓到边界；求梯度的第二个变量仍取在内部。</p>
-<p><strong>Lemma 2 (Bregman Geometry, Bregman 几何).</strong> Whenever the expressions are well-defined:</p>
-<ul>
-<li><strong>Positivity and convexity.</strong> $D_\phi(x,z)\geq0$, with equality if and only if $x=z$. It is convex in $x$, but need not be convex in $z$ or symmetric.</li>
-<li><strong>Strong convexity.</strong> If $\phi$ is $\rho$-strongly convex with respect to $\|\cdot\|$, then $D_\phi(x,z)\geq\frac\rho2\|x-z\|^2$.</li>
-<li><strong>Calculus.</strong> $\nabla_xD_\phi(x,z)=\nabla\phi(x)-\nabla\phi(z)$; $D_{\phi_1+\lambda\phi_2}=D_{\phi_1}+\lambda D_{\phi_2}$ for $\lambda\geq0$, and adding an affine function to $\phi$ leaves $D_\phi$ unchanged.</li>
-<li><strong>Three-point identity.</strong></li>
-</ul>
-$$
+$$<p>$D_\phi(x,z)$ 是 $\phi(x)$ 与在 $z$ 处作出的切平面之间的高度差。它衡量“用 $z$ 处的一阶近似描述 $x$ 会差多少”，一般不对称。若 $\phi$ 在边界连续，可将第一个变量延拓到边界；求梯度的第二个变量仍取在内部。</p><p><strong>Lemma 2 (Bregman Geometry, Bregman 几何).</strong> Whenever the expressions are well-defined:</p><ul><li><strong>Positivity and convexity.</strong> $D_\phi(x,z)\geq0$, with equality if and only if $x=z$. It is convex in $x$, but need not be convex in $z$ or symmetric.</li><li><strong>Strong convexity.</strong> If $\phi$ is $\rho$-strongly convex with respect to $\|\cdot\|$, then $D_\phi(x,z)\geq\frac\rho2\|x-z\|^2$.</li><li><strong>Calculus.</strong> $\nabla_xD_\phi(x,z)=\nabla\phi(x)-\nabla\phi(z)$; $D_{\phi_1+\lambda\phi_2}=D_{\phi_1}+\lambda D_{\phi_2}$ for $\lambda\geq0$, and adding an affine function to $\phi$ leaves $D_\phi$ unchanged.</li><li><strong>Three-point identity.</strong></li></ul>$$
 D_\phi(x,z)=D_\phi(x,y)+D_\phi(y,z)
 -\langle\nabla\phi(z)-\nabla\phi(y),x-y\rangle.
-$$
-<ul>
-<li><strong>Generalized Pythagorean inequality.</strong> If $x_{C,\phi}=\mathcal P_{C,\phi}(x)$ is a differentiability point of $\phi$, then</li>
-</ul>
-$$
+$$<ul><li><strong>Generalized Pythagorean inequality.</strong> If $x_{C,\phi}=\mathcal P_{C,\phi}(x)$ is a differentiability point of $\phi$, then</li></ul>$$
 D_\phi(z,x)\geq D_\phi(z,x_{C,\phi})+D_\phi(x_{C,\phi},x),\qquad z\in C.
-$$
-<p>Equality holds when $C$ is an affine space.</p>
-<p>取 $\phi(x)=\frac12\|x\|_2^2$，三点恒等式化为余弦定理</p>
-$$
+$$<p>Equality holds when $C$ is an affine space.</p><p>取 $\phi(x)=\frac12\|x\|_2^2$，三点恒等式化为余弦定理</p>$$
 \|x-z\|_2^2=\|x-y\|_2^2+\|z-y\|_2^2-2\langle z-y,x-y\rangle.
-$$
-<p>内积项记录从 $y$ 看向另外两点的夹角。对于投影，令 $y=x_{C,\phi}$。从投影点指向投影前的点 $x$ 的向量与指向任意可行点 $z$ 的向量夹角至少为直角，因此 $\|z-x\|_2^2\geq\|z-y\|_2^2+\|y-x\|_2^2$。投影到仿射空间时两方向垂直，得到勾股等式。</p>
-<details style="border:1px solid #d66b6b;border-radius:6px;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">典型 Bregman 散度</summary>
-<ul>
-<li><strong>二次函数。</strong> $\phi(x)=\frac12 x^\top Qx$、$Q\succ0$ 给出 $D_\phi(x,z)=\frac12(x-z)^\top Q(x-z)$。取 $Q=I$ 就是平方欧氏距离的一半，无约束时的更新为 $x^{t+1}=x^t-\eta_t Q^{-1}g^t$。</li>
-<li><strong>负熵。</strong> $\phi(x)=\sum_i x_i\log x_i$ 给出 $D_\phi(x,z)=\sum_i(x_i\log(x_i/z_i)-x_i+z_i)$。在概率单纯形上，线性项抵消，得到 $\mathrm{KL}(x\|z)$。从正坐标出发，镜像下降先按 $\exp(-\eta_t g_i^t)$ 对各坐标乘权重，再归一化。</li>
-<li><strong>矩阵负熵。</strong> 对正定矩阵，$\phi(X)=\operatorname{Tr}(X\log X-X)$ 给出 $D_\phi(X,Z)=\operatorname{Tr}(X(\log X-\log Z)-X+Z)$。</li>
-</ul>
-</details>
-<p><strong>Proposition 3 (Fenchel Conjugacy, Fenchel 共轭).</strong> For a proper closed convex function $\phi$, define</p>
-$$
+$$<p>内积项记录从 $y$ 看向另外两点的夹角。对于投影，令 $y=x_{C,\phi}$。从投影点指向投影前的点 $x$ 的向量与指向任意可行点 $z$ 的向量夹角至少为直角，因此 $\|z-x\|_2^2\geq\|z-y\|_2^2+\|y-x\|_2^2$。投影到仿射空间时两方向垂直，得到勾股等式。</p><details style="border:1px solid #d66b6b;border-radius:6px;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>典型 Bregman 散度</summary><ul><li><strong>二次函数。</strong> $\phi(x)=\frac12 x^\top Qx$、$Q\succ0$ 给出 $D_\phi(x,z)=\frac12(x-z)^\top Q(x-z)$。取 $Q=I$ 就是平方欧氏距离的一半，无约束时的更新为 $x^{t+1}=x^t-\eta_t Q^{-1}g^t$。</li><li><strong>负熵。</strong> $\phi(x)=\sum_i x_i\log x_i$ 给出 $D_\phi(x,z)=\sum_i(x_i\log(x_i/z_i)-x_i+z_i)$。在概率单纯形上，线性项抵消，得到 $\mathrm{KL}(x\|z)$。从正坐标出发，镜像下降先按 $\exp(-\eta_t g_i^t)$ 对各坐标乘权重，再归一化。</li><li><strong>矩阵负熵。</strong> 对正定矩阵，$\phi(X)=\operatorname{Tr}(X\log X-X)$ 给出 $D_\phi(X,Z)=\operatorname{Tr}(X(\log X-\log Z)-X+Z)$。</li></ul></details><p><strong>Proposition 3 (Fenchel Conjugacy, Fenchel 共轭).</strong> For a proper closed convex function $\phi$, define</p>$$
 \phi^*(y)=\sup_x\{\langle y,x\rangle-\phi(x)\}.
-$$
-<ul>
-<li><strong>Convexity and biconjugacy.</strong> $\phi^*$ is closed and convex, and $\phi^{**}=\phi$.</li>
-<li><strong>Fenchel–Young inequality.</strong> $\phi(x)+\phi^*(y)\geq\langle y,x\rangle$.</li>
-<li><strong>Conjugate subgradient theorem.</strong> For $x\in\operatorname{dom}\phi$ and $y\in\operatorname{dom}\phi^*$, the following three conditions are equivalent</li>
-</ul>
-$$
+$$<ul><li><strong>Convexity and biconjugacy.</strong> $\phi^*$ is closed and convex, and $\phi^{**}=\phi$.</li><li><strong>Fenchel–Young inequality.</strong> $\phi(x)+\phi^*(y)\geq\langle y,x\rangle$.</li><li><strong>Conjugate subgradient theorem.</strong> For $x\in\operatorname{dom}\phi$ and $y\in\operatorname{dom}\phi^*$, the following three conditions are equivalent</li></ul>$$
 \phi(x)+\phi^*(y)=\langle y,x\rangle
 \quad\Longleftrightarrow\quad y\in\partial\phi(x)
 \quad\Longleftrightarrow\quad x\in\partial\phi^*(y).
-$$
-<p>Thus $(\partial\phi)^{-1}=\partial\phi^*$.</p>
-<ul>
-<li><strong>Fenchel–Young gap.</strong> If $y=\nabla\phi(z)$, then</li>
-</ul>
-$$
+$$<p>Thus $(\partial\phi)^{-1}=\partial\phi^*$.</p><ul><li><strong>Fenchel–Young gap.</strong> If $y=\nabla\phi(z)$, then</li></ul>$$
 \phi(x)+\phi^*(y)-\langle y,x\rangle=D_\phi(x,z).
-$$
-<p>$\phi^*(y)$ 由斜率 $y$ 决定。固定这个斜率，把仿射函数 $\langle y,x\rangle-\phi^*(y)$ 抬到仍不超过 $\phi$ 的最高位置，这条直线在纵轴上的截距是 $-\phi^*(y)$。如果它在 $x$ 处贴住曲线，Fenchel–Young 不等式就在该点取等。否则，曲线与直线之间的竖直距离就是 Fenchel–Young gap。若斜率取自 $z$ 处的切平面，这个高度差就是 $D_\phi(x,z)$。</p>
-<p>当两个次微分在对应点都是单值时，$(\nabla\phi)^{-1}=\nabla\phi^*$。因此对偶坐标中的一步可以通过 $\nabla\phi^*$ 映回原空间，再做 Bregman 投影。无约束时直接得到</p>
-$$
+$$<p>$\phi^*(y)$ 由斜率 $y$ 决定。固定这个斜率，把仿射函数 $\langle y,x\rangle-\phi^*(y)$ 抬到仍不超过 $\phi$ 的最高位置，这条直线在纵轴上的截距是 $-\phi^*(y)$。如果它在 $x$ 处贴住曲线，Fenchel–Young 不等式就在该点取等。否则，曲线与直线之间的竖直距离就是 Fenchel–Young gap。若斜率取自 $z$ 处的切平面，这个高度差就是 $D_\phi(x,z)$。</p><p>当两个次微分在对应点都是单值时，$(\nabla\phi)^{-1}=\nabla\phi^*$。因此对偶坐标中的一步可以通过 $\nabla\phi^*$ 映回原空间，再做 Bregman 投影。无约束时直接得到</p>$$
 x^{t+1}=\nabla\phi^*\!\left(\nabla\phi(x^t)-\eta_tg^t\right).
-$$
-<p><strong>Theorem 4 (Convergence of Mirror Descent, 镜像下降的收敛).</strong> Suppose $f$ is convex on $C$, $\|g^t\|_*\leq L_f$, and $\phi$ is $\rho$-strongly convex with respect to $\|\cdot\|$. Assume a minimizer $x^*$ exists and let $R=\sup_{x\in C}D_\phi(x,x^0)<\infty$. Then</p>
-$$
+$$<p><strong>Theorem 4 (Convergence of Mirror Descent, 镜像下降的收敛).</strong> Suppose $f$ is convex on $C$, $\|g^t\|_*\leq L_f$, and $\phi$ is $\rho$-strongly convex with respect to $\|\cdot\|$. Assume a minimizer $x^*$ exists and let $R=\sup_{x\in C}D_\phi(x,x^0)<\infty$. Then</p>$$
 f^{\mathrm{best},t}-f^{\mathrm{opt}}
 \leq\frac{R+\frac{L_f^2}{2\rho}\sum_{k=0}^t\eta_k^2}{\sum_{k=0}^t\eta_k}.
-$$
-<p>这里用对偶范数衡量次梯度，用 Bregman 散度衡量初始点到最优点的偏差。</p>
-<h2 id="proximal-gradient-methods">Proximal Gradient Methods</h2>
-<p>考虑复合目标 $F(x)=f(x)+h(x)$：$f$ 凸且 $L$-光滑，$h$ 是闭的真凸函数，可以非光滑。记 $F^{\mathrm{opt}}=\min_xF(x)=F(x^*)$。近端梯度法只线性化 $f$，保留 $h$ 的完整结构，因此可以直接利用稀疏正则项或约束。</p>
-<p><strong>Definition 1 (Proximal Operator, 近端算子).</strong> For a proper closed convex function $h$, define</p>
-$$
+$$<p>这里用对偶范数衡量次梯度，用 Bregman 散度衡量初始点到最优点的偏差。</p><h2 id=proximal-gradient-methods>Proximal Gradient Methods</h2><p>考虑复合目标 $F(x)=f(x)+h(x)$：$f$ 凸且 $L$-光滑，$h$ 是闭的真凸函数，可以非光滑。记 $F^{\mathrm{opt}}=\min_xF(x)=F(x^*)$。近端梯度法只线性化 $f$，保留 $h$ 的完整结构，因此可以直接利用稀疏正则项或约束。</p><p><strong>Definition 1 (Proximal Operator, 近端算子).</strong> For a proper closed convex function $h$, define</p>$$
 \operatorname{prox}_h(x)=\operatorname*{arg\,min}_z
 \left\{\frac12\|z-x\|_2^2+h(z)\right\}.
-$$
-<p>它在“靠近输入点”和“降低 $h$”之间作平衡。若 $h=\mathbf1_C$，其中 $\mathbf1_C$ 在 $C$ 内为零、外为 $+\infty$，则 $\operatorname{prox}_h=\mathcal P_C$：投影是近端算子的特例。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Proximal Gradient Method, 近端梯度法).</strong> Starting from $x^0\in\operatorname{dom}h$, update</p>
-$$
+$$<p>它在“靠近输入点”和“降低 $h$”之间作平衡。若 $h=\mathbf1_C$，其中 $\mathbf1_C$ 在 $C$ 内为零、外为 $+\infty$，则 $\operatorname{prox}_h=\mathcal P_C$：投影是近端算子的特例。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Proximal Gradient Method, 近端梯度法).</strong> Starting from $x^0\in\operatorname{dom}h$, update</p>$$
 x^{t+1}=\operatorname{prox}_{\eta_t h}\!\left(x^t-\eta_t\nabla f(x^t)\right).
-$$
-<p>Equivalently,</p>
-$$
+$$<p>Equivalently,</p>$$
 x^{t+1}=\operatorname*{arg\,min}_x
 \left\{f(x^t)+\langle\nabla f(x^t),x-x^t\rangle
 +\frac1{2\eta_t}\|x-x^t\|_2^2+h(x)\right\}.
-$$
-</div>
-<p>先对光滑部分走一步梯度，再对非光滑部分作近端更新。$h=0$ 时得到 GD，$h=\mathbf1_C$ 时得到 PGD；关键在于 $\operatorname{prox}_h$ 是否容易计算。</p>
-<p><strong>Lemma 2 (Proximal Properties, 近端算子的性质).</strong> For proper closed convex $h$:</p>
-<ul>
-<li><strong>Optimality and resolvent.</strong> $z=\operatorname{prox}_h(x)$ if and only if $x-z\in\partial h(z)$. Equivalently, $\operatorname{prox}_h=(I+\partial h)^{-1}$.</li>
-<li><strong>Firm nonexpansiveness and nonexpansiveness.</strong></li>
-</ul>
-$$
+$$</div><p>先对光滑部分走一步梯度，再对非光滑部分作近端更新。$h=0$ 时得到 GD，$h=\mathbf1_C$ 时得到 PGD；关键在于 $\operatorname{prox}_h$ 是否容易计算。</p><p><strong>Lemma 2 (Proximal Properties, 近端算子的性质).</strong> For proper closed convex $h$:</p><ul><li><strong>Optimality and resolvent.</strong> $z=\operatorname{prox}_h(x)$ if and only if $x-z\in\partial h(z)$. Equivalently, $\operatorname{prox}_h=(I+\partial h)^{-1}$.</li><li><strong>Firm nonexpansiveness and nonexpansiveness.</strong></li></ul>$$
 \begin{aligned}
 \langle\operatorname{prox}_h(x_1)-\operatorname{prox}_h(x_2),x_1-x_2\rangle
 &\geq\|\operatorname{prox}_h(x_1)-\operatorname{prox}_h(x_2)\|_2^2,\\
 \|\operatorname{prox}_h(x_1)-\operatorname{prox}_h(x_2)\|_2
 &\leq\|x_1-x_2\|_2.
 \end{aligned}
-$$
-<ul>
-<li><strong>Moreau decomposition.</strong> For the convex conjugate $h^*$ and $\lambda>0$,</li>
-</ul>
-$$
+$$<ul><li><strong>Moreau decomposition.</strong> For the convex conjugate $h^*$ and $\lambda>0$,</li></ul>$$
 x=\operatorname{prox}_h(x)+\operatorname{prox}_{h^*}(x),\qquad
 x=\operatorname{prox}_{\lambda h}(x)+\lambda\operatorname{prox}_{h^*/\lambda}(x/\lambda).
-$$
-<p>近端算子与投影一样不会放大距离。Moreau 分解则把原函数的近端算子与共轭函数的近端算子联系起来，计算其中一个就能得到另一个。</p>
-<details style="border:1px solid #d66b6b;border-radius:6px;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">典型近端算子</summary>
-<p>对于 $h(x)=\lambda\|x\|_1$，近端算子逐坐标作软阈值：</p>
-$$
+$$<p>近端算子与投影一样不会放大距离。Moreau 分解则把原函数的近端算子与共轭函数的近端算子联系起来，计算其中一个就能得到另一个。</p><details style="border:1px solid #d66b6b;border-radius:6px;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>典型近端算子</summary><p>对于 $h(x)=\lambda\|x\|_1$，近端算子逐坐标作软阈值：</p>$$
 [\operatorname{prox}_h(x)]_i=\psi_{\mathrm{st}}(x_i;\lambda),\qquad
 \psi_{\mathrm{st}}(u;\lambda)=
 \begin{cases}
@@ -1425,269 +497,84 @@ u-\lambda,&u>\lambda,\\
 0,&|u|\leq\lambda,\\
 u+\lambda,&u\lt-\lambda.
 \end{cases}
-$$
-<p>小坐标被直接压到零，大坐标向零收缩，因此 $\ell_1$ 正则化能产生稀疏解。</p>
-<p>对支撑函数 $S_C(x)=\sup_{z\in C}\langle x,z\rangle$，有 $\operatorname{prox}_{S_C}(x)=x-\mathcal P_C(x)$。于是</p>
-$$
+$$<p>小坐标被直接压到零，大坐标向零收缩，因此 $\ell_1$ 正则化能产生稀疏解。</p><p>对支撑函数 $S_C(x)=\sup_{z\in C}\langle x,z\rangle$，有 $\operatorname{prox}_{S_C}(x)=x-\mathcal P_C(x)$。于是</p>$$
 \begin{aligned}
 \operatorname{prox}_{\|\cdot\|_\infty}(x)&=x-\mathcal P_{B_{\|\cdot\|_1}}(x),
 & B_{\|\cdot\|_1}&=\{z:\|z\|_1\leq1\},\\
 \operatorname{prox}_{\max_i(\cdot)_i}(x)&=x-\mathcal P_\Delta(x),
 &\Delta&=\{z\geq0:\mathbf1^\top z=1\}.
 \end{aligned}
-$$
-</details>
-<details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">Remark：近端算子的计算规则</summary>
-<p>以下保留使近端问题为凸问题的参数条件。</p>
-<table>
-<thead>
-<tr>
-<th>函数关系</th>
-<th>近端算子</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>$f(x)=ag(x)+b$，$a>0$</td>
-<td>$\operatorname{prox}_f(x)=\operatorname{prox}_{ag}(x)$</td>
-</tr>
-<tr>
-<td>$f(x)=g(x)+a^\top x+b$</td>
-<td>$\operatorname{prox}_f(x)=\operatorname{prox}_g(x-a)$</td>
-</tr>
-<tr>
-<td>$f(x)=g(x)+\frac\rho2\|x-a\|_2^2$，$\rho\geq0$</td>
-<td>$\operatorname{prox}_f(x)=\operatorname{prox}_{g/(1+\rho)}((x+\rho a)/(1+\rho))$</td>
-</tr>
-<tr>
-<td>$f(x)=g(ax+b)$，$a\ne0$</td>
-<td>$\operatorname{prox}_f(x)=[\operatorname{prox}_{a^2g}(ax+b)-b]/a$</td>
-</tr>
-<tr>
-<td>$f(x)=g(Qx)$，$Q^\top Q=QQ^\top=I$</td>
-<td>$\operatorname{prox}_f(x)=Q^\top\operatorname{prox}_g(Qx)$</td>
-</tr>
-</tbody>
-</table>
-<p>更一般地，若 $f(x)=g(Qx+b)$、$QQ^\top=\alpha^{-1}I$、$\alpha>0$，则</p>
-$$
+$$</details><details style="border-left:3px solid #b8c5cf;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>Remark：近端算子的计算规则</summary><p>以下保留使近端问题为凸问题的参数条件。</p><table><thead><tr><th>函数关系</th><th>近端算子</th></tr></thead><tbody><tr><td>$f(x)=ag(x)+b$，$a>0$</td><td>$\operatorname{prox}_f(x)=\operatorname{prox}_{ag}(x)$</td></tr><tr><td>$f(x)=g(x)+a^\top x+b$</td><td>$\operatorname{prox}_f(x)=\operatorname{prox}_g(x-a)$</td></tr><tr><td>$f(x)=g(x)+\frac\rho2\|x-a\|_2^2$，$\rho\geq0$</td><td>$\operatorname{prox}_f(x)=\operatorname{prox}_{g/(1+\rho)}((x+\rho a)/(1+\rho))$</td></tr><tr><td>$f(x)=g(ax+b)$，$a\ne0$</td><td>$\operatorname{prox}_f(x)=[\operatorname{prox}_{a^2g}(ax+b)-b]/a$</td></tr><tr><td>$f(x)=g(Qx)$，$Q^\top Q=QQ^\top=I$</td><td>$\operatorname{prox}_f(x)=Q^\top\operatorname{prox}_g(Qx)$</td></tr></tbody></table><p>更一般地，若 $f(x)=g(Qx+b)$、$QQ^\top=\alpha^{-1}I$、$\alpha>0$，则</p>$$
 \operatorname{prox}_f(x)=(I-\alpha Q^\top Q)x
 +\alpha Q^\top\left(\operatorname{prox}_{\alpha^{-1}g}(Qx+b)-b\right).
-$$
-<p>若 $f(x)=g(\|x\|_2)$，$g$ 在 $[0,\infty)$ 上凸且非减，则对 $x\ne0$，</p>
-$$
+$$<p>若 $f(x)=g(\|x\|_2)$，$g$ 在 $[0,\infty)$ 上凸且非减，则对 $x\ne0$，</p>$$
 \operatorname{prox}_f(x)=\operatorname{prox}_g(\|x\|_2)\frac{x}{\|x\|_2},
-$$
-<p>这里 $\operatorname{prox}_g$ 的最小化限制在 $[0,\infty)$ 上。</p>
-</details>
-<p><strong>Lemma 3 (Monotonicity, 单调性).</strong> Suppose $f$ is convex and $L$-smooth, $h$ is proper closed convex, and $\eta_t=1/L$. Then</p>
-<ul>
-<li><strong>Objective values.</strong> $F(x^{t+1})\leq F(x^t)$.</li>
-<li><strong>Distance to an optimum.</strong> $\|x^{t+1}-x^*\|_2\leq\|x^t-x^*\|_2$ for every minimizer $x^*$.</li>
-</ul>
-<p>与普通次梯度法不同，这里目标值逐步下降，收敛结论直接针对当前迭代点，不需要选历史最好值。</p>
-<p><strong>Theorem 4 (Convergence of Proximal Gradient, 近端梯度法的收敛).</strong> Suppose $h$ is proper closed convex, a minimizer $x^*$ exists, and $\eta_t=1/L$.</p>
-<ul>
-<li><strong>Convex and smooth.</strong> If $f$ is convex and $L$-smooth, then for $t\geq1$,</li>
-</ul>
-$$
+$$<p>这里 $\operatorname{prox}_g$ 的最小化限制在 $[0,\infty)$ 上。</p></details><p><strong>Lemma 3 (Monotonicity, 单调性).</strong> Suppose $f$ is convex and $L$-smooth, $h$ is proper closed convex, and $\eta_t=1/L$. Then</p><ul><li><strong>Objective values.</strong> $F(x^{t+1})\leq F(x^t)$.</li><li><strong>Distance to an optimum.</strong> $\|x^{t+1}-x^*\|_2\leq\|x^t-x^*\|_2$ for every minimizer $x^*$.</li></ul><p>与普通次梯度法不同，这里目标值逐步下降，收敛结论直接针对当前迭代点，不需要选历史最好值。</p><p><strong>Theorem 4 (Convergence of Proximal Gradient, 近端梯度法的收敛).</strong> Suppose $h$ is proper closed convex, a minimizer $x^*$ exists, and $\eta_t=1/L$.</p><ul><li><strong>Convex and smooth.</strong> If $f$ is convex and $L$-smooth, then for $t\geq1$,</li></ul>$$
 F(x^t)-F^{\mathrm{opt}}\leq\frac{L\|x^0-x^*\|_2^2}{2t}.
-$$
-<ul>
-<li><strong>Strongly convex and smooth.</strong> If $f$ is additionally $\mu$-strongly convex, then</li>
-</ul>
-$$
+$$<ul><li><strong>Strongly convex and smooth.</strong> If $f$ is additionally $\mu$-strongly convex, then</li></ul>$$
 \|x^t-x^*\|_2^2\leq\left(1-\frac\mu L\right)^t\|x^0-x^*\|_2^2.
-$$
-<p>记条件数 $\kappa=L/\mu$。以下强凸条件均指光滑部分 $f$。</p>
-<table>
-<thead>
-<tr>
-<th>条件</th>
-<th>收敛量及速率</th>
-<th>达到 $\varepsilon$ 误差的迭代数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Convex + smooth</td>
-<td>$F(x^t)-F^{\mathrm{opt}}=O(1/t)$</td>
-<td>$O(1/\varepsilon)$</td>
-</tr>
-<tr>
-<td>Strongly convex + smooth</td>
-<td>$\|x^t-x^*\|_2^2=O((1-1/\kappa)^t)$</td>
-<td>$O(\kappa\log(1/\varepsilon))$</td>
-</tr>
-</tbody>
-</table>
-<p><strong>回溯步长。</strong> 不知道 $L$ 时，令 $T_{L_t}(x)=\operatorname{prox}_{h/L_t}(x-\nabla f(x)/L_t)$，增大 $L_t$ 直到</p>
-$$
+$$<p>记条件数 $\kappa=L/\mu$。以下强凸条件均指光滑部分 $f$。</p><table><thead><tr><th>条件</th><th>收敛量及速率</th><th>达到 $\varepsilon$ 误差的迭代数</th></tr></thead><tbody><tr><td>Convex + smooth</td><td>$F(x^t)-F^{\mathrm{opt}}=O(1/t)$</td><td>$O(1/\varepsilon)$</td></tr><tr><td>Strongly convex + smooth</td><td>$\|x^t-x^*\|_2^2=O((1-1/\kappa)^t)$</td><td>$O(\kappa\log(1/\varepsilon))$</td></tr></tbody></table><p><strong>回溯步长。</strong> 不知道 $L$ 时，令 $T_{L_t}(x)=\operatorname{prox}_{h/L_t}(x-\nabla f(x)/L_t)$，增大 $L_t$ 直到</p>$$
 f(T_{L_t}(x^t))\leq f(x^t)
 +\langle\nabla f(x^t),T_{L_t}(x^t)-x^t\rangle
 +\frac{L_t}{2}\|T_{L_t}(x^t)-x^t\|_2^2.
-$$
-<p>然后取 $x^{t+1}=T_{L_t}(x^t)$。这只检查光滑部分是否被当前二次模型盖住；$h$ 已在近端更新中完整保留。</p>
-<details style="border:1px solid #829bb0;border-radius:6px;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">应用例子：LASSO</summary>
-<p>LASSO（Least Absolute Shrinkage and Selection Operator）在最小二乘损失上加入绝对值惩罚。用 $\lambda>0$ 表示惩罚强度，目标为</p>
-$$
+$$<p>然后取 $x^{t+1}=T_{L_t}(x^t)$。这只检查光滑部分是否被当前二次模型盖住；$h$ 已在近端更新中完整保留。</p><details style="border:1px solid #829bb0;border-radius:6px;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>应用例子：LASSO</summary><p>LASSO（Least Absolute Shrinkage and Selection Operator）在最小二乘损失上加入绝对值惩罚。用 $\lambda>0$ 表示惩罚强度，目标为</p>$$
 F(x)=\tfrac12\|Ax-b\|_2^2+\lambda\sum_i|x_i|.
-$$
-<p>平方损失衡量拟合误差，绝对值之和惩罚系数的大小。先对平方损失走一步梯度，取 $L=\lambda_{\max}(A^\top A)>0$，得到 $v=x^t-A^\top(Ax^t-b)/L$。接下来求 $\operatorname{prox}_{(\lambda/L)\|\cdot\|_1}(v)$。因为平方距离与绝对值惩罚都按坐标相加，每个坐标只需求解</p>
-$$
+$$<p>平方损失衡量拟合误差，绝对值之和惩罚系数的大小。先对平方损失走一步梯度，取 $L=\lambda_{\max}(A^\top A)>0$，得到 $v=x^t-A^\top(Ax^t-b)/L$。接下来求 $\operatorname{prox}_{(\lambda/L)\|\cdot\|_1}(v)$。因为平方距离与绝对值惩罚都按坐标相加，每个坐标只需求解</p>$$
 \min_u\ \tfrac12(u-v_i)^2+\tau|u|,\qquad \tau=\lambda/L.
-$$
-<p>最优性条件是 $0\in u-v_i+\tau\partial|u|$。若 $u>0$，解为 $u=v_i-\tau$，要求 $v_i>\tau$。若 $u\lt0$，解为 $u=v_i+\tau$，要求 $v_i\lt-\tau$。在 $u=0$ 处，次微分为 $[-1,1]$，所以整个区间 $|v_i|\leq\tau$ 都映到零。合起来就是软阈值更新</p>
-$$
+$$<p>最优性条件是 $0\in u-v_i+\tau\partial|u|$。若 $u>0$，解为 $u=v_i-\tau$，要求 $v_i>\tau$。若 $u\lt0$，解为 $u=v_i+\tau$，要求 $v_i\lt-\tau$。在 $u=0$ 处，次微分为 $[-1,1]$，所以整个区间 $|v_i|\leq\tau$ 都映到零。合起来就是软阈值更新</p>$$
 x_i^{t+1}=\psi_{\mathrm{st}}(v_i;\tau)
 =\operatorname{sgn}(v_i)\max\{|v_i|-\tau,0\}.
-$$
-<p><img src="/p/convex-optimization/lasso-soft-threshold.png" alt="软阈值曲线，中间区间输出为零，两侧向零收缩" loading="lazy">
-</p>
-<p>图中虚线表示原样输出。<strong>Shrinkage（收缩）</strong> 对应两侧实线：超过阈值的系数保留符号，绝对值减少 $\tau$。<strong>Selection（选择）</strong> 对应中间的水平段：较小的系数直接变成零。在线性回归中，最终非零系数对应被选中的变量。<strong>Soft thresholding（软阈值）</strong> 指两侧连续地接入零值区间，刚超过阈值的输入只留下很小的输出。</p>
-</details>
-<h2 id="dual-and-primaldual-methods">Dual and Primal–Dual Methods</h2>
-<p>考虑 $\min_x f(x)+h(Ax)$，其中 $f,h$ 为闭的真凸函数。引入 $z=Ax$ 后，对偶变量 $\lambda$ 对应约束 $Ax-z=0$。对偶问题为</p>
-$$
+$$<p><img src=/p/convex-optimization/lasso-soft-threshold.png alt=软阈值曲线，中间区间输出为零，两侧向零收缩 loading=lazy></p><p>图中虚线表示原样输出。<strong>Shrinkage（收缩）</strong> 对应两侧实线：超过阈值的系数保留符号，绝对值减少 $\tau$。<strong>Selection（选择）</strong> 对应中间的水平段：较小的系数直接变成零。在线性回归中，最终非零系数对应被选中的变量。<strong>Soft thresholding（软阈值）</strong> 指两侧连续地接入零值区间，刚超过阈值的输入只留下很小的输出。</p></details><h2 id=dual-and-primaldual-methods>Dual and Primal–Dual Methods</h2><p>考虑 $\min_x f(x)+h(Ax)$，其中 $f,h$ 为闭的真凸函数。引入 $z=Ax$ 后，对偶变量 $\lambda$ 对应约束 $Ax-z=0$。对偶问题为</p>$$
 \max_\lambda Q(\lambda),\qquad Q(\lambda)=-f^*(-A^\top\lambda)-h^*(\lambda).
-$$
-<p>若 $f$ 为 $\mu$-强凸，$f^*$ 的梯度是 $1/\mu$-Lipschitz 的。因此 $-Q$ 的光滑部分 $f^*(-A^\top\lambda)$ 具有光滑常数 $\|A\|_2^2/\mu$，可以直接应用近端梯度法。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Dual Proximal Gradient, 对偶近端梯度法).</strong></p>
-$$
+$$<p>若 $f$ 为 $\mu$-强凸，$f^*$ 的梯度是 $1/\mu$-Lipschitz 的。因此 $-Q$ 的光滑部分 $f^*(-A^\top\lambda)$ 具有光滑常数 $\|A\|_2^2/\mu$，可以直接应用近端梯度法。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Dual Proximal Gradient, 对偶近端梯度法).</strong></p>$$
 \begin{aligned}
 x^t&=\nabla f^*(-A^\top\lambda^t)
 =\operatorname*{arg\,min}_x\{f(x)+\langle A^\top\lambda^t,x\rangle\},\\
 \lambda^{t+1}&=\operatorname{prox}_{\eta_t h^*}(\lambda^t+\eta_tAx^t).
 \end{aligned}
-$$
-</div>
-<p>由 Moreau 分解，乘子更新也可写为 $\lambda^{t+1}=\lambda^t+\eta_t Ax^t-\eta_t\operatorname{prox}_{h/\eta_t}(\lambda^t/\eta_t+Ax^t)$。这样只需计算 $h$ 的近端算子。若 $h$ 表示约束，中间的 $x^t$ 可以暂时不满足约束。</p>
-<p><strong>加速更新。</strong> 用外推点 $w^t$ 代替上面两步右侧的 $\lambda^t$，取 $w^0=\lambda^0$、$\theta_0=1$，再更新</p>
-$$
+$$</div><p>由 Moreau 分解，乘子更新也可写为 $\lambda^{t+1}=\lambda^t+\eta_t Ax^t-\eta_t\operatorname{prox}_{h/\eta_t}(\lambda^t/\eta_t+Ax^t)$。这样只需计算 $h$ 的近端算子。若 $h$ 表示约束，中间的 $x^t$ 可以暂时不满足约束。</p><p><strong>加速更新。</strong> 用外推点 $w^t$ 代替上面两步右侧的 $\lambda^t$，取 $w^0=\lambda^0$、$\theta_0=1$，再更新</p>$$
 \theta_{t+1}=\frac{1+\sqrt{1+4\theta_t^2}}2,\qquad
 w^{t+1}=\lambda^{t+1}+\frac{\theta_t-1}{\theta_{t+1}}(\lambda^{t+1}-\lambda^t).
-$$
-<p><strong>Proposition 1 (Primal Recovery and Rates, 原始解恢复与收敛率).</strong> Suppose $f$ is $\mu$-strongly convex and a primal–dual saddle point exists. Let $x_\lambda=\nabla f^*(-A^\top\lambda)$ and $Q^{\mathrm{opt}}=\max_\lambda Q(\lambda)$. Then</p>
-$$
+$$<p><strong>Proposition 1 (Primal Recovery and Rates, 原始解恢复与收敛率).</strong> Suppose $f$ is $\mu$-strongly convex and a primal–dual saddle point exists. Let $x_\lambda=\nabla f^*(-A^\top\lambda)$ and $Q^{\mathrm{opt}}=\max_\lambda Q(\lambda)$. Then</p>$$
 \|x_\lambda-x^*\|_2^2\leq\frac2\mu\bigl(Q^{\mathrm{opt}}-Q(\lambda)\bigr).
-$$
-<p>With a fixed step $0<\eta_t=\eta\leq\mu/\|A\|_2^2$ for $A\ne0$, the dual objective gap is $O(1/t)$ for dual proximal gradient and $O(1/t^2)$ for its accelerated version. The same rates hold for the squared primal error evaluated at $x_{\lambda^t}$.</p>
-<p>加速算法中，原始误差界对应从 $\lambda^t$ 恢复的点。外推点 $w^t$ 用于计算下一步。</p>
-<p>当 $f$ 和 $h$ 都非光滑时，可以直接求鞍点 $\min_x\max_\lambda\{f(x)+\langle\lambda,Ax\rangle-h^*(\lambda)\}$。它的最优性条件可拆为</p>
-$$
+$$<p>With a fixed step $0<\eta_t=\eta\leq\mu/\|A\|_2^2$ for $A\ne0$, the dual objective gap is $O(1/t)$ for dual proximal gradient and $O(1/t^2)$ for its accelerated version. The same rates hold for the squared primal error evaluated at $x_{\lambda^t}$.</p><p>加速算法中，原始误差界对应从 $\lambda^t$ 恢复的点。外推点 $w^t$ 用于计算下一步。</p><p>当 $f$ 和 $h$ 都非光滑时，可以直接求鞍点 $\min_x\max_\lambda\{f(x)+\langle\lambda,Ax\rangle-h^*(\lambda)\}$。它的最优性条件可拆为</p>$$
 0\in(\mathcal A+\mathcal B)(x,\lambda),\qquad
 \mathcal A(x,\lambda)=
 \begin{pmatrix}A^\top\lambda\\-Ax\end{pmatrix},
 \qquad
 \mathcal B(x,\lambda)=
 \begin{pmatrix}\partial f(x)\\\partial h^*(\lambda)\end{pmatrix}.
-$$
-<p><strong>Definition 2 (Resolvent and Cayley Operator, 预解算子与 Cayley 算子).</strong> For a maximal monotone operator $\mathcal A$ and $\eta>0$, define $R_{\mathcal A}=(I+\eta\mathcal A)^{-1}$ and $C_{\mathcal A}=2R_{\mathcal A}-I$.</p>
-<p>直接对 $\mathcal A+\mathcal B$ 做近端点更新需要求整个和的预解。拆开后，$R_{\mathcal A}$ 只需解线性系统，$R_{\mathcal B}$ 分别计算 $\operatorname{prox}_{\eta f}$ 与 $\operatorname{prox}_{\eta h^*}$。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Douglas–Rachford Splitting, Douglas–Rachford 分裂).</strong></p>
-$$
+$$<p><strong>Definition 2 (Resolvent and Cayley Operator, 预解算子与 Cayley 算子).</strong> For a maximal monotone operator $\mathcal A$ and $\eta>0$, define $R_{\mathcal A}=(I+\eta\mathcal A)^{-1}$ and $C_{\mathcal A}=2R_{\mathcal A}-I$.</p><p>直接对 $\mathcal A+\mathcal B$ 做近端点更新需要求整个和的预解。拆开后，$R_{\mathcal A}$ 只需解线性系统，$R_{\mathcal B}$ 分别计算 $\operatorname{prox}_{\eta f}$ 与 $\operatorname{prox}_{\eta h^*}$。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Douglas–Rachford Splitting, Douglas–Rachford 分裂).</strong></p>$$
 x^{t+1/2}=R_{\mathcal B}(z^t),\qquad
 x^{t+1}=R_{\mathcal A}(2x^{t+1/2}-z^t),\qquad
 z^{t+1}=z^t+x^{t+1}-x^{t+1/2}.
-$$
-</div>
-<p>这里 $x^{t+1/2}$ 代表原始变量与乘子的整体。更新等价于 $z^{t+1}=\frac12(I+C_{\mathcal A}C_{\mathcal B})(z^t)$。若 $z$ 是不动点，则 $R_{\mathcal B}(z)$ 满足上述最优性条件。</p>
-<h2 id="alternating-direction-method-of-multipliers">Alternating Direction Method of Multipliers</h2>
-<p>考虑两块变量的凸问题</p>
-$$
+$$</div><p>这里 $x^{t+1/2}$ 代表原始变量与乘子的整体。更新等价于 $z^{t+1}=\frac12(I+C_{\mathcal A}C_{\mathcal B})(z^t)$。若 $z$ 是不动点，则 $R_{\mathcal B}(z)$ 满足上述最优性条件。</p><h2 id=alternating-direction-method-of-multipliers>Alternating Direction Method of Multipliers</h2><p>考虑两块变量的凸问题</p>$$
 \min_{x,z}\ F(x,z)=f_1(x)+f_2(z)
 \qquad\text{subject to}\qquad Ax+Bz=b.
-$$
-<p><strong>Definition 1 (Augmented Lagrangian, 增广拉格朗日函数).</strong> For $\rho>0$, define</p>
-$$
+$$<p><strong>Definition 1 (Augmented Lagrangian, 增广拉格朗日函数).</strong> For $\rho>0$, define</p>$$
 L_\rho(x,z,\lambda)=f_1(x)+f_2(z)
 +\langle\lambda,Ax+Bz-b\rangle+\frac\rho2\|Ax+Bz-b\|_2^2.
-$$
-<p>增广拉格朗日法先联合最小化 $L_\rho(x,z,\lambda^t)$，再按约束残差更新乘子。这相当于对负对偶目标做步长为 $\rho$ 的近端点更新。平方惩罚会把两块变量耦合起来，ADMM 把联合最小化拆成两次依次进行的更新。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Alternating Direction Method of Multipliers, 交替方向乘子法).</strong></p>
-$$
+$$<p>增广拉格朗日法先联合最小化 $L_\rho(x,z,\lambda^t)$，再按约束残差更新乘子。这相当于对负对偶目标做步长为 $\rho$ 的近端点更新。平方惩罚会把两块变量耦合起来，ADMM 把联合最小化拆成两次依次进行的更新。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Alternating Direction Method of Multipliers, 交替方向乘子法).</strong></p>$$
 \begin{aligned}
 x^{t+1}&=\operatorname*{arg\,min}_x L_\rho(x,z^t,\lambda^t),\\
 z^{t+1}&=\operatorname*{arg\,min}_z L_\rho(x^{t+1},z,\lambda^t),\\
 \lambda^{t+1}&=\lambda^t+\rho(Ax^{t+1}+Bz^{t+1}-b).
 \end{aligned}
-$$
-</div>
-<p>更新 $z$ 时使用刚算出的 $x^{t+1}$。两个子问题都容易解时，拆分能显著降低每步成本。</p>
-<p><strong>Theorem 2 (Convergence of Two-Block ADMM, 两块 ADMM 的收敛).</strong> Suppose $f_1,f_2$ are proper closed convex, a saddle point exists, and both subproblems attain their minima. For $x^{(t)}=\frac1{t+1}\sum_{k=1}^{t+1}x^k$ and $z^{(t)}=\frac1{t+1}\sum_{k=1}^{t+1}z^k$,</p>
-$$
+$$</div><p>更新 $z$ 时使用刚算出的 $x^{t+1}$。两个子问题都容易解时，拆分能显著降低每步成本。</p><p><strong>Theorem 2 (Convergence of Two-Block ADMM, 两块 ADMM 的收敛).</strong> Suppose $f_1,f_2$ are proper closed convex, a saddle point exists, and both subproblems attain their minima. For $x^{(t)}=\frac1{t+1}\sum_{k=1}^{t+1}x^k$ and $z^{(t)}=\frac1{t+1}\sum_{k=1}^{t+1}z^k$,</p>$$
 |F(x^{(t)},z^{(t)})-F^{\mathrm{opt}}|=O(1/(t+1)),\qquad
 \|Ax^{(t)}+Bz^{(t)}-b\|_2=O(1/(t+1)).
-$$
-<p>目标误差和可行性残差要一起看，因为平均点在有限步时可能还不可行。两项都达到 $\varepsilon$ 精度需要 $O(1/\varepsilon)$ 次迭代。直接把交替更新推广到三块或更多块时，上述保证一般不成立。</p>
-<details style="border:1px solid #829bb0;border-radius:6px;padding:12px 18px;margin:20px 0">
-<summary style="cursor:pointer;font-weight:600">应用例子：Robust PCA、Graphical Lasso 与一致性优化</summary>
-<ul>
-<li><strong>Robust PCA。</strong> $\min_{L,S}\|L\|_*+\lambda\|S\|_1$，约束 $L+S=M$。更新 $L$ 时对奇异值做软阈值，更新 $S$ 时逐元素做软阈值。</li>
-<li><strong>Graphical Lasso。</strong> 将 $\operatorname{Tr}(S\Theta)-\log\det\Theta+\lambda\|\Theta\|_1$ 中的稀疏惩罚移到 $\Psi$，加约束 $\Theta=\Psi$。$\Theta$ 步通过特征值分解处理 $\log\det$，$\Psi$ 步做软阈值。</li>
-<li><strong>一致性优化。</strong> 将 $\min_z\sum_{i=1}^{N}f_i(z)$ 改写为 $\min_{x_1,\ldots,x_N,z}\sum_i f_i(x_i)$，约束 $x_i=z$。各个 $x_i$ 可并行更新，再用 $z^{t+1}=\frac1N\sum_i(x_i^{t+1}+\lambda_i^t/\rho)$ 汇总，最后分别更新乘子。所有 $x_i$ 合起来是一块，$z$ 是另一块。</li>
-</ul>
-</details>
-<h2 id="quasi-newton-methods">Quasi-Newton Methods</h2>
-<p>Newton 法用逆 Hessian 调整梯度方向。拟 Newton 法用 $H_t$ 近似逆 Hessian，每一步只从位移和梯度变化中补充曲率信息。</p>
-<p><strong>Definition 1 (Secant Equation, 割线方程).</strong> Let $s_t=x^{t+1}-x^t$ and $y_t=\nabla f(x^{t+1})-\nabla f(x^t)$. The inverse Hessian approximation is required to satisfy</p>
-$$
+$$<p>目标误差和可行性残差要一起看，因为平均点在有限步时可能还不可行。两项都达到 $\varepsilon$ 精度需要 $O(1/\varepsilon)$ 次迭代。直接把交替更新推广到三块或更多块时，上述保证一般不成立。</p><details style="border:1px solid #829bb0;border-radius:6px;padding:12px 18px;margin:20px 0"><summary style=cursor:pointer;font-weight:600>应用例子：Robust PCA、Graphical Lasso 与一致性优化</summary><ul><li><strong>Robust PCA。</strong> $\min_{L,S}\|L\|_*+\lambda\|S\|_1$，约束 $L+S=M$。更新 $L$ 时对奇异值做软阈值，更新 $S$ 时逐元素做软阈值。</li><li><strong>Graphical Lasso。</strong> 将 $\operatorname{Tr}(S\Theta)-\log\det\Theta+\lambda\|\Theta\|_1$ 中的稀疏惩罚移到 $\Psi$，加约束 $\Theta=\Psi$。$\Theta$ 步通过特征值分解处理 $\log\det$，$\Psi$ 步做软阈值。</li><li><strong>一致性优化。</strong> 将 $\min_z\sum_{i=1}^{N}f_i(z)$ 改写为 $\min_{x_1,\ldots,x_N,z}\sum_i f_i(x_i)$，约束 $x_i=z$。各个 $x_i$ 可并行更新，再用 $z^{t+1}=\frac1N\sum_i(x_i^{t+1}+\lambda_i^t/\rho)$ 汇总，最后分别更新乘子。所有 $x_i$ 合起来是一块，$z$ 是另一块。</li></ul></details><h2 id=quasi-newton-methods>Quasi-Newton Methods</h2><p>Newton 法用逆 Hessian 调整梯度方向。拟 Newton 法用 $H_t$ 近似逆 Hessian，每一步只从位移和梯度变化中补充曲率信息。</p><p><strong>Definition 1 (Secant Equation, 割线方程).</strong> Let $s_t=x^{t+1}-x^t$ and $y_t=\nabla f(x^{t+1})-\nabla f(x^t)$. The inverse Hessian approximation is required to satisfy</p>$$
 H_{t+1}y_t=s_t.
-$$
-<p>也就是说，沿本次走过的方向，新的曲率近似应当解释观测到的梯度变化。BFGS 在满足割线方程和对称性的矩阵中，选择在加权 Frobenius 范数下最接近 $H_t$ 的矩阵。该范数为 $\|W^{1/2}(H-H_t)W^{1/2}\|_F$，其中 $W\succ0$ 且 $Ws_t=y_t$。</p>
-<div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0">
-<p><strong>Algorithm (Broyden–Fletcher–Goldfarb–Shanno, BFGS).</strong> Start with $H_0\succ0$. Choose $\eta_t$ by line search and update</p>
-$$
+$$<p>也就是说，沿本次走过的方向，新的曲率近似应当解释观测到的梯度变化。BFGS 在满足割线方程和对称性的矩阵中，选择在加权 Frobenius 范数下最接近 $H_t$ 的矩阵。该范数为 $\|W^{1/2}(H-H_t)W^{1/2}\|_F$，其中 $W\succ0$ 且 $Ws_t=y_t$。</p><div style="border:1px solid #829bb0;border-radius:6px;padding:14px 18px;margin:20px 0"><p><strong>Algorithm (Broyden–Fletcher–Goldfarb–Shanno, BFGS).</strong> Start with $H_0\succ0$. Choose $\eta_t$ by line search and update</p>$$
 \begin{aligned}
 x^{t+1}&=x^t-\eta_t H_t\nabla f(x^t),\\
 H_{t+1}&=(I-\rho_t s_ty_t^\top)H_t(I-\rho_t y_ts_t^\top)+\rho_t s_ts_t^\top,
 \qquad \rho_t=\frac1{y_t^\top s_t}.
 \end{aligned}
-$$
-</div>
-<p><strong>Proposition 2 (Curvature and Rank-Two Update, 曲率条件与秩二更新).</strong> If $H_t\succ0$ and $y_t^\top s_t>0$, then $H_{t+1}\succ0$ and</p>
-$$
+$$</div><p><strong>Proposition 2 (Curvature and Rank-Two Update, 曲率条件与秩二更新).</strong> If $H_t\succ0$ and $y_t^\top s_t>0$, then $H_{t+1}\succ0$ and</p>$$
 H_{t+1}^{-1}=H_t^{-1}
 -\frac{H_t^{-1}s_ts_t^\top H_t^{-1}}{s_t^\top H_t^{-1}s_t}
 +\frac{y_ty_t^\top}{y_t^\top s_t}.
-$$
-<p>沿下降方向用 Wolfe 线搜索可以保证曲率条件。实际迭代直接更新 $H_t$，每步矩阵运算为 $O(n^2)$。</p>
-<p><strong>Theorem 3 (Local Superlinear Convergence, 局部超线性收敛).</strong> Suppose $f$ has a positive definite Hessian at $x^*$ and a Lipschitz-continuous Hessian near $x^*$. For full-step BFGS initialized with $x^0$ and $H_0$ sufficiently close to $x^*$ and $\nabla^2 f(x^*)^{-1}$, respectively, the iterates either reach $x^*$ in finitely many steps or satisfy</p>
-$$
+$$<p>沿下降方向用 Wolfe 线搜索可以保证曲率条件。实际迭代直接更新 $H_t$，每步矩阵运算为 $O(n^2)$。</p><p><strong>Theorem 3 (Local Superlinear Convergence, 局部超线性收敛).</strong> Suppose $f$ has a positive definite Hessian at $x^*$ and a Lipschitz-continuous Hessian near $x^*$. For full-step BFGS initialized with $x^0$ and $H_0$ sufficiently close to $x^*$ and $\nabla^2 f(x^*)^{-1}$, respectively, the iterates either reach $x^*$ in finitely many steps or satisfy</p>$$
 \lim_{t\to\infty}\frac{\|x^{t+1}-x^*\|_2}{\|x^t-x^*\|_2}=0.
-$$
-<p>这里需要的是沿搜索方向越来越准确的曲率。沿步向量 $s_t$，误差用 $\|(H_t^{-1}-\nabla^2 f(x^*))s_t\|_2/\|s_t\|_2$ 来衡量。</p>
-<p><strong>Limited-memory BFGS（L-BFGS）。</strong> 只保存最近 $m$ 对 $(s_i,y_i)$，每一步从简单的初始矩阵（通常是单位矩阵的倍数）出发，用这些向量对计算 $H_t\nabla f(x^t)$。双循环递推避免显式存储 $H_t$，方向计算和存储降为 $O(mn)$。</p>
-</div>
-
-<p class="back"><a href="/post/">← All posts</a></p>
-</article>
-<aside class="article-sidebar" aria-label="Article contents"><details class="sidebar-toc"><summary>Contents</summary><nav id="TableOfContents">
-  <ol>
-    <li><a href="#convex-sets-and-cones">Convex Sets and Cones</a></li>
-    <li><a href="#convex-functions">Convex Functions</a></li>
-    <li><a href="#convex-problems">Convex Problems</a></li>
-    <li><a href="#lagrange-duality">Lagrange Duality</a></li>
-    <li><a href="#gradient-descent-for-unconstrained-problems">Gradient Descent for Unconstrained Problems</a></li>
-    <li><a href="#gradient-methods-for-constrained-problems">Gradient Methods for Constrained Problems</a></li>
-    <li><a href="#subgradient-methods">Subgradient Methods</a></li>
-    <li><a href="#mirror-descent">Mirror Descent</a></li>
-    <li><a href="#proximal-gradient-methods">Proximal Gradient Methods</a></li>
-    <li><a href="#dual-and-primaldual-methods">Dual and Primal–Dual Methods</a></li>
-    <li><a href="#alternating-direction-method-of-multipliers">Alternating Direction Method of Multipliers</a></li>
-    <li><a href="#quasi-newton-methods">Quasi-Newton Methods</a></li>
-  </ol>
-</nav></details></aside>
-</div>
-<a class="article-return" href="/post/" aria-label="Return to the previous page">← Back</a><script defer src="/article.js"></script>
-</main>
-<footer>© 2026 Haitong Lan <span><a href="/links/">Links</a> · <a href="/index.xml">RSS</a></span></footer>
-</div></body></html>
-
-
-
+$$<p>这里需要的是沿搜索方向越来越准确的曲率。沿步向量 $s_t$，误差用 $\|(H_t^{-1}-\nabla^2 f(x^*))s_t\|_2/\|s_t\|_2$ 来衡量。</p><p><strong>Limited-memory BFGS（L-BFGS）。</strong> 只保存最近 $m$ 对 $(s_i,y_i)$，每一步从简单的初始矩阵（通常是单位矩阵的倍数）出发，用这些向量对计算 $H_t\nabla f(x^t)$。双循环递推避免显式存储 $H_t$，方向计算和存储降为 $O(mn)$。</p><h2 id=references>References</h2><ol><li>Amir Beck. <em>First-Order Methods in Optimization</em>. SIAM, 2017. <a href=https://doi.org/10.1137/1.9781611974997>Publisher</a></li><li>Stephen Boyd and Lieven Vandenberghe. <em>Convex Optimization</em>. Cambridge University Press, 2004. <a href=https://web.stanford.edu/~boyd/cvxbook/>Book and resources</a></li><li>Yuxin Chen. <em>Large-Scale Optimization for Data Science</em>. ELE 522 lecture notes, Princeton University.</li></ol></div><p class=back><a href=/post/>← All posts</a></p></article><aside class=article-sidebar aria-label="Article contents"><details class=sidebar-toc><summary>Contents</summary><nav id=TableOfContents><ol><li><a href=#convex-sets-and-cones>Convex Sets and Cones</a></li><li><a href=#convex-functions>Convex Functions</a></li><li><a href=#convex-problems>Convex Problems</a></li><li><a href=#lagrange-duality>Lagrange Duality</a></li><li><a href=#gradient-descent-for-unconstrained-problems>Gradient Descent for Unconstrained Problems</a></li><li><a href=#gradient-methods-for-constrained-problems>Gradient Methods for Constrained Problems</a></li><li><a href=#subgradient-methods>Subgradient Methods</a></li><li><a href=#mirror-descent>Mirror Descent</a></li><li><a href=#proximal-gradient-methods>Proximal Gradient Methods</a></li><li><a href=#dual-and-primaldual-methods>Dual and Primal–Dual Methods</a></li><li><a href=#alternating-direction-method-of-multipliers>Alternating Direction Method of Multipliers</a></li><li><a href=#quasi-newton-methods>Quasi-Newton Methods</a></li><li><a href=#references>References</a></li></ol></nav></details></aside></div><a class=article-return href=/post/ aria-label="Return to the previous page">← Back</a><script defer src=/article.js></script></main><footer>© 2026 Haitong Lan <span><a href=/links/>Links</a> · <a href=/index.xml>RSS</a></span></footer></div></body></html>
